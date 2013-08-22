@@ -1,0 +1,1 @@
+Bips are endpoints which can forward or emit messages. They act as a thin layer between the outside world and channels enabled on an account. They do not relay or proxy, but rather reprocess a message and make it suitable for distribution to a wider range of API's, filters, channels etc. via a graph sub-structure called a 'hub'.
