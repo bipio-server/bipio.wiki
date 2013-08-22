@@ -1,4 +1,3 @@
-
 Generally the pattern for installing a pod is to manually request it via npm from the bipio server root, like so :
 
     $ npm install bip-pod-email
