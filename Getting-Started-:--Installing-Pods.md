@@ -11,7 +11,7 @@ Once installed, enable it!
     $ ./tools/pod-install.js -a email
     Wrote to config/default.json
 
-The initial install of a pod will populate your environment config file with a sparse 'default' configuration.  Check in the 'pods' container and configure where necessary.
+The initial install of a pod will populate your environment config file with a sparse 'default' configuration.  Check in the 'pods' container and configure where necessary before restarting the server.
 
     $ cat config/default.json
     .....
