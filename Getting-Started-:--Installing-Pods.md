@@ -23,3 +23,80 @@ The initial install of a pod will populate your environment config file with a s
             }
         }
     }
+
+Once the server has restarted, confirm the pod has been registered by calling the 'describe' RPC `http://localhost:5000/rpc/describe/pod` in your browser :
+
+    {
+       "email":{
+          "name":"email",
+          "description":"Email",
+          "icon" : "/static/img/pods/email.png"
+          "auth":{
+             "type":"none",
+             "status":"accepted"
+          },
+          "actions":{
+             "smtp_forward":{
+                "description":"Send an Email",
+                "description_long":"Use to forward email messages to a chosen recipient (requires recipient verification)",
+                "auth_required":false,
+                "trigger":false,
+                "singleton":false,
+                "config":{
+                   "properties":{
+                      "rcpt_to":{
+                         "type":"string",
+                         "description":"Email Address (eg: foo@bar.com)",
+                         "optional":false,
+                         "unique":true,
+                         "validate":[
+                            {
+                               "pattern":"email",
+                               "msg":"Invalid Email"
+                            }
+                         ]
+                      }
+                   }
+                },
+                "renderers":{
+
+                },
+                "defaults":{
+
+                },
+                "exports":{
+                   "properties":{
+                      "response_code":{
+                         "description":"SMTP Response Code"
+                      },
+                      "response_message":{
+                         "description":"SMTP Response Message"
+                      }
+                   }
+                },
+                "imports":{
+                   "properties":{
+                      "subject":{
+                         "description":"Message Subject"
+                      },
+                      "body_html":{
+                         "description":"HTML Message Body"
+                      },
+                      "body_text":{
+                         "description":"Text Message Body"
+                      },
+                      "reply_to":{
+                         "description":"Reply To"
+                      }
+                   }
+                }
+             }
+          }
+       }
+    }
+
+    
+
+
+
+
