@@ -11,6 +11,12 @@ Once installed, enable it!
     $ ./tools/pod-install.js -a email
     Wrote to config/default.json
 
+If you see an exception along the lines of 
+
+    TypeError: OAuthStrategy requires a consumerKey option
+
+It means that the environment config (config/{environment}.json) has not been set, so fix it by registering your application with the Pod's OAuth provider and plugging in the client id+secret.
+
 The initial install of a pod will populate your environment config file with a sparse 'default' configuration.  Check in the 'pods' container and configure where necessary before restarting the server.
 
     $ cat config/default.json
