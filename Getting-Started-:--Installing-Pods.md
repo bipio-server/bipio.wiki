@@ -30,7 +30,7 @@ If you see an exception along the lines of
 
 .. when installing, it means that the environment config (`config/{environment}.json`) has not been set, so fix it by registering your application with the Pod's OAuth provider and plugging the client id+secret into the `pods` section of config before retrying the install.  Be sure to never commit your application secrets to any kind of repository!
 
-Once the server has restarted, confirm the pod has been registered by calling the 'describe' RPC `http://localhost:5000/rpc/describe/pod` in your browser :
+Once the server has restarted, confirm the pod has been registered by calling the 'describe' RPC `http://localhost:5000/rpc/describe/pod/{optional pod name}` in your browser.  This will describe whether the pod has been installed, its metadata, schemas, authentication requirements and any renderers.
 
     {
        "email":{
