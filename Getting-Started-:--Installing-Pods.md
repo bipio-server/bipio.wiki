@@ -11,7 +11,7 @@ Once installed, enable it!
     $ ./tools/pod-install.js -a email
     Wrote to config/default.json
 
-By default, the installer will look for `bip-pod-{pod name}` under node_modules which satisfy the pod interface for install.  It will fall back to a literal module name if `bip-pod-{pod name}` can not be found.  ie: installing something like `my-custom-pod` will also work, if it resides under the bipio server `node_modules` directory.
+By default, the installer will look for `bip-pod-{pod name}` under `node_modules` which satisfy the pod interface for install.  It will fall back to a literal module name if `bip-pod-{pod name}` can not be found.  ie: installing something like `my-custom-pod` will also work, if it resides under the bipio server `node_modules` directory.
 
 The initial install of a pod will populate your environment config file with a sparse 'default' configuration.  Check in the 'pods' container and configure where necessary before restarting the server.
 
