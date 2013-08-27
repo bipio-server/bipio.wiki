@@ -1,8 +1,8 @@
-## Pods
+### Pods
 
 Pods are federated containers which provide a range of function across a single domain [of concern](http://en.wikipedia.org/wiki/Concern_Manipulation_Environment#Multi-Dimensional_Separation_of_Concerns.2C_Hyper.2FJ_and_the_Concern_Manipulation_Environment).  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.  'related' means things like authentication management : OAuth, or 3rd party API Tokens, namespaced data sources or file access separated from everything else in the system, contained and self-managed.  The methods (actions/emitters) a Pod provides are called Channels.  Channels are the publicly exposed core functionality of a Pod and can be arranged into a graph, where the export of one channel becomes the import of the next.  In the object oriented sense, think of Pods as Objects, and Channels (actions/emitters) as pointers to object methods.
 
-## Channels
+### Channels
 
 Channels are interfaces which have been denormalized to 4 simple to understand characteristics :
 
