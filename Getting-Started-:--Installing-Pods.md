@@ -1,3 +1,6 @@
+
+If you don't know what a Pod is in the Bipio world, [learn about it](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
+
 Generally the pattern for installing a pod is to manually request it via npm from the bipio server root, like so :
 
     $ npm install bip-pod-email
@@ -102,7 +105,4 @@ Once the server has restarted, confirm the pod has been registered by calling th
           }
        }
     }
-
-If you don't know what a Pod is in the Bipio world, [learn about it](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
     
-
