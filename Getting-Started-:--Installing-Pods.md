@@ -1,4 +1,4 @@
-If you don't know what a Pod is in the Bipio "world", [learn about it](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
+If you don't know what a Pod is in the Bipio world, [learn about it](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
 
 Generally the pattern for installing a pod is to manually request it via npm from the bipio server root, like so :
 
