@@ -103,6 +103,6 @@ Once the server has restarted, confirm the pod has been registered by calling th
        }
     }
 
-If you don't know what a Pod is in the Bipio world, you can [learn about it](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
+If you don't know what a Pod is in the Bipio world, [learn about it](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
     
 
