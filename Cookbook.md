@@ -2,7 +2,7 @@ Basic graph setups.  Response packet examples just contain id+representation for
 
 ### Email Repeater
 
-Create an SMTP Forwarder Channel :
+Create a SMTP Forwarder Channel :
 ```
 POST /rest/channel
 {
@@ -19,7 +19,7 @@ RESPONSE
 }
 ```
 
-Create a bip with a source edge pointing to "Helo FuBa" :
+Create a SMTP bip with a source edge pointing to "Helo FuBa" :
 ```
 POST /rest/bip
 {
@@ -40,7 +40,7 @@ RESPONSE
 
 ### Email Repeater with Template
 
-Create an SMTP Forwarder Channel :
+Create a SMTP Forwarder Channel :
 ```
 POST /rest/channel
 {
@@ -73,7 +73,7 @@ RESPONSE
 }
 ```
 
-Create a bip with a source edge pointing to My Template, who has an edge to "Helo FuBa"
+Create a SMTP  bip with a source edge pointing to My Template, who has an edge to "Helo FuBa"
 ```
 POST /rest/bip
 {
@@ -109,4 +109,43 @@ RESPONSE
 
 ### Email to RSS
 
+Create a RSS Feed Channel :
+```
+POST /rest/channel
+{
+ action : "syndication.feed",
+ name : "Email > RSS Feed"
+ config : {
+ }
+}
 
+RESPONSE
+{
+ id : "rss channel id"
+}
+```
+
+Create a SMTP  bip with a source edge pointing to RSS Feed
+```
+POST /rest/bip
+{
+ type : "smtp",
+ hub: {
+  source: {
+    transforms: {
+      "rss channel id": {
+        description: "[%source#body_html%]",
+        title: "[%source#subject%]"
+      }
+    },
+    edges: [ "rss channel id" ]
+  }
+}
+}
+
+RESPONSE
+{
+ name : "lcasKQosWire22" // auto generated
+ _repr : "lcasKQosWire22@yourdomain.net"
+}
+```
