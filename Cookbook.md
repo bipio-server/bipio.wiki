@@ -1,4 +1,3 @@
-
 Basic graph setups.  Response packet examples just contain id+representation for brevity.
 
 ### Email Repeater
@@ -83,7 +82,7 @@ POST /rest/bip
   source: {
    transforms: {
     "template channel id": {
-     "message": "Here's a template wrapper for the email, which says : "[%source#body_text%]""
+     "message": "Here's a template wrapper for the email, which says : '[%source#body_text%]'"
     }
    },
    "edges": [ "template channel id" ]
@@ -91,7 +90,7 @@ POST /rest/bip
   "template channel id": {
     "transforms": {
       "email channel id": {
-        "body_html": "[%template channel id#html%]",
+        "body_html": "[%template channel id#message%]",
         "subject": "[%source#subject%]"
       }
     },
