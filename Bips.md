@@ -10,3 +10,88 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 - once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever. 
 - temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
 
+## Neat Features
+
+Bips have some inbuilt characteristics that make them really fun to work with besides simple time or impressions based expiry.  They're like bastions infront of your protected 'channel' ecosystem and can not only accept messages for processing, but serve your protected content as well, to clients you explicitly authorize.  If it sounds complicated, it isn't.  Here's a sample POST to serve a private RSS container to anyone connecting on the endpoint /bip/http/give_me :
+
+```
+POST /rest/channel
+
+{
+  action: "syndication.feed"
+  name: "Fine Art NYC"
+}
+
+RESPONSE
+
+{
+  "id": "41dcc867-bf4a-4e7e-a9a7-cbb6278b0472",
+  "name": "Fine Art NYC",
+  "action": "syndication.feed",
+  "config": {},
+  "note": "",
+  "created": "1383814120707",
+  "_repr": "Create A Feed",
+  "_href": "http://localhost:5000/rest/channel/41dcc867-bf4a-4e7e-a9a7-cbb6278b0472",
+  "_renderers": {
+    "rss": {
+      "description": "RSS 2.0",
+      "description_long": "Serves stored items as an RSS 2.0 Feed",
+      "contentType": "text/xml",
+      "_href": "http://admin.localhost/rpc/render/channel/41dcc867-bf4a-4e7e-a9a7-cbb6278b0472/rss"
+    },
+    "json": {
+      "description": "JSON",
+      "description_long": "Serves stored items as JSON",
+      "contentType": "application/json",
+      "_href": "http://admin.localhost/rpc/render/channel/41dcc867-bf4a-4e7e-a9a7-cbb6278b0472/json"
+    }
+  }
+}
+
+```
+^^ assuming this already exists and has been seeded with data you want to share!
+
+```
+POST /rest/bip
+
+{
+ name : "give_me",
+ type : "http",
+ config : {
+   renderer : {
+     renderer : 'rss',
+     channel_id : '41dcc867-bf4a-4e7e-a9a7-cbb6278b0472'
+   }
+ }
+}
+
+RESPONSE 
+{
+  id: "e5052cdb-afac-48ad-9206-91b8a4c779ce",
+  name: "give_me",
+  domain_id: "5129117f-ed18-9949-7bb1-0000046dacc2",
+  type: "http",
+  config: {
+    renderer : {
+     renderer : 'rss',
+     channel_id : '41dcc867-bf4a-4e7e-a9a7-cbb6278b0472'
+   }
+  },
+  "hub": {
+    "source": {
+      "edges": [ ]
+    }
+  },
+  "note": "",
+  "end_life": {
+    "imp": 0,
+    "time": 0
+  },
+  "paused": false,
+  "icon": "",
+  "created": "1383814366953",
+  "_repr": "http://admin.localhost/bip/http/J7lh9Y",
+  "_href": "http://localhost:5000/rest/bip/e5052cdb-afac-48ad-9206-91b8a4c779ce"
+}
+```
