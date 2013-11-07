@@ -91,7 +91,7 @@ RESPONSE
   "paused": false,
   "icon": "",
   "created": "1383814366953",
-  "_repr": "http://admin.localhost/bip/http/J7lh9Y",
+  "_repr": "http://admin.localhost/bip/http/give_me",
   "_href": "http://localhost:5000/rest/bip/e5052cdb-afac-48ad-9206-91b8a4c779ce"
 }
 ```
