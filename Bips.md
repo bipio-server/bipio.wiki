@@ -74,8 +74,8 @@ RESPONSE
   type: "http",
   config: {
     renderer : {
-     renderer : 'rss',
-     channel_id : '41dcc867-bf4a-4e7e-a9a7-cbb6278b0472'
+     renderer : "rss",
+     channel_id : "41dcc867-bf4a-4e7e-a9a7-cbb6278b0472"
    }
   },
   "hub": {
