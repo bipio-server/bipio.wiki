@@ -14,6 +14,7 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 
 Bips have some inbuilt characteristics that make them really fun to work with besides simple time or impressions based expiry.  They're like bastions infront of your protected 'channel' ecosystem and can not only accept messages for processing, but serve your protected content as well, to clients you explicitly authorize.  If it sounds complicated, it isn't.  Here's a sample POST to serve a private RSS container to anyone connecting on the endpoint /bip/http/give_me :
 
+Assmuming this channel has already been set up and seeded with data you want to share!
 ```
 POST /rest/channel
 
@@ -50,7 +51,6 @@ RESPONSE
 }
 
 ```
-^^ assuming this already exists and has been seeded with data you want to share!
 
 ```
 POST /rest/bip
