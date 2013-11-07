@@ -7,6 +7,6 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 - message delivery implementation, such as transform and fanout can be refactored trivially without changing anything on the client
 - graph structures can be expanded indefinitely and model a wide range of complexity.
 - vertices in the graphs have no other system concerns but the 'one thing they do well', given knowledge of immediately adjacent edges they have everything they need to scale horizontally and vertically.
-- once a bip expires or is otherwised removed, replays are impossible, 
+- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever. 
 - temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
 
