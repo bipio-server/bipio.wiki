@@ -1,14 +1,27 @@
 Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a graph based pipeline called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services.
 
+## Useful why? 
+
+There are many reasons to use an ephemeral graph system, but here's a few highlights
+
+- message delivery implementation, such as transform and fanout can be refactored trivially without changing anything on the client
+- graph structures can be expanded indefinitely and model a wide range of complexity.
+- vertices (channels) can be swapped in-place, dynamically.
+- vertices in the graphs have no other system concerns but the 'one thing they do well', given knowledge of immediately adjacent edges they have everything they need to scale horizontally and vertically.
+- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever. 
+- temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
+
+So lets get into the nitty gritty...
+
 ## Attributes
 
-**name**
+**name** (string, optional) is the unique name which becomes part of the Email, Webook or Trigger endpoint you create.  `name` should be an [RFC821](http://tools.ietf.org/html/rfc821) parsable email address.  Where a name has not been supplied, the system will create a unique short name automatically in its place.
 
-**domain_id** Because bips are named enpoints, they can be attached (softly) to specific domains and namespaced to an app or subdomian.  `domain_id` is the id pointer to the domains resource, the bip should listen on.
+**domain_id** (UUID, optional) Because bips are named enpoints, they can be attached (softly) to specific domains and namespaced to an app or subdomian.  `domain_id` is the id pointer to the domains resource, the bip should listen on.  If `domain_id` is not supplied on bip creation, the default `account_option`.`bip_domain_id` will be applied.
 
-**note** 
+**note** (text, optional) any extra notes you want to attach to this bip can be put here.
 
-**end_life** is a simple expiry structure which indicates at what time, or after how many impressions, this bip should expire.  eg:
+**end_life** (object, optional) is a simple expiry structure which indicates at what time, or after how many impressions, this bip should expire.  eg:
 
     {
       time : '+1d',
@@ -17,11 +30,7 @@ Bips are ephemeral endpoints which consume or emit messages to be transformed or
 
 Where `time` is any datejs parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC. `imp` is an integer which defines the upper limit of impressions for this bip.  When either of these conditions are true, the bip expires based on your default account option setting - ie: it either pauses or deletes.  `end_life` is only enforced if either `time` or `imp` are present.  If they're skipped on POST and you have an `account_option` with a default `end_life` structure, that setting will apply.  To completely skip expiry, set `end_life` and `time` to `0`.
 
-
-
-
-
-**paused**
+**paused** (boolean, optional) Paused bips are still present in the system but do not actively respond to requests, or in the case of Triggers, do not poll for content or emit events.
 
 **binder**
 
@@ -33,16 +42,7 @@ Where `time` is any datejs parsable time or UTC timestamp.  When expiries are sa
 
 **hub**
 
-## Useful why? 
 
-There are many reasons to use an ephemeral graph system, but here's a few highlights
-
-- message delivery implementation, such as transform and fanout can be refactored trivially without changing anything on the client
-- graph structures can be expanded indefinitely and model a wide range of complexity.
-- vertices (channels) can be swapped in-place, dynamically.
-- vertices in the graphs have no other system concerns but the 'one thing they do well', given knowledge of immediately adjacent edges they have everything they need to scale horizontally and vertically.
-- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever. 
-- temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
 
 ## Neat Features
 
