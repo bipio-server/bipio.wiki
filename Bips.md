@@ -4,11 +4,22 @@ Bips are ephemeral endpoints which consume or emit messages to be transformed or
 
 **name**
 
-**domain_id**
+**domain_id** Because bips are named enpoints, they can be attached (softly) to specific domains and namespaced to an app or subdomian.  `domain_id` is the id pointer to the domains resource, the bip should listen on.
 
-**note**
+**note** 
 
-**end_life**
+**end_life** is a simple expiry structure which indicates at what time, or after how many impressions, this bip should expire.  eg:
+
+    {
+      time : '+1d',
+      imp : 10
+    }
+
+Where `time` is any datejs parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC. `imp` is an integer which defines the upper limit of impressions for this bip.  When either of these conditions are true, the bip expires based on your default account option setting - ie: it either pauses or deletes.  `end_life` is only enforced if either `time` or `imp` are present.  If they're skipped on POST and you have an `account_option` with a default `end_life` structure, that setting will apply.  To completely skip expiry, set `end_life` and `time` to `0`.
+
+
+
+
 
 **paused**
 
