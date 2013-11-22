@@ -1,4 +1,26 @@
-Bips are ([AOP](http://en.wikipedia.org/wiki/Aspect-Oriented_Programming)) ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a graph based pipeline called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services.
+Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a graph based pipeline called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services.
+
+## Attributes
+
+**name**
+
+**domain_id**
+
+**note**
+
+**end_life**
+
+**paused**
+
+**binder**
+
+**icon**
+
+**type**
+
+**config**
+
+**hub**
 
 ## Useful why? 
 
