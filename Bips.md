@@ -1,5 +1,7 @@
 Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a graph based pipeline called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services.
 
+A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki, we go a little deeper.
+
 ## Useful why? 
 
 There are many reasons to use an ephemeral graph system, but here's a few highlights
