@@ -1,5 +1,4 @@
 
-
 Given a Text Template Channel :
 ```
 POST /rest/channel
