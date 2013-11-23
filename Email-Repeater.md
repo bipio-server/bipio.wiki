@@ -1,5 +1,3 @@
-### Email Repeater
-
 Create a SMTP Forwarder Channel :
 ```
 POST /rest/channel
