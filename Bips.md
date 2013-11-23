@@ -6,12 +6,13 @@ A quick at-a-glance API resource spec for 'bips' can be found on the [bipio webs
 
 There are many reasons to use an ephemeral graph system, but here's a few highlights
 
-- message delivery implementation, such as transform and fanout can be refactored trivially without changing anything on the client
-- graph structures can be expanded indefinitely and model a wide range of complexity.
-- vertices (channels) can be swapped in-place, dynamically.
+- message delivery implementation, such as transform and fanout can be refactored trivially without changing anything on the client, as vertices can be swapped in-place dynamically.
+
 - vertices in the graphs have no other system concerns but the 'one thing they do well', given knowledge of immediately adjacent edges they have everything they need to scale horizontally and vertically.
-- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever. 
-- temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
+
+- graph structures, coupled with a general [pipe and filter](http://en.wikipedia.org/wiki/Pipeline_(software)) pattern, are perfect for modeling simple or complex workflows. 
+
+- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
 
 So lets get into the nitty gritty...
 
