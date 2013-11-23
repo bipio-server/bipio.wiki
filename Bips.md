@@ -30,7 +30,7 @@ Files can be posted to http bips like any regular http endpoint and they can als
 
     curl --form "file=@somefile.jpg" http://username:password@development.local:5000/bip/http/simple_proxy?title=hi there
 
-**trigger**
+**trigger** just sits there passively and has no public facing endpoint.  Triggers are bound to a certain class of Channel/component called an emitter, and they fire periodically to poll for changes or new messages from whichever channel they're bound to.
 
 ## Attributes
 
@@ -53,13 +53,13 @@ Where `time` is any datejs parsable time or UTC timestamp.  When expiries are sa
 
 **binder**
 
-**icon**
+**icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically slurp up that icon and inject it into config so you don't have to worry.
 
 **type**
 
 **config**
 
-**hub**
+**hub** (object, optional) The hub is the most complex part of a bip, it does all the work.  Hub is a graph structure where each vertex is a channel, and every edge defines a data transform to have the `export` (output) from one service as the `import` (input) to the next adjacent one.
 
 
 
