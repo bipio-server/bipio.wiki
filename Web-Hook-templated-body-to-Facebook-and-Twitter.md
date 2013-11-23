@@ -1,9 +1,3 @@
-Basic graph setups.  Response packet examples just contain id+representation for brevity.
-
-
-
-### Web Hook templated body to Facebook and Twitter
-
 Create a Template Channel
 ```
 POST /rest/channel
