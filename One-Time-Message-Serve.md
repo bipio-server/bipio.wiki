@@ -1,4 +1,3 @@
-
 Given a Text Template Channel :
 ```
 POST /rest/channel
@@ -43,3 +42,6 @@ RESPONSE
  _repr : "http://yourdomain.net/bip/http/J8yg3ef"
 }
 ```
+
+Depending on your `account_option`.`bip_expire_behavior` setting, this bip will either pause or delete after the first impression.
+
