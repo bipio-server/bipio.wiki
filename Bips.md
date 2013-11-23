@@ -24,7 +24,7 @@ There's a few different types of bip which you can use to perform work which hav
 
 Files can be posted to http bips like any regular http endpoint and they can also honor HTTP Basic Authentication using either your API key or a custom username/password pair for the endpoint (highly recommended).
 
-    curl --form "file=@somefile.jpg" http://username:password@development.local:5000/bip/http/simple_proxy?title=hi there
+`curl --form "file=@somefile.jpg" http://username:password@development.local:5000/bip/http/simple_proxy?title=hi there`
 
 **trigger**
 
