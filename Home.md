@@ -15,13 +15,23 @@ These resources use HTTP Basic Authentication, to provide a basic auth wrapper f
 It uses MongoDB for data persistence (some Channel's persist directly to disk also), and RabbitMQ for managing message queuing, delivery and [parallelization](http://en.wikipedia.org/wiki/Automatic_parallelization).  The overall architecture ends up looking like so :
 
 +----------------------+   +--------------------+   +---------------------+
+
 |  Proxy               |-->|   BipIO API        |-->|   RabbitMQ          |
+
 +----------------------+   +--------------------+   +---------------------+
+
                                      |
+
                            +--------\ /---------+
+
                            |   MongoDB          |
+
                            |--------------------|
+
                            |                    |
+
                            |                    |
+
                            |                    |
+
                            +--------------------+
