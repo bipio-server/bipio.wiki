@@ -54,3 +54,5 @@ RESPONSE
  _repr : "Muddy Colors Sync"
 }
 ```
+
+Bipio will invoke this trigger periodically, any new messages will be emitted across the hub to the feed container.
