@@ -2,6 +2,20 @@
 
 Assuming you've gone through the Insallation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) and have the server running, nows a good time to come to terms with the general architecture of Bipio and some if its main concepts.  Don't worry, you'll soon be on your way to creating useful graphs!
 
+
+## Useful why? 
+
+There are many reasons to use an ephemeral graph system, but here's a few highlights
+
+- message delivery implementation, such as transform and fanout can be refactored trivially without changing anything on the client, as vertices can be swapped in-place dynamically.
+
+- vertices in the graphs have no other system concerns but the 'one thing they do well', given knowledge of immediately adjacent edges they have everything they need to scale horizontally and vertically.
+
+- graph structures, coupled with a general [pipe and filter](http://en.wikipedia.org/wiki/Pipeline_(software) pattern are perfect for modeling simple or complex workflows because, as described individual components can be hoisted out and replaced with an alternative.  For example, say you have a workflow that includes cloud based file storage, you can ideally just pull that out and replace it with another service or push to multiple stores simultaneously by simply adding or removing edges.
+
+- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
+
+
 ## Architecture
 
 Bipio is a light weight [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) [JSON](http://www.json.org/) [API](http://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs) which sits ontop of [ExpressJS](http://expressjs.com) for managing the creation of message transformation pipelines and related message distribution.  The API is namespaced like so
