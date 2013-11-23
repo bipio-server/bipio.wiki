@@ -1,6 +1,3 @@
-
-### Email to RSS
-
 Create a RSS Feed Channel :
 ```
 POST /rest/channel
