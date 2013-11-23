@@ -2,6 +2,8 @@ Bips are ephemeral endpoints which consume or emit messages to be transformed or
 
 A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki, we go a little deeper.
 
+![Sample Hub](https://www.dropbox.com/s/0sbd6k88s9tn9b8/bipio_hub_sample_docs.png)
+
 ## Useful why? 
 
 There are many reasons to use an ephemeral graph system, but here's a few highlights
