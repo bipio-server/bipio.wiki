@@ -14,7 +14,19 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 
 - once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz. Nothing about the endpoint is of semantic value.
 
-So lets get into the nitty gritty...
+## 3 Flavors
+
+There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip, the `type` and `config` parameters will indicate the type.
+
+**smtp** is an inbound SMTP endpoint (email address/alias) which acts as any other email address but is 1-way only.  smtp bips accept email and then distribute that message including any attachments across their delivery graph (hub).
+
+**http** is a web hook which can accept GET/POST requests and push whatever messages it receives across the hub.  PUT/DELETE is not supported.
+
+Files can be posted to http bips like any regular http endpoint and they can also honor HTTP Basic Authentication using either your API key or a custom username/password pair for the endpoint (highly recommended).
+
+    curl --form "file=@somefile.jpg" http://username:password@development.local:5000/bip/http/simple_proxy?title=hi there
+
+**trigger**
 
 ## Attributes
 
