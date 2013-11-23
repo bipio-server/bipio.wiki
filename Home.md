@@ -12,4 +12,16 @@ Bipio is a light weight [RESTful](http://en.wikipedia.org/wiki/Representational_
 
 These resources use HTTP Basic Authentication, to provide a basic auth wrapper for interacting with the system.  API resources expect an account username and API Token to authenticate.  Domain level Bips (http bips) can use Username/Token pair, custom username/password or no authentication at all.  By itself, Bipio does not provide SSL termination or any load balancing beyond [node-cluster](http://nodejs.org/api/cluster.html) and this should be delegated to a forward proxy such as NginX, Apache or HAProxy.
 
-It uses MongoDB for data persistence (some Channel's persist directly to disk also), and RabbitMQ for managing message queuing, delivery and [parallelization](http://en.wikipedia.org/wiki/Automatic_parallelization).
+It uses MongoDB for data persistence (some Channel's persist directly to disk also), and RabbitMQ for managing message queuing, delivery and [parallelization](http://en.wikipedia.org/wiki/Automatic_parallelization).  The overall architecture ends up looking like so :
+
++----------------------+   +--------------------+   +---------------------+
+|  Proxy               |-->|   BipIO API        |-->|   RabbitMQ          |
++----------------------+   +--------------------+   +---------------------+
+                                     |
+                           +--------\ /---------+
+                           |   MongoDB          |
+                           |--------------------|
+                           |                    |
+                           |                    |
+                           |                    |
+                           +--------------------+
