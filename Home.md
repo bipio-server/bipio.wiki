@@ -20,3 +20,7 @@ It uses MongoDB for data persistence (some Channel's persist directly to disk al
                            +--------\ /---------+
                            |      MongoDB       |
                            +--------------------+</pre>
+
+
+
+
