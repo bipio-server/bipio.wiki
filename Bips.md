@@ -1,8 +1,10 @@
+![Sample Hub](https://photos-2.dropbox.com/t/0/AABkHRT9RncSn2TP7a1n88jxbWkHu4aBoYmM4LxUllHx0g/12/95203336/png/1024x768/3/1385240400/0/2/bipio_hub_sample_docs.png/jztjTPchgVNB8_PfrQ2J0hdDKHy5lgOWY6RmeXUcMIE)
+
 Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a graph based pipeline called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services.
 
 A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki, we go a little deeper.
 
-![Sample Hub](https://photos-2.dropbox.com/t/0/AABkHRT9RncSn2TP7a1n88jxbWkHu4aBoYmM4LxUllHx0g/12/95203336/png/1024x768/3/1385240400/0/2/bipio_hub_sample_docs.png/jztjTPchgVNB8_PfrQ2J0hdDKHy5lgOWY6RmeXUcMIE)
+
 
 ## Useful why? 
 
