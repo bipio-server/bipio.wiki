@@ -41,9 +41,11 @@ POST /rest/bip
  }
  hub : {
    "source" : {
-      edges : [ "follow_user" ],
+      edges : [ "follow_user channel id" ],
       transforms : {
-        user_id : "[%new_follower channel id#user_id%]"
+        "follow_user channel id" : {
+          user_id : "[%new_follower channel id#user_id%]"
+        }
       }
    }
  }
