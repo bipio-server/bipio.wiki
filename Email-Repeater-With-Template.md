@@ -48,7 +48,7 @@ POST /rest/bip
   "template channel id": {
     "transforms": {
       "email channel id": {
-        "body_html": "[%template channel id#message%]",
+        "body_text": "[%template channel id#message%]",
         "subject": "[%source#subject%]"
       }
     },
