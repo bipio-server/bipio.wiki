@@ -32,7 +32,7 @@ RESPONSE
 Why two channels?  Because Subscribe is just a trigger, feed is an aggregator - 1:1 or many:1
 
 
-Create a Trigger bip with an edge pointing to "Helo FuBa" :
+Create a Trigger bip with an edge pointing to "Creative Feed" :
 ```
 POST /rest/bip
 {
