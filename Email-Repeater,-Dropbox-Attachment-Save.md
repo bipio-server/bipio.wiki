@@ -1,3 +1,5 @@
+#### Save any incoming attachment to an email to my dropbox account under /email/attachments/{email address}/{subject}
+
 Create a SMTP Forwarder Channel :
 ```
 POST /rest/channel
@@ -43,7 +45,7 @@ POST /rest/bip
     "source": {
       "transforms": {
         "891dcd45-792f-4af4-85dd-ca10f5a8bb8a": {
-          "base_dir": "attachments/[%source#reply_to%]"
+          "base_dir": "attachments/[%source#reply_to%]/[%source#subject%]"
         },
         "d8c35967-d9f4-427b-9aaf-bd542d5e2931": {
           "reply_to": "[%source#reply_to%]",
