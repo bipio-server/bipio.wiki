@@ -32,10 +32,19 @@ Files can be posted to http bips like any regular http endpoint and they can als
 
     {
       time : '+1d',
-      imp : 10
+      imp : 10,
+      action : 'pause'
     }
 
-Where `time` is any datejs parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC. `imp` is an integer which defines the upper limit of impressions for this bip.  When either of these conditions are true, the bip expires based on your default account option setting - ie: it either pauses or deletes.  `end_life` is only enforced if either `time` or `imp` are present.  If they're skipped on POST and you have an `account_option` with a default `end_life` structure, that setting will apply.  To completely skip expiry, set `end_life` and `time` to `0`.
+`time` is any datejs parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC. 
+
+`imp` is an integer which defines the upper limit of impressions for this bip.  
+
+`action` is applied to either `pause` or `delete` the bip when either of `time` or `imp` conditions are met.
+
+`end_life` is only enforced if either `time` or `imp` are present.  If they're skipped on POST and you have an `account_option` with a default `end_life` structure, that setting will apply.  Similarly, where `action` has not been supplied the `account_option`.`bip_expiry_behavior` setting will apply.
+
+To skip all expiry, set `end_life` and `time` to `0`.
 
 **paused** (boolean, optional) Paused bips are still present in the system but do not actively respond to requests, or in the case of Triggers, do not poll for content or emit events.
 
@@ -43,7 +52,10 @@ Where `time` is any datejs parsable time or UTC timestamp.  When expiries are sa
 
 **icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically slurp up that icon and inject it into config so you don't have to worry.
 
-**type**
+**type** (string, optional, http|smtp|trigger) Indicates the type of bip this should be.  
+* `http` is a HTTP endpoint, which resolve to http://{username}.{host}/bip/http/{bip name}
+* `smtp` is an inbound email alias, {bip name}@{username}.{host}
+* `trigger` will invoke its emitter channel as specified in the bips `config`, periodically
 
 **config**
 
