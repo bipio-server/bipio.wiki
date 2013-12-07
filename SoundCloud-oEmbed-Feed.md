@@ -82,8 +82,7 @@ Now to track SoundCloud favorites and automatically push them into an RSS feed w
         "action": "pause",
         "time": 0,
         "imp": 0
-    },
-    "paused": false
+    }
 }
 
 RESPONSE
