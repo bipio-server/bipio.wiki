@@ -18,7 +18,7 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 
 The BipIO HTTP API uses [HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) where username is the account username, and password is a generated API token.  
 
-`curl --form "file=@somefile.jpg" http://admin:4a4b27ec88763a3c371916d2e23a2000@bipio.local:5000/rest/bip/637658bb-eb15-4d59-9e0e-abb39021e40e`
+`curl http://admin:4a4b27ec88763a3c371916d2e23a2000@bipio.local:5000/rest/bip/637658bb-eb15-4d59-9e0e-abb39021e40e`
 
 When you set up BipIO for the first time, take note of the generated token for your primary account.  If a token has been misplaced, run `tools/token_regen.js {account uuid}` to regenerate a token for the target account uuid.
 
@@ -35,7 +35,33 @@ HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest`
 * [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Channels)
 * [`/rest/domain/:id?`](https://github.com/bipio-server/bipio/wiki/Domains)
 
-Where `id` has been omitted, GET will return a list collection.
+Where `id` has been omitted, GET will return a list collection.  Lists accept `page`, `page_size`, `order_by` GET parameters.
+
+``
+GET /rest/domain?page=1&page_size=10&order_by=recent
+
+{
+  "page": 1,
+  "page_size": 10,
+  "num_pages": 1,
+  "order_by": "recent",
+  "total": 2,
+  "data": [
+    {
+      "id": "664616d3-5caf-ab09-b398-000012b5e920",
+      "name": "docuser.bip.io",
+      "_repr": "docuser.bip.io",
+      "_href": "https://api.bip.io/rest/domain/664616d3-5caf-ab09-b398-000012b5e920"
+    },
+    {
+      "id": "61bea7bc-37dd-3368-9b36-00006fa6319e",
+      "name": "mydomain.com",
+      "_repr": "mydomain.com",
+      "_href": "https://api.bip.io/rest/domain/61bea7bc-37dd-3368-9b36-00006fa6319e"
+    }
+  ]
+}
+``
 
 ### RPC
 
