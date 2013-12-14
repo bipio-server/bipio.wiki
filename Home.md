@@ -68,7 +68,7 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 [RPC's](http://en.wikipedia.org/wiki/Remote_procedure_call)
 
 
-* `/rpc/describe/:model/:submodel`
+* [`/rpc/describe/:model/:submodel`](https://github.com/bipio-server/bipio/wiki/Describing-Models)
 * `/rpc/render/channel/:channel_id/:renderer`
 * `/rpc/oauth/:pod_name/:auth_method`
 * `/rpc/pod/:pod_name/:action/:method/:channel_id`
