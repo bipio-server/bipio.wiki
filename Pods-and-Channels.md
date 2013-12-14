@@ -17,3 +17,10 @@ A Channel is an instance of a Pod's method, with an interface denormalized to 4 
 For some Channels, it makes no sense to have two instances of the same kind present at any time.  These channels are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating channels in an automated fashion.
 
 #### Channel Renderers
+
+#### OAuth
+
+
+#### Issuer Tokens
+
+
