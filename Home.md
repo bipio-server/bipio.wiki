@@ -2,7 +2,6 @@
 
 Assuming you've gone through the Insallation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md), have the server running and know what Bipio _is_, nows a good time to come to terms with the general architecture of Bipio and some if its main concepts.  Don't worry, you'll soon be on your way to creating useful graphs!
 
-
 ## Useful why? 
 
 There are many reasons to use an ephemeral graph system, but here's a few highlights
@@ -29,7 +28,7 @@ HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest`
 
 ### REST
 
-  REST Resources honor GET/POST/PUT/DELETE.  POST/DELETE is not supported for `account_option`.
+  [REST Resources](http://en.wikipedia.org/wiki/Representational_state_transfer) honor GET/POST/PUT/DELETE.  POST/DELETE is not supported for `account_option`.
 
 * [`/rest/account_option/:id?`](https://github.com/bipio-server/bipio/wiki/Account-Options)
 * [`/rest/bip/:id?`](https://github.com/bipio-server/bipio/wiki/Bips)
@@ -39,6 +38,9 @@ HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest`
 Where `id` has been omitted, GET will return a list collection.
 
 ### RPC
+
+[RPC's](http://en.wikipedia.org/wiki/Remote_procedure_call)
+
 
 * `/rpc/describe/:model/:submodel`
 * `/rpc/render/channel/:channel_id/:renderer`
