@@ -15,6 +15,27 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 
 - once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz, and it may or may not exist. Similarly nothing about the endpoint needs to have a name with any semantic value because even the underlying delivery strategy for a single endpoint may be constantly changing.
 
+## Authentication
+
+## API
+
+* `/rest/bip`
+* `/rest/channel`
+* `/rest/account_auth`
+* `/rest/domain`
+* `/rpc/describe/:model/:submodel`
+* `/rpc/render/channel/:channel_id/:renderer`
+* `/rpc/oauth/:pod_name/:auth_method`
+* `/rpc/pod/:pod_name/:action/:method/:channel_id`
+* `/rpc/get_referer_hint`
+* `/rpc/create_from_referer`
+* `/rpc/get_transform_hint`
+* `/rpc/share`
+* `/rpc/share/list`
+* `/rpc/unshare`
+* `/rpc/set_default`
+* `/rpc/domain/confirm`
+
 
 ## Architecture
 
