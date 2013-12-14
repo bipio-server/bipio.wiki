@@ -4,8 +4,6 @@ A quick at-a-glance API resource spec for 'bips' can be found on the [bipio webs
 
 ![Sample Hub](https://photos-2.dropbox.com/t/0/AABkHRT9RncSn2TP7a1n88jxbWkHu4aBoYmM4LxUllHx0g/12/95203336/png/1024x768/3/1385240400/0/2/bipio_hub_sample_docs.png/jztjTPchgVNB8_PfrQ2J0hdDKHy5lgOWY6RmeXUcMIE)
 
-
-
 ## 3 Flavors
 
 There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip, the `type` and `config` parameters will indicate the type.
@@ -61,8 +59,84 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **hub** (object, optional) The hub is the most complex part of a bip, it does all the work.  Hub is a graph structure where each vertex is a channel, and every edge defines a data transform to have the `export` (output) from one service as the `import` (input) to the next adjacent one.
 
+## Request/Response Example
 
+### Request
+```
+POST /rest/bip
 
+{
+  "domain_id": "5129117f-ed18-9949-7bb1-0000046dacc2",
+  "type": "smtp",
+  "config": [        
+  ],
+  "hub": {
+    "source": {
+      "edges": [
+        "d8c35967-d9f4-427b-9aaf-bd542d5e2931"
+      ],
+      "transforms": {
+        "d8c35967-d9f4-427b-9aaf-bd542d5e2931": {
+          "subject": "[%source#subject%]",
+          "body_html": "[%source#body_html%]",
+          "body_text": "[%source#body_text%]",
+          "reply_to": "[%source#reply_to%]"
+        }
+      }
+    }
+  },
+  "icon": "",
+  "note": "",
+  "end_life": {
+      "action": "delete",
+      "time": 0,
+      "imp": 0
+  },
+  "paused": false
+}
+```
+
+### Response
+```
+{
+  "id": "a9278740-9837-4fe9-b968-2a0778d54a84",
+  "name": "JA4CfS7",
+  "domain_id": "5129117f-ed18-9949-7bb1-0000046dacc2",
+  "type": "smtp",
+  "config": [        
+  ],
+  "hub": {
+    "source": {
+      "edges": [
+        "d8c35967-d9f4-427b-9aaf-bd542d5e2931"
+      ],
+      "transforms": {
+        "d8c35967-d9f4-427b-9aaf-bd542d5e2931": {
+          "subject": "[%source#subject%]",
+          "body_html": "[%source#body_html%]",
+          "body_text": "[%source#body_text%]",
+          "reply_to": "[%source#reply_to%]"
+        }
+      }
+    }
+  },
+  "icon": "",
+  "note": "",
+  "end_life": {
+      "action": "delete",
+      "time": 0,
+      "imp": 0
+  },
+  "paused": false,
+  "_repr": "JA4CfS7@michael.dev-local.bip.io:5000",
+  "binder": [        
+  ],
+  "app_id": "",
+  "created": "1386306162162",
+  "_imp_actual": 0,
+  "_href": "http://bipio.local:5000/rest/bip/a9278740-9837-4fe9-b968-2a0778d54a84"
+}
+```
 ## Neat Features
 
 Bips have some inbuilt characteristics that make them really fun to work with besides simple time or impressions based expiry.  They're like bastions infront of your protected 'channel' ecosystem and can not only accept messages for processing, but serve your protected content as well, to clients you explicitly authorize.  If it sounds complicated, it isn't.  Here's a sample POST to serve a private RSS container to anyone connecting on the endpoint /bip/http/give_me :
