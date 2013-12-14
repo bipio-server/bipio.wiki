@@ -25,15 +25,18 @@ When you set up BipIO for the first time, take note of the generated token for y
 
 ## API
 
-HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest` and `/rpc` respectively. Any endpoint returning JSON will honor [JSONP](http://en.wikipedia.org/wiki/JSONP) by setting a `callback=my_function` GET parameter.
+HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest` and `/rpc` respectively. [JSONP](http://en.wikipedia.org/wiki/JSONP) is supported with a `callback=your_function` GET parameter.
 
 ### REST
 
-  REST Resources honor GET/POST/PUT/DELETE
-* `/rest/bip`
-* `/rest/channel`
-* `/rest/account_auth`
-* `/rest/domain`
+  REST Resources honor GET/POST/PUT/DELETE.  POST/DELETE is not supported for `account_option`.
+
+* `[/rest/account_option/:id?](https://github.com/bipio-server/bipio/wiki/Account-Options)`
+* `[/rest/bip/:id?](https://github.com/bipio-server/bipio/wiki/Bips)`
+* `[/rest/channel/:id?](https://github.com/bipio-server/bipio/wiki/Channels)`
+* `[/rest/domain/:id?](https://github.com/bipio-server/bipio/wiki/Domains)`
+
+Where `id` has been omitted, GET will return a list collection.
 
 ### RPC
 
