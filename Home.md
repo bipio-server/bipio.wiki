@@ -31,10 +31,10 @@ HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest`
 
   REST Resources honor GET/POST/PUT/DELETE.  POST/DELETE is not supported for `account_option`.
 
-* `[/rest/account_option/:id?](https://github.com/bipio-server/bipio/wiki/Account-Options)`
-* `[/rest/bip/:id?](https://github.com/bipio-server/bipio/wiki/Bips)`
-* `[/rest/channel/:id?](https://github.com/bipio-server/bipio/wiki/Channels)`
-* `[/rest/domain/:id?](https://github.com/bipio-server/bipio/wiki/Domains)`
+* [`/rest/account_option/:id?`](https://github.com/bipio-server/bipio/wiki/Account-Options)
+* [`/rest/bip/:id?`](https://github.com/bipio-server/bipio/wiki/Bips)
+* [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Channels)
+* [`/rest/domain/:id?`](https://github.com/bipio-server/bipio/wiki/Domains)
 
 Where `id` has been omitted, GET will return a list collection.
 
