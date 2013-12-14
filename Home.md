@@ -70,8 +70,8 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 
 * [`/rpc/describe/:model/:submodel`](https://github.com/bipio-server/bipio/wiki/Describing-Models)
 * [`/rpc/render/channel/:channel_id/:renderer`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#channel-renderers)
-* `/rpc/oauth/:pod_name/:auth_method`
-* `/rpc/pod/:pod_name/:action/:method/:channel_id`
+* [`/rpc/oauth/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#oauth)
+* [`/rpc/issuer_token/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#issuer-tokens)
 * `/rpc/get_referer_hint`
 * `/rpc/create_from_referer`
 * `/rpc/get_transform_hint`
