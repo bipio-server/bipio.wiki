@@ -37,7 +37,7 @@ HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest`
 
 Where `id` has been omitted, GET will return a list collection.  Lists accept `page`, `page_size`, `order_by` GET parameters.
 
-``
+```
 GET /rest/domain?page=1&page_size=10&order_by=recent
 
 {
@@ -61,7 +61,7 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
     }
   ]
 }
-``
+```
 
 ### RPC
 
