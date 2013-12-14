@@ -128,7 +128,7 @@ POST /rest/bip
       "imp": 0
   },
   "paused": false,
-  "_repr": "JA4CfS7@michael.dev-local.bip.io:5000",
+  "_repr": "JA4CfS7@admin.bipio.local",
   "binder": [        
   ],
   "app_id": "",
