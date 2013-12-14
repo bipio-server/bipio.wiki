@@ -8,86 +8,86 @@ Where model is one of :
 
 ```
 {
-"*": {
-"properties": {
-"_files": {
-"type": "array",
-"description": "File Objects"
-},
-"_client": {
-"type": "string",
-"description": "Sender Info",
-"oneOf": [
-{
-"$ref": "#/definitions/client_attribute"
-}
-]
-},
-"_bip": {
-"type": "string",
-"description": "Bip Info",
-"oneOf": [
-{
-"$ref": "#/definitions/bip_attribute"
-}
-]
-}
-},
-"definitions": {
-"client_attribute": {
-"description": "Connecting client attributes",
-"enum": [
-"host",
-"repr"
-]
-},
-"bip_attribute": {
-"description": "This Bip's attribute",
-"enum": [
-"name",
-"type",
-"config",
-"_repr"
-]
-}
-}
-},
-"smtp": {
-"properties": {
-"subject": {
-"type": "string",
-"description": "Message Subject"
-},
-"body_text": {
-"type": "string",
-"description": "Text Message Body"
-},
-"body_html": {
-"type": "string",
-"description": "HTML Message Body"
-},
-"reply_to": {
-"type": "string",
-"description": "Sender"
-}
-},
-"definitions": {}
-},
-"http": {
-"properties": {
-"title": {
-"description": "Message Title"
-},
-"body": {
-"description": "Message Body"
-}
-},
-"definitions": {}
-},
-"trigger": {
-"properties": {},
-"definitions": {}
-}
+  "*": {
+    "properties": {
+      "_files": {
+        "type": "array",
+        "description": "File Objects"
+      },
+      "_client": {
+        "type": "string",
+        "description": "Sender Info",
+        "oneOf": [
+        {
+          "$ref": "#/definitions/client_attribute"
+        }
+        ]
+      },
+      "_bip": {
+        "type": "string",
+        "description": "Bip Info",
+        "oneOf": [
+        {
+          "$ref": "#/definitions/bip_attribute"
+        }
+        ]
+      }
+    },
+    "definitions": {
+      "client_attribute": {
+        "description": "Connecting client attributes",
+        "enum": [
+        "host",
+        "repr"
+        ]
+      },
+      "bip_attribute": {
+        "description": "This Bip's attribute",
+        "enum": [
+        "name",
+        "type",
+        "config",
+        "_repr"
+        ]
+      }
+    }
+  },
+  "smtp": {
+    "properties": {
+      "subject": {
+        "type": "string",
+        "description": "Message Subject"
+      },
+      "body_text": {
+        "type": "string",
+        "description": "Text Message Body"
+      },
+      "body_html": {
+        "type": "string",
+        "description": "HTML Message Body"
+      },
+      "reply_to": {
+        "type": "string",
+        "description": "Sender"
+      }
+    },
+    "definitions": {}
+  },
+  "http": {
+    "properties": {
+      "title": {
+        "description": "Message Title"
+      },
+      "body": {
+        "description": "Message Body"
+      }
+    },
+    "definitions": {}
+  },
+  "trigger": {
+    "properties": {},
+    "definitions": {}
+  }
 }
 ```
 
