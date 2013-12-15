@@ -10,6 +10,8 @@ The Domain resource lets you attach A/CNAME/MX resource records for external dom
 * channel_id (string, UUID) Channel ID
 * renderer (string) Channel renderer name
 
+Where no renderer structure has been supplied, HTTP requests to the domain will return a 404
+
 ### Sample Request
 ```
 GET /rest/domain/
