@@ -65,10 +65,9 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 }
 ```
 
-### RPC
+### RPC 
 
-[RPC's](http://en.wikipedia.org/wiki/Remote_procedure_call)
-
+[RPC's](http://en.wikipedia.org/wiki/Remote_procedure_call) provide certain behaviors and helpers for performing work, negotiating authentication or generating content.
 
 * [`/rpc/describe/:model/:submodel`](https://github.com/bipio-server/bipio/wiki/Describing-Models)
 * [`/rpc/render/channel/:channel_id/:renderer`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#channel-renderers)
