@@ -1,4 +1,4 @@
-Certain entities in BipIO can be 'described' to programmatically discover characteristics about certain resources using a variant of [JSON Schema](http://json-schema.org).  To describe a resource, use the convention :
+Certain entities in BipIO can be 'described' to programmatically discover characteristics about resources using a variant of [JSON Schema](http://json-schema.org).  To describe a resource, use the convention :
 
 `/rpc/describe/:model/:type?`
 
