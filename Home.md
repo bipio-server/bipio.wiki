@@ -32,7 +32,7 @@ When you set up BipIO for the first time, take note of the generated token for y
 
 * [`/rest/account_option/:id?`](https://github.com/bipio-server/bipio/wiki/Account-Options)
 * [`/rest/bip/:id?`](https://github.com/bipio-server/bipio/wiki/Bips)
-* [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Channels)
+* [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
 * [`/rest/domain/:id?`](https://github.com/bipio-server/bipio/wiki/Domains)
 
 Where `id` has been omitted, GET will return a list collection.  Lists accept `page`, `page_size`, `order_by` GET parameters.
