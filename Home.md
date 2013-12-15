@@ -30,9 +30,7 @@ When you set up BipIO for the first time, take note of the generated token for y
 
   [REST Resources](http://en.wikipedia.org/wiki/Representational_state_transfer) honor GET/POST/PUT/DELETE.  
 
-POST/DELETE is not supported for `account_option`.
-
-* [`/rest/account_option/:id?`](https://github.com/bipio-server/bipio/wiki/Account-Options)
+* [`/rest/account_option/:id?`](https://github.com/bipio-server/bipio/wiki/Account-Options) POST/DELETE is not supported for `account_option`.
 * [`/rest/bip/:id?`](https://github.com/bipio-server/bipio/wiki/Bips)
 * [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
 * [`/rest/domain/:id?`](https://github.com/bipio-server/bipio/wiki/Domains)
