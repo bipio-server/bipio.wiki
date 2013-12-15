@@ -74,7 +74,7 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 * [`/rpc/render/channel/:channel_id/:renderer`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#channel-renderers)
 * [`/rpc/oauth/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#oauth)
 * [`/rpc/issuer_token/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#issuer-tokens)
-* `/rpc/get_referer_hint`
+* [`/rpc/get_referer_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Referer-Hint)
 * `/rpc/create_from_referer`
 * `/rpc/get_transform_hint`
 * `/rpc/share`
