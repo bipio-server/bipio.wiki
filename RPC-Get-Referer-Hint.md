@@ -4,10 +4,6 @@ Given a HTTP Referer header or explicit referer argument, returns a usable refer
 
 ```
 GET /rpc/get_referer?referer=http://news.ycombinator.com/user?id=feralmoan HTTP/1.1
-```
-
-```
-200 OK
 
 {
     hint: "ycombninator",
