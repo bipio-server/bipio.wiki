@@ -1,6 +1,6 @@
 `get_referer_hint`
 
-Given a HTTP Referer header or explicit referer argument, returns a semantically 'valuable' referer name.  Referer argument takes precedence.
+Given a HTTP Referer header or explicit referer argument, returns a semantically 'valuable' referer name.  Referer argument takes precedence over HTTP REFERER header.
 
 ```
 GET /rpc/get_referer?referer=http://news.ycombinator.com/user?id=feralmoan HTTP/1.1
