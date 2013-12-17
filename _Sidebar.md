@@ -14,5 +14,5 @@
 * [One Time Message Serve](https://github.com/bipio-server/bipio/wiki/One-Time-Message-Serve)
 * [RSS Atom Subscribe](https://github.com/bipio-server/bipio/wiki/RSS-Atom-Subscribe)
 * [Twitter Followback](https://github.com/bipio-server/bipio/wiki/Twitter-Followback)
-* [SoundCloud oEmbed (native) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-(native)-Feed)
+* [SoundCloud oEmbed (native) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-native-Feed)
 * [SoundCloud oEmbed (embedly) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-Feed)
