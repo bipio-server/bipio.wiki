@@ -2,6 +2,13 @@
 
 Assuming you've gone through the Insallation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md), have the server running and know what Bipio _is_, nows a good time to come to terms with the general architecture of Bipio and some if its main concepts.  Don't worry, you'll soon be on your way to creating useful graphs!
 
+## Contents
+
+* [API](https://github.com/bipio-server/bipio/wiki#api)
+ * [Authentication](https://github.com/bipio-server/bipio/wiki#authentication)
+ * [REST Endpoints](https://github.com/bipio-server/bipio/wiki#rest)
+ * [RPC Endpoints](https://github.com/bipio-server/bipio/wiki#rpc)
+
 ## Useful why? 
 
 There are many reasons to use an ephemeral graph system, but here's a few highlights
