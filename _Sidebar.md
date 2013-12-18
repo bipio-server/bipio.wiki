@@ -16,4 +16,4 @@
 * [Twitter Followback](https://github.com/bipio-server/bipio/wiki/Twitter-Followback)
 * [SoundCloud oEmbed (native) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-native-Feed)
 * [SoundCloud oEmbed (embedly) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-Feed)
-* [Sync your Instagrams to Dropbox](https://github.com/bipio-server/bipio/wiki/Sync-Instagram-Media-to-Dropbox)
+* [Instagram Media Sync to Dropbox](https://github.com/bipio-server/bipio/wiki/Instagram-Media-Sync-to-Dropbox)
