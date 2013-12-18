@@ -18,9 +18,9 @@ Create a Dropbox Save File Channel :
 POST /rest/channel
 {
  action : "dropbox.save_file",
- name : "Attachments Store"
+ name : "Instagram Backup"
  config : {
-   base_dir : "email"
+   base_dir : "instagram"
  }
 }
 
