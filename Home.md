@@ -99,7 +99,9 @@ Bipio is a light weight [RESTful](http://en.wikipedia.org/wiki/Representational_
 
 These resources use HTTP Basic Authentication, to provide a basic auth wrapper for interacting with the system.  API resources expect an account username and API Token to authenticate.  Domain level Bips (http bips) can use Username/Token pair, custom username/password or no authentication at all.  By itself, Bipio does not provide SSL termination or any load balancing beyond [node-cluster](http://nodejs.org/api/cluster.html) and this should be delegated to a forward proxy such as NginX, Apache or HAProxy.
 
-It uses MongoDB for data persistence (some Channel's persist directly to disk also), and RabbitMQ for managing message queuing, delivery and [parallelization](http://en.wikipedia.org/wiki/Automatic_parallelization).  The overall architecture ends up looking like so :
+It uses MongoDB for data persistence (some Channel's persist directly to disk also), and RabbitMQ for managing message queuing, delivery and [parallelization](http://en.wikipedia.org/wiki/Automatic_parallelization).  
+
+The overall architecture is fairly basic, ends up looking like so :
 
 <pre>+----------------------+--&gt;+--------------------+--&gt;+---------------------+
 |  Proxy               |   |  BipIO API Cluster |   |   RabbitMQ          |
@@ -107,6 +109,20 @@ It uses MongoDB for data persistence (some Channel's persist directly to disk al
                            +--------\ /---------+
                            |      MongoDB       |
                            +--------------------+</pre>
+
+### So how does it work?
+
+When you define a bip, you are defining the characteristics of a named graph.  SMTP and HTTP bip payloads are normalized for each respective protocol, and trigger content is normalized from the channel that is invoked.  SMTP/HTTP bips are 'on-demand' and they fire whenever a new message is received.  Triggers are fired whenever the periodic scheduler requests it.
+
+Each edge in the graph is processed in the following way :
+
+message received > exports unpacked > discover next edge > send to rabbit > received by queue > transforms applied > channel invoked
+
+
+
+
+
+
 
 
 
