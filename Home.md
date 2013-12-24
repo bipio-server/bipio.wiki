@@ -10,6 +10,7 @@ Don't worry, you'll soon be on your way to creating useful graphs!
  * [Authentication](https://github.com/bipio-server/bipio/wiki#authentication)
  * [REST Endpoints](https://github.com/bipio-server/bipio/wiki#rest)
  * [RPC Endpoints](https://github.com/bipio-server/bipio/wiki#rpc)
+* [Config](https://github.com/bipio-server/bipio/wiki#config)
 
 ## Useful why? 
 
@@ -103,6 +104,7 @@ As a message is pushed through a graph, it builds a stack of imports from prior 
 
 Received or fetched files are not present as explicit imports/exports but rather appear to a hub when made available.  Certain channels will operate with the assumption that these files are present (eg: dropbox.save_file)
 
+## Config
 
 
 
