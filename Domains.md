@@ -1,4 +1,4 @@
-The Domain resource lets you attach A/CNAME/MX resource records for external domains to your account for use as a bip domain_id. Domains can also serve channel content by pointing to a channel renderer.  A default 'vanity' system domain is installed when a new account is  boarded, of the form {username}.{localdomain}.  Domains marked as `type : "vanity"` are immutable. ie: they can not  be renamed.
+The Domain resource lets you attach A/CNAME/MX resource records for external domains to your account for use as a bip domain_id. Domains can also serve channel content by pointing to a channel renderer.  A default 'vanity' system domain is installed when a new account is  boarded, of the form {username}.{localdomain}.  Domains marked as `type : "vanity"` are immutable. ie: they can not  be renamed or deleted.
 
 ### Attributes
 
@@ -26,3 +26,19 @@ GET /rest/domain/
   "_href": "https://api.bip.io/rest/domain/664616d3-5caf-ab09-b398-000012b5e920"
 }
 ```
+
+### RPC : Domain Confirm
+
+The domain confirm rpc, `/rpc/domain/confirm/:domain_id`, Checks that an attached domain resolves to a CNAME or MX record pointing to the domain owners default 'vanity' account.  A sample zone file may look like :
+
+<pre>
+bip.customdomain.net.	300	IN	CNAME	admin.bip.local.  
+bip.customdomain.net.	300	IN	CNAME	admin.bip.local.
+admin.bip.local.		86400	IN	CNAME	bip.local.
+bip.local.			86400	IN	MX	10 mail.bip.local.
+</pre>
+
+`/rpc/domain/confirm/:domain_id` returns either 200 OK, 202 Accepted (If unverified) or 409 Conflict if the domain is no longer internet resolvable.
+
+
+
