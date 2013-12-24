@@ -87,7 +87,7 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 * `/rpc/share/list`
 * `/rpc/unshare`
 * `/rpc/set_default`
-* `/rpc/domain/confirm`
+* [`/rpc/domain/confirm`](https://github.com/bipio-server/bipio/wiki/Domains#rpc--domain-confirm)
 
 ## Architecture
 
