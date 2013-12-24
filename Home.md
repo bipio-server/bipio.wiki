@@ -109,7 +109,7 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 
 Configuration files can be found under `/config/{environment}.json` where environment is the shell export NODE_ENV.  If NODE_ENV can not be found as an environment variable, `development` will be used.
 
-The first time you setup bipio via `make install`, it will ask you some questions which populate into the config json file.
+The first time you setup bipio via `make install`, it will ask you some questions which populate into the config json file.  The template for this file is [`config.json-dist`](https://github.com/bipio-server/bipio/blob/master/config/config.json-dist)
 
 #### Variables
 
