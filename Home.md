@@ -117,10 +117,10 @@ The first time you setup bipio via `make install`, it will ask you some question
 * **website_public** (string) proxying website (user space oauth confirm for example)
 * **cdn_public** (string) default public assets URI
 * **proto_public** (string) public protocol for resolving HTTP bip endpoints, http or https
-* **crons** (object) periodic scheduler structure
-  * **stat** (string) cron expression
-  * **trigger** (string) cron expression
-  * **expire** (string) cron expression
+* **crons** (object) periodic scheduler [Cron Expressions](http://en.wikipedia.org/wiki/Cron#CRON_expression)
+  * **stat** (string) global stats runner
+  * **trigger** (string) trigger runner
+  * **expire** (string) bip expirer
 * **timezone** (string) Timezone (eg: GMT, Asia/Tokyo etc)
 * **server** (object) Server Config
   * **port** TCP Listen Port (localhost)
