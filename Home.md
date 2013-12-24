@@ -111,7 +111,7 @@ Configuration files can be found under `/config/{environment}.json` where enviro
 
 The first time you setup bipio via `make install`, it will ask you some questions which populate into the config json file.
 
-### Variables overview
+#### Variables
 
 * **domain_public** (string) public facing default domain (fqdn), including port # if applicable
 * **website_public** (string) proxying website (user space oauth confirm for example)
@@ -134,13 +134,18 @@ The first time you setup bipio via `make install`, it will ask you some question
     * **password** Password
 * **dbMongo** (object) MongoDB Connect
   * **connect** (string) [Connect String URI](http://docs.mongodb.org/manual/reference/connection-string/)
-* **rabbit**
 * **data_dir** (string) file based data repo, relative to installation path
 * **cdn** (string) file based cdn data (pointed to via cdn_public), relative to installation path
 * **k** (object) AES Keychain
   * **#** (string) version # = key, eg: `"5": "d767500f84eecec0d8944db8bb4a549f"`
 * **pods** (object) Pod Config.  Sparse Config populated via `tools/pod-install.js` see [Pods](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#pods) for more info.
-
+* **rabbit** (object) RabbitMQ Server + Queue Configs
+  * **host** (string) RabbitMQ Host (FQDN)
+  * **vhost** (string, optional) Virtual Host, including prefix slash, eg: `/bipio_production`
+  * **auth** (object) RabbitMQ Client Authentication
+    * **username** (string) Username
+    * **password** (string) Password
+  * **exchanges** (object) System Queue definitions
 
 
 
