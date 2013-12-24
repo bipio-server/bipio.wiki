@@ -1,4 +1,4 @@
-`get_referer_hint`
+`/rpc/get_referer_hint`
 
 Given a HTTP Referer header or explicit referer argument, returns a semantically 'valuable' referer name.  Referer argument takes precedence over HTTP Referer header.
 
