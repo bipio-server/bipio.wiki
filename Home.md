@@ -133,12 +133,13 @@ The first time you setup bipio via `make install`, it will ask you some question
     * **username** Username
     * **password** Password
 * **dbMongo** (object) MongoDB Connect
-  * **connect** (string) [Connect String URI[(http://docs.mongodb.org/manual/reference/connection-string/)
+  * **connect** (string) [Connect String URI](http://docs.mongodb.org/manual/reference/connection-string/)
 * **rabbit**
-* **data_dir**
-* **cdn**
-* **k**
-* **pods**
+* **data_dir** (string) file based data repo, relative to installation path
+* **cdn** (string) file based cdn data (pointed to via cdn_public), relative to installation path
+* **k** (object) AES Keychain
+  * **#** (string) version # = key, eg: `"5": "d767500f84eecec0d8944db8bb4a549f"`
+* **pods** (object) Pod Config.  Sparse Config populated via `tools/pod-install.js` see [Pods](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#pods) for more info.
 
 
 
