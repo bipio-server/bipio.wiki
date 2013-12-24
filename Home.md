@@ -24,6 +24,17 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 
 - once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz, and it may or may not exist. Similarly nothing about the endpoint needs to have a name with any semantic value because even the underlying delivery strategy for a single endpoint may be constantly changing.
 
+### So how does it work?
+
+When you define a bip, you are defining the characteristics of a named graph.  SMTP and HTTP bip payloads are normalized for each respective protocol, and trigger content is normalized from the channel that is invoked.  SMTP/HTTP bips are 'on-demand' and they fire whenever a new message is received.  Triggers are fired whenever the periodic scheduler requests it.
+
+When a message is received or generated from a trigger, it enters the target bip's graph via the 'source' vertex/channel, where any exports are normalized and sent across adjacent edges to the next-nearest vertex via RabbitMQ for consumption as a new import.  The source message may be transformed in certain ways depending on your transform rules, and will continue to feed forward from 'source' until all vertices have been visited.
+
+As a message is pushed through a graph, it builds a stack of imports from prior visited channels which can be further transformed and imported.  See the [bips section](https://github.com/bipio-server/bipio/wiki/Bips) for more info.
+
+#### A note on files
+
+Received or fetched files are not present as explicit imports/exports but rather appear to a hub when made available.  Certain channels will operate with the assumption that these files are present (eg: dropbox.save_file)
 ## API
 
 HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest` and `/rpc` respectively. [JSONP](http://en.wikipedia.org/wiki/JSONP) is supported with a `callback=your_function` GET parameter.
@@ -92,17 +103,7 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 * `/rpc/set_default`
 * [`/rpc/domain/confirm`](https://github.com/bipio-server/bipio/wiki/Domains#rpc--domain-confirm)
 
-### So how does it work?
 
-When you define a bip, you are defining the characteristics of a named graph.  SMTP and HTTP bip payloads are normalized for each respective protocol, and trigger content is normalized from the channel that is invoked.  SMTP/HTTP bips are 'on-demand' and they fire whenever a new message is received.  Triggers are fired whenever the periodic scheduler requests it.
-
-When a message is received or generated from a trigger, it enters the target bip's graph via the 'source' vertex/channel, where any exports are normalized and sent across adjacent edges to the next-nearest vertex via RabbitMQ for consumption as a new import.  The source message may be transformed in certain ways depending on your transform rules, and will continue to feed forward from 'source' until all vertices have been visited.
-
-As a message is pushed through a graph, it builds a stack of imports from prior visited channels which can be further transformed and imported.  See the [bips section](https://github.com/bipio-server/bipio/wiki/Bips) for more info.
-
-#### A note on files
-
-Received or fetched files are not present as explicit imports/exports but rather appear to a hub when made available.  Certain channels will operate with the assumption that these files are present (eg: dropbox.save_file)
 
 ## Config
 
