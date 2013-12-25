@@ -47,6 +47,13 @@ The BipIO HTTP API uses [HTTP Basic Authentication](http://en.wikipedia.org/wiki
 
 When you set up BipIO for the first time, take note of the generated token for your primary account.  If a token has been misplaced, run `tools/token_regen.js {account uuid}` to regenerate a token for the target account uuid.
 
+### Response Codes
+
+[HTTP Status Codes](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html)
+
+400 Error responses will generally be raised due to validation errors in the request payload. Errors are returned within the context of the resource being requested, with the message body of the form `errors.{attribute}.message`
+
+
 ### REST
 
   [REST Resources](http://en.wikipedia.org/wiki/Representational_state_transfer) honor GET/POST/PUT/DELETE.  
