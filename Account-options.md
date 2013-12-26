@@ -29,6 +29,9 @@ Account Options are general purpose settings which can be explicit or implicitly
             edges: [
                 "05de2c02-7ec6-4be8-d3db-00006a8ed73e"
             ]
+        },
+        transforms: {
+          "05de2c02-7ec6-4be8-d3db-00006a8ed73e" : "default"
         }
     },
     bip_domain_id: "31b3a2db-4ea4-d1c8-b35d-00004d00b4d7",
