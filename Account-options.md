@@ -19,3 +19,28 @@ Account Options are general purpose settings which can be explicit or implicitly
 **bip_expire_behaviour**	String	Action to take on a bip once it expires, One of pause or delete
 
 **bip_hub**	Object	Bip Create, Default Hub (minus source transforms)
+
+### Sample Request
+```
+{
+    id: "38e65bd6-90b4-1a48-0b04-0000237912ef",
+    bip_hub: {
+        source: {
+            edges: [
+                "05de2c02-7ec6-4be8-d3db-00006a8ed73e"
+            ]
+        }
+    },
+    bip_domain_id: "31b3a2db-4ea4-d1c8-b35d-00004d00b4d7",
+    bip_end_life: {
+        imp: 20,
+        time: "+1m"
+    },
+    bip_type: "smtp",
+    bip_expire_behaviour: "pause",
+    timezone: "America/New_York",
+    avatar: "https://docs.bip.io/avatar/photo.png",
+    _repr: "Account Options",
+    _href: "https://api.bip.io/rest/account_option/38e65bd6-90b4-1a48-0b04-0000237912ef"
+}
+```
