@@ -85,6 +85,12 @@ No Config required for SMTP Bips.
     * **transforms** (object, optional) export > import transformation rules, keyed to target channel id.
       * **{channel id}** (object) key/value list of channel id's imports : parent export.
 
+Transforms are simple text templates that you can interpolate parent exports into.  Exports take the form `[%(source|channel id)#export name%]`, for example : `[%source#subject%]`
+
+You can concatenate exports together to create an import, and include your own text :
+
+`"body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"`
+
 Here's some examples :
 
 A simple Email Repeater, lets say you have an `email.smtp_forward` channel (id `d8c35967-d9f4-427b-9aaf-bd542d5e2931`) and you want to map an SMTP bip's exports in a 1:1 import match to this channel.  Visually it may look like so :
@@ -117,18 +123,6 @@ A more complex example, with a HTTP Bip exporting to an email and an optionally 
 
 ```
 "hub": {
-  "bc756313-1354-4627-b2a7-9de6e73b4bb7": {
-    "transforms": {
-      "d4dc7bbc-226f-444b-a68d-9024c0fcd34d": {
-        "author": "[%0#repr%]",
-        "description": "[%source#body%]",
-        "title": "[%source#title%]"
-      }
-    },
-    "edges": [
-    "d4dc7bbc-226f-444b-a68d-9024c0fcd34d"
-    ]
-  },
   "source": {
     "transforms": {
       "d8c35967-d9f4-427b-9aaf-bd542d5e2931": {
@@ -137,8 +131,20 @@ A more complex example, with a HTTP Bip exporting to an email and an optionally 
       }
     },
     "edges": [
-    "d8c35967-d9f4-427b-9aaf-bd542d5e2931",
-    "bc756313-1354-4627-b2a7-9de6e73b4bb7"
+      "d8c35967-d9f4-427b-9aaf-bd542d5e2931",
+      "bc756313-1354-4627-b2a7-9de6e73b4bb7"
+    ]
+  },
+  "bc756313-1354-4627-b2a7-9de6e73b4bb7": {
+    "transforms": {
+      "d4dc7bbc-226f-444b-a68d-9024c0fcd34d": {
+        "author": "[%_client#repr%]",
+        "description": "[%source#body%]",
+        "title": "[%source#title%]"
+      }
+    },
+    "edges": [
+      "d4dc7bbc-226f-444b-a68d-9024c0fcd34d"
     ]
   }
 }
