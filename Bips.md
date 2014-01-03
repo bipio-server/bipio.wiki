@@ -150,6 +150,10 @@ A more complex example, with a HTTP Bip exporting to an email and an optionally 
 }
 ```
 
+The easiest way to create these graphs if they become complicated and unweildy is to sign into [bipio](https://bip.io) and mount your local install then create your bip visually then grab which JSON parts you need from the Data View, in the bip's config :
+
+![Data View](https://bip.io/static/img/docs/data_view_sample.png)
+
 
 ## Request/Response Example
 
@@ -229,6 +233,7 @@ POST /rest/bip
   "_href": "http://bipio.local:5000/rest/bip/a9278740-9837-4fe9-b968-2a0778d54a84"
 }
 ```
+
 ## Neat Features
 
 Bips have some inbuilt characteristics that make them really fun to work with besides simple time or impressions based expiry.  They're like bastions infront of your protected 'channel' ecosystem and can not only accept messages for processing, but serve your protected content as well, to clients you explicitly authorize.  If it sounds complicated, it isn't.  Here's a sample POST to serve a private RSS container to anyone connecting on the endpoint /bip/http/give_me :
@@ -268,7 +273,6 @@ RESPONSE
     }
   }
 }
-
 ```
 
 ```
