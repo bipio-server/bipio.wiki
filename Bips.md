@@ -150,7 +150,7 @@ A more complex example, with a HTTP Bip exporting to an email and an optionally 
 }
 ```
 
-The easiest way to create these graphs if they become complicated and unweildy is to sign into [bipio](https://bip.io) and mount your local install then create your bip visually then grab which JSON parts you need from the Data View, in the bip's config :
+The easiest way to create these graphs if they become complicated or unwieldy is to sign into [bipio](https://bip.io) and mount your local install.  After creating your bip visually, grab which JSON parts you need from the Data View in the bip's config :
 
 ![Data View](https://bip.io/static/img/docs/data_view_sample.png)
 
