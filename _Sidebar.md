@@ -7,6 +7,9 @@
 
 **Cookbook**
 
+* How To
+  * [Render HTTP Bips](https://github.com/bipio-server/bipio/wiki/How-to-Render-HTTP-Bips)
+
 * Assemblies
   * [Email Repeater](https://github.com/bipio-server/bipio/wiki/Email-Repeater)
   * [One Time Email Receive](https://github.com/bipio-server/bipio/wiki/One-Time-Email-Receive)
@@ -20,5 +23,4 @@
   * [SoundCloud oEmbed (native) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-native-Feed)
   * [SoundCloud oEmbed (embedly) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-Feed)
   * [Instagram Media Sync to Dropbox](https://github.com/bipio-server/bipio/wiki/Instagram-Media-Sync-to-Dropbox)
-* How To
-  * [Render HTTP Bips](https://github.com/bipio-server/bipio/wiki/How-to-Render-HTTP-Bips)
+
