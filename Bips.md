@@ -57,7 +57,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **config** (object) Type Specific Config.
 
-**http**
+- **http**
   * **exports** Array of named attributes to transform. These named attributes are hints for transformation against GET parameters supplied when invoking the Bip, or JSON decoded body data. Export hints for embedded objects (eg: { some_object : { abc : "123" } }) are not currently supported. The system provides two default exports 'for free' which are interpreted as query parameters for the purpose of generating transforms, `title` and `body`
   * **auth** (string) Auth means the HTTP Basic Auth credentials that are required by a client of this HTTP bip. String of type :
     * `none` Disables authentication
@@ -70,11 +70,11 @@ To skip all expiry, set `end_life` and `time` to `0`.
     * `renderer` Pod Renderer name
     * `query` Additional URI GET query string without prefixing '?'.  Any additional parameters passed into the bip will append to this query.
 
-**smtp**
+- **smtp**
 
 No Config required for SMTP Bips.
 
-**trigger**
+- **trigger**
 
   * **channel_id** Triggering Channel Id, must be a Channel marked as an emitter with `_emitter : true`.
 
