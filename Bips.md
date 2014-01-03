@@ -8,7 +8,7 @@ A quick at-a-glance API resource spec for 'bips' can be found on the [bipio webs
 
 There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip, the `type` and `config` parameters will indicate the type.
 
-**smtp** is an inbound SMTP endpoint (email address/alias) which acts as any other email address but is 1-way only.  smtp bips accept email and then distribute that message including any attachments across their delivery graph (hub).
+**smtp** is an inbound SMTP endpoint (email address/alias) which acts as any other email address but is an inbound receiver only.  smtp bips accept email and then distribute that message including any attachments across their delivery graph (hub).
 
 **http** is a web hook which can accept GET/POST requests and push whatever messages it receives across the hub.  PUT/DELETE is not supported.
 
