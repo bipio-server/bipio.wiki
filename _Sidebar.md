@@ -9,6 +9,7 @@
 
 * How To
   * [Render HTTP Bips](https://github.com/bipio-server/bipio/wiki/How-to-Render-HTTP-Bips)
+  * [Render a Domain](https://github.com/bipio-server/bipio/wiki/How-To-Render-a-Domain)
 
 * Assemblies
   * [Email Repeater](https://github.com/bipio-server/bipio/wiki/Email-Repeater)
