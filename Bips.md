@@ -48,16 +48,102 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **binder** (string array, optional) Array of IPV4,IPV6 or sender email addresses
 
-**icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically slurp up that icon and inject it into config so you don't have to worry.
+**icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically grab that icon and inject it into config.
 
 **type** (string, optional, http|smtp|trigger) Indicates the type of bip this should be.  
 * `http` is a HTTP endpoint, which resolve to http://{username}.{host}/bip/http/{bip name}
 * `smtp` is an inbound email alias, {bip name}@{username}.{host}
 * `trigger` will invoke its emitter channel as specified in the bips `config`, periodically
 
-**config**
+**config** (object) Type Specific Config.
 
-**hub** (object, optional) The hub is the most complex part of a bip, it does all the work.  Hub is a graph structure where each vertex is a channel, and every edge defines a data transform to have the `export` (output) from one service as the `import` (input) to the next adjacent one.
+**http**
+  * **exports** Array of named attributes to transform. These named attributes are hints for transformation against GET parameters supplied when invoking the Bip, or JSON decoded body data. Export hints for embedded objects (eg: { some_object : { abc : "123" } }) are not currently supported. The system provides two default exports 'for free' which are interpreted as query parameters for the purpose of generating transforms, `title` and `body`
+  * **auth** (string) Auth means the HTTP Basic Auth credentials that are required by a client of this HTTP bip. String of type :
+    * `none` Disables authentication
+    * `token` To use default account token (Basic Auth)
+    * `basic` To use custom username/password (Basic Auth)
+  * **username** (string) http basic username, where auth = `basic`
+  * **password** (string) http basic password, where auth = `basic`
+  * **renderer* (object) Allows Bips to serve Channel content directly while inheriting 'bip-like' characteristics (lifespan, custom credentials etc).  HTTP Bips with a `renderer` setting make `hub` configs non-mandatory. Object keyed by :
+    * `channel_id` Target Channel Id
+    * `renderer` Pod Renderer name
+    * `query` Additional URI GET query string without prefixing '?'.  Any additional parameters passed into the bip will append to this query.
+
+**smtp**
+
+No Config required for SMTP Bips.
+
+**trigger**
+
+  * **channel_id** Triggering Channel Id, must be a Channel marked as an emitter with `_emitter : true`.
+
+**hub** (object, optional) The hub is the most complex part of a bip, it does all the work.  Hub is a graph structure where each vertex is a 'channel', and every edge defines a data transform mapping the `export` (output) from a parent channel to the `import` (input) of the target channel.  Hubs are always processed starting with the `source` vertex, which is the bip content source.  Every channel (including source) which exports data upstream uses this object structure, keyed by 'source' or export creating channel id :
+
+  * **{source|channel id}** (object)
+    * **edges** (array) Array of target channel id's
+    * **transforms** (object, optional) export > import transformation rules, keyed to target channel id.
+      * **{channel id}** (object) key/value list of channel id's imports : parent export.
+
+Here's some examples :
+
+A simple Email Repeater, lets say you have an `email.smtp_forward` channel (id `d8c35967-d9f4-427b-9aaf-bd542d5e2931`) and you want to map an SMTP bip's exports in a 1:1 import match to this channel.  Visually it may look like so :
+
+![Email Repeater](https://bip.io/static/img/docs/resource_rest_bip_hubs_1.png)
+
+The hub would be :
+
+```
+"hub": {
+  "source": {
+    "transforms": {
+      "d8c35967-d9f4-427b-9aaf-bd542d5e2931": {
+        "reply_to": "[%source#reply_to%]",
+        "body_text": "[%source#body_text%]",
+        "body_html": "[%source#body_html%]",
+        "subject": "[%source#subject%]"
+      }
+    },
+    "edges": [
+      "d8c35967-d9f4-427b-9aaf-bd542d5e2931"
+    ]
+  }
+}
+```
+
+A more complex example, with a HTTP Bip exporting to an email and an optionally filtered RSS Channel
+
+![Web Hook > Email > Filtered RSS](https://bip.io/static/img/docs/resource_rest_bip_hubs_2.png)
+
+```
+"hub": {
+  "bc756313-1354-4627-b2a7-9de6e73b4bb7": {
+    "transforms": {
+      "d4dc7bbc-226f-444b-a68d-9024c0fcd34d": {
+        "author": "[%0#repr%]",
+        "description": "[%source#body%]",
+        "title": "[%source#title%]"
+      }
+    },
+    "edges": [
+    "d4dc7bbc-226f-444b-a68d-9024c0fcd34d"
+    ]
+  },
+  "source": {
+    "transforms": {
+      "d8c35967-d9f4-427b-9aaf-bd542d5e2931": {
+        "body_html": "[%source#body%]",
+        "subject": "[%source#title%]"
+      }
+    },
+    "edges": [
+    "d8c35967-d9f4-427b-9aaf-bd542d5e2931",
+    "bc756313-1354-4627-b2a7-9de6e73b4bb7"
+    ]
+  }
+}
+```
+
 
 ## Request/Response Example
 
