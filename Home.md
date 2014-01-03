@@ -47,7 +47,7 @@ The BipIO HTTP API uses [HTTP Basic Authentication](http://en.wikipedia.org/wiki
 
 When you set up BipIO for the first time, take note of the generated token for your primary account.  If a token has been misplaced, run `tools/token_regen.js {account uuid}` to regenerate a token for the target account uuid.
 
-You can expose an account UUID by shelling into mongodb and running the appropriate query.
+You can expose an account UUID by shelling into mongodb and running the appropriate query against the `accounts` collection.
 
 ### Response Codes
 
