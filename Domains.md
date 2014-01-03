@@ -21,7 +21,7 @@ GET /rest/domain/
   "renderer" : {
     "channel_id" : "61bea7bc-37dd-3368-9b36-00006fa6319e",
     "renderer" : "rss"
-  }
+  },
   "_repr": "docuser.bip.io",
   "_href": "https://api.bip.io/rest/domain/664616d3-5caf-ab09-b398-000012b5e920"
 }
@@ -38,7 +38,7 @@ admin.bip.local.		86400	IN	CNAME	bip.local.
 bip.local.			86400	IN	MX	10 mail.bip.local.
 </pre>
 
-`/rpc/domain/confirm/:domain_id` returns either 200 OK, 202 Accepted (If unverified) or 409 Conflict if the domain is no longer internet resolvable.
+`/rpc/domain/confirm/:domain_id` returns either 200 OK, 202 Accepted (If unverified) or 409 Conflict if the domain is no longer internet resolvable.  409 will not change the availability status of the `domain` resource, think of 409's as a system warning.
 
 
 
