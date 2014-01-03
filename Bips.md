@@ -12,9 +12,7 @@ There's a few different types of bip which you can use to perform work which hav
 
 **http** is a web hook which can accept GET/POST requests and push whatever messages it receives across the hub.  PUT/DELETE is not supported.
 
-Files can be posted to http bips like any regular http endpoint and they can also honor HTTP Basic Authentication using either your API key or a custom username/password pair for the endpoint (highly recommended).
-
-    curl --form "file=@somefile.jpg" http://username:password@development.local:5000/bip/http/simple_proxy?title=hi there
+Files can be posted to http bips, attached to smtp bips, or appear via triggers.
 
 **trigger** just sits there passively and has no public facing endpoint.  Triggers are bound to a certain class of Channel/component called an emitter, and they fire periodically to poll for changes or new messages from whichever channel they're bound to.
 
