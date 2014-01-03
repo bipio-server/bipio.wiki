@@ -1,0 +1,17 @@
+Rendering a HTTP Bip to a connecting client means that you are responding to them with internal, formatted rendering data, with a certaint Content Type and encoding.  It's a way of surfacing otherwise protected channel content without relinquishing sensitive information about your account or application.
+
+You can set the preferred renderer for your HTTP bips by setting the `renderer` config option for bips of `type : "http"`, with the target  `channel_id` and system defined `renderer` string :
+
+```
+"config": {
+  "auth": "none",
+  "renderer" : {
+    "channel_id" : "d4dc7bbc-226f-444b-a68d-9024c0fcd34d",
+    "renderer" : "rss"    
+  }
+}
+```
+
+You can retrieve available renderers by either describing the entire pod via `/rpc/describe/pod/{pod name}` or retrieving the target channel with `/rest/channel/{channel id}`.  The `renderer` name in the http bip config, will be the renderer key.
+
+
