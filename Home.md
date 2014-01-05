@@ -106,9 +106,9 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 * [`/rpc/get_referer_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Referer-Hint)
 * [`/rpc/create_from_referer`](https://github.com/bipio-server/bipio/wiki/RPC-Create-From-Referer)
 * [`/rpc/get_transform_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Transform-Hint)
-* `/rpc/share`
-* `/rpc/share/list`
-* `/rpc/unshare`
+* [`/rpc/share`](https://github.com/bipio-server/bipio/wiki/RPC-Share-Bip)
+* [`/rpc/share/list`](https://github.com/bipio-server/bipio/wiki/RPC-List-Shared-Bips)
+* [`/rpc/unshare`](https://github.com/bipio-server/bipio/wiki/RPC-Un-Share-Bip)
 * `/rpc/set_default`
 * [`/rpc/domain/confirm`](https://github.com/bipio-server/bipio/wiki/Domains#rpc--domain-confirm)
 
