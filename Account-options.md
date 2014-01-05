@@ -40,7 +40,7 @@ Account Options are general purpose settings which can be explicit or implicitly
 }
 ```
 
-RPC : Set Default
+### RPC : Set Default
 
 The Bip `/rpc/bip/set_default/:bip_id` RPC actually applies to the `account_option` resource, and sets the default Bip configuration when POSTing an Bip that has an empty body, or only partial data.  set_default takes the hub, domain, end_life, type and config from the supplied bip id and makes it default.
 
