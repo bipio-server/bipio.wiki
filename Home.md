@@ -109,7 +109,7 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 * [`/rpc/share`](https://github.com/bipio-server/bipio/wiki/RPC-Share-Bip)
 * [`/rpc/share/list`](https://github.com/bipio-server/bipio/wiki/RPC-List-Shared-Bips)
 * [`/rpc/unshare`](https://github.com/bipio-server/bipio/wiki/RPC-Un-Share-Bip)
-* [`/rpc/set_default`](https://github.com/bipio-server/bipio/wiki/Account-options#rpc--set-default)
+* [`/rpc/bip/set_default`](https://github.com/bipio-server/bipio/wiki/Account-options#rpc--set-default)
 * [`/rpc/domain/confirm`](https://github.com/bipio-server/bipio/wiki/Domains#rpc--domain-confirm)
 
 
