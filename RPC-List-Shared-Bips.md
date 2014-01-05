@@ -2,7 +2,7 @@
 
 Returns a collection of global shares, and acts like any other list.  Supports `page`, `page_size` and `order_by` GET parameters.
 
-``
+```
 GET /rpc/bip/share/list
 
 {
@@ -273,4 +273,4 @@ GET /rpc/bip/share/list
   }
   ]
 }
-``
+```
