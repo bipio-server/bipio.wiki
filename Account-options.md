@@ -3,21 +3,13 @@ Account Options are general purpose settings which can be explicit or implicitly
 ### Attributes
 
 **id** (string, UUID) Unique Account Option ID. Discover this id by listing the resource /rest/account_option
-
 **avatar**	String, URL	User Avatar
-
 **timezone**	String	IANA UTC Offset or TZ eg: UTC+04:00 or Asia/Dubai
-
 **bip_domain_id**	String	Bip Create, Default Domain ID
-
 **bip_type**	String	Bip Create, Default Type
-
 **bip_config**	Object	Bip Create, Default Config (must honor bip_type)
-
 **bip_end_life**	Object	Bip Create, Default End Life Object
-
 **bip_expire_behaviour**	String	Action to take on a bip once it expires, One of pause or delete
-
 **bip_hub**	Object	Bip Create, Default Hub (minus source transforms)
 
 ### Sample Request
@@ -47,3 +39,20 @@ Account Options are general purpose settings which can be explicit or implicitly
     _href: "https://api.bip.io/rest/account_option/38e65bd6-90b4-1a48-0b04-0000237912ef"
 }
 ```
+
+RPC : Set Default
+
+The Bip `/rpc/bip/set_default/:bip_id` RPC actually applies to the `account_option` resource, and sets the default Bip configuration when POSTing an Bip that has an empty body, or only partial data.  set_default takes the hub, domain, end_life, type and config from the supplied bip id and makes it default.
+
+```
+GET /rpc/bip/set_default/b750dd86-793c-485b-940a-9782a146aa18
+
+200 Ok
+{
+  message : 'OK'
+}
+```
+
+
+
+
