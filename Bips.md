@@ -46,6 +46,8 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **binder** (string array, optional) Array of IPV4,IPV6 or sender email addresses
 
+**app_id** (string, optional) Application Tag
+
 **icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically grab that icon and inject it into config.
 
 **type** (string, optional, http|smtp|trigger) Indicates the type of bip this should be.  
@@ -63,7 +65,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
     * `basic` To use custom username/password (Basic Auth)
   * **username** (string) http basic username, where auth = `basic`
   * **password** (string) http basic password, where auth = `basic`
-  * **renderer* (object) Allows Bips to serve Channel content directly while inheriting 'bip-like' characteristics (lifespan, custom credentials etc).  HTTP Bips with a `renderer` setting make `hub` configs non-mandatory. Object keyed by :
+  * **renderer** (object) Allows Bips to serve Channel content directly while inheriting 'bip-like' characteristics (lifespan, custom credentials etc).  HTTP Bips with a `renderer` setting make `hub` configs non-mandatory. Object keyed by :
     * `channel_id` Target Channel Id
     * `renderer` Pod Renderer name
     * `query` Additional URI GET query string without prefixing '?'.  Any additional parameters passed into the bip will append to this query.
