@@ -18,7 +18,7 @@ Files can be posted to http bips, attached to smtp bips, or appear via triggers.
 
  * **_href** (URI) Fully Qualified Resource URI
  * **_repr**  (String) Derived representation
- * **_imp_actual** (Integer) Number of impressions
+ * **\_imp\_actual** (Integer) Number of impressions
 
 ## Attributes
 
