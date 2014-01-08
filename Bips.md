@@ -2,7 +2,7 @@ Bips are ephemeral endpoints which consume or emit messages to be transformed or
 
 A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki, we go a little deeper.
 
-![Sample Hub](https://photos-2.dropbox.com/t/0/AABkHRT9RncSn2TP7a1n88jxbWkHu4aBoYmM4LxUllHx0g/12/95203336/png/1024x768/3/1385240400/0/2/bipio_hub_sample_docs.png/jztjTPchgVNB8_PfrQ2J0hdDKHy5lgOWY6RmeXUcMIE)
+![Sample Hub](https://bip.io/static/img/docs/complex_hub_example.png)
 
 ## 3 Flavors
 
@@ -91,7 +91,7 @@ You can concatenate exports together to create an import, and include your own t
 
 `"body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"`
 
-Here's some examples :
+### Some examples
 
 A simple Email Repeater, lets say you have an `email.smtp_forward` channel (id `d8c35967-d9f4-427b-9aaf-bd542d5e2931`) and you want to map an SMTP bip's exports in a 1:1 import match to this channel.  Visually it may look like so :
 
@@ -116,6 +116,8 @@ The hub would be :
   }
 }
 ```
+
+***
 
 A more complex example, with a HTTP Bip exporting to an email and an optionally filtered RSS Channel
 
@@ -149,6 +151,8 @@ A more complex example, with a HTTP Bip exporting to an email and an optionally 
   }
 }
 ```
+
+### FYI
 
 The easiest way to create these graphs programmatically if they become complicated or unwieldy to model is to sign into [bipio](https://bip.io) and mount your local install.  After creating your bip visually, grab which JSON parts you need from the Data View in the bip's config for insertion into your own application logic :
 
