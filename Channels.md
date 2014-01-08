@@ -1,5 +1,3 @@
-### Channels
-
 A Channel is an instance of a Pod's method, with an interface denormalized to 4 simple to understand characteristics :
 
  - **action name** A named identifier for the action or emitter. This is the symbolic pointer to a Pods method.
