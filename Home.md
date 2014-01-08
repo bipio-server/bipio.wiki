@@ -68,6 +68,11 @@ You can expose an account UUID by shelling into mongodb and running the appropri
 
   Most REST resources also have additional response decorators attached to each model which provides a little extra info.  Decorators are prefixed with an underscore and are read-only.  eg: `_href : "https://docs.bip.io/rest/bip/bc928113-0a98-4975-a821-98373aa72552"`
 
+The two most common are 
+
+ * **_href** (URI) Fully Qualified Resource URI
+ * **_repr** (String) Derived representation.
+
 #### Collections
 
 Where `id` has been omitted, GET will return a list of objects.  Lists accept `page`, `page_size`, `order_by` GET parameters.
