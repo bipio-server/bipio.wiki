@@ -61,7 +61,7 @@ You can expose an account UUID by shelling into mongodb and running the appropri
 
 * [`/rest/account_option/:id?`](https://github.com/bipio-server/bipio/wiki/Account-Options) POST/DELETE is not supported for `account_option`.
 * [`/rest/bip/:id?`](https://github.com/bipio-server/bipio/wiki/Bips)
-* [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
+* [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Channels)
 * [`/rest/domain/:id?`](https://github.com/bipio-server/bipio/wiki/Domains)
 
 #### Decorators
