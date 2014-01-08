@@ -23,7 +23,7 @@ Account Options are general purpose settings which can be explicit or implicitly
 
 **bip_expire_behaviour**	String	Action to take on a bip once it expires, One of pause or delete
 
-**bip_hub**	Object	Bip Create, Default Hub (minus source transforms)
+**bip_hub**	Object	Bip Create, Default Hub
 
 ### Sample Request
 ```
