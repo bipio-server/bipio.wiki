@@ -2,7 +2,7 @@ Bips are ephemeral endpoints which consume or emit messages to be transformed or
 
 A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki, we go a little deeper.
 
-<img style="float:right" src="https://bip.io/static/img/docs/complex_hub_example.png">
+<img style="float:right" src="https://bip.io/static/img/docs/complex_hub_example.png"/>
 
 
 ## 3 Flavors
