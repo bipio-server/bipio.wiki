@@ -89,6 +89,12 @@ You can concatenate exports together to create an import, and include your own t
 
 `"body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"`
 
+## Decorators
+
+ * **_href** (URI) Fully Qualified Resource URI
+ * **_repr**  (String) Derived representation
+ * **_imp_actual** (Integer) Number of impressions
+
 ### Some examples
 
 A simple Email Repeater, lets say you have an `email.smtp_forward` channel (id `d8c35967-d9f4-427b-9aaf-bd542d5e2931`) and you want to map an SMTP bip's exports in a 1:1 import match to this channel.  Visually it may look like so :
