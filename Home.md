@@ -55,7 +55,6 @@ You can expose an account UUID by shelling into mongodb and running the appropri
 
 400 Error responses will generally be raised due to validation errors in the request payload. Errors are returned within the context of the resource being requested, with the message body of the form `errors.{attribute}.message`
 
-
 ### REST
 
   [REST Resources](http://en.wikipedia.org/wiki/Representational_state_transfer) honor GET/POST/PUT/DELETE.  
@@ -64,6 +63,10 @@ You can expose an account UUID by shelling into mongodb and running the appropri
 * [`/rest/bip/:id?`](https://github.com/bipio-server/bipio/wiki/Bips)
 * [`/rest/channel/:id?`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels)
 * [`/rest/domain/:id?`](https://github.com/bipio-server/bipio/wiki/Domains)
+
+#### Decorators
+
+  Most REST resources also have additional response decorators attached to each model which provides a little extra info.  Decorators are prefixed with an underscore and are read-only.  eg: `_href : "https://docs.bip.io/rest/bip/bc928113-0a98-4975-a821-98373aa72552"`
 
 #### Collections
 
