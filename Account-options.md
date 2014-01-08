@@ -1,10 +1,9 @@
 Account Options are general purpose settings which can be explicit or implicitly used across your account when modifying resources. This resource is a singleton instance and may neither be POSTed to or DELETEd
 
-## Decorators
+### Decorators
 
  * **_href** (URI) Fully Qualified Resource URI
  * **_repr**  (String) Derived representation
- * **_imp_actual** (Integer) Number of impressions
 
 ### Attributes
 
