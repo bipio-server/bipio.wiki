@@ -26,6 +26,8 @@ Account Options are general purpose settings which can be explicit or implicitly
 **bip_hub**	Object	Bip Create, Default Hub
 
 ### Sample Request
+`GET /rest/account_option/38e65bd6-90b4-1a48-0b04-0000237912ef`
+
 ```
 {
     id: "38e65bd6-90b4-1a48-0b04-0000237912ef",
