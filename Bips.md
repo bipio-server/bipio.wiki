@@ -14,6 +14,12 @@ Files can be posted to http bips, attached to smtp bips, or appear via triggers.
 
 **trigger** just sits there passively and has no public facing endpoint.  Triggers are bound to a certain class of Channel/component called an emitter, and they fire periodically to poll for changes or new messages from whichever channel they're bound to.
 
+## Decorators
+
+ * **_href** (URI) Fully Qualified Resource URI
+ * **_repr**  (String) Derived representation
+ * **_imp_actual** (Integer) Number of impressions
+
 ## Attributes
 
 **name** (string, optional) is the unique name which becomes part of the Email, Webook or Trigger endpoint you create. For smtp bips, `name` should be an [RFC821](http://tools.ietf.org/html/rfc821) parsable email address.  Where a name has not been supplied, the system will create a unique short name automatically in its place.
@@ -88,12 +94,6 @@ Transforms are simple text templates that you can interpolate parent exports int
 You can concatenate exports together to create an import, and include your own text :
 
 `"body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"`
-
-## Decorators
-
- * **_href** (URI) Fully Qualified Resource URI
- * **_repr**  (String) Derived representation
- * **_imp_actual** (Integer) Number of impressions
 
 ### Some examples
 
