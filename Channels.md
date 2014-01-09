@@ -56,7 +56,14 @@ POST /rest/channel
   "created": "1389254027417",
   "_repr": "Use to forward email messages to a chosen recipient (requires recipient verification)",
   "_href": "http://admin.local:5000/rest/channel/2b0fe061-b37c-4928-be32-b8a9c5194dd7",
-  "_renderers": {}
+  "_renderers": {
+    "verify": {
+      "description": "Recipient Verify",
+      "description_long": "Verifies this email channel recipient with a secret key sent to their inbox",
+      "contentType": "text/html",
+      "_href": "http://docs.admin.local/rpc/render/channel/d8c35967-d9f4-427b-9aaf-bd542d5e2931/verify"
+    }
+  }
 }
 ```
 
