@@ -22,7 +22,7 @@ Emitter Channels are a special class of Channel which, when used in conjunction 
 
 **note** (text) Additional Channel description
 
-**action name** (string) A named identifier for the action or emitter. This is the symbolic pointer to a Pods method and take the normalized form `{pod name}.{action name}` (lowercase).  Actions can be discovered by either checking the [bipio website](https://bip.io/docs/pods) or programattically by [Describing the Pod]().  Pod name and action name will be the hierarchical keys in the returned json :
+**action name** (string) A named identifier for the action or emitter. This is the symbolic pointer to a Pods method and take the normalized form `{pod name}.{action name}` (lowercase).  Actions can be discovered by either checking the [bipio website](https://bip.io/docs/pods) or programattically by [Describing the Pod](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod).  Pod name and action name will be the hierarchical keys in the returned json.  For example, `email.smtp_forward` can be found in the Pod schema as :
 
 ![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
 
