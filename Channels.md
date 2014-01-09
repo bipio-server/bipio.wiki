@@ -8,12 +8,12 @@ Channels which point to a Pods Action and are not marked as an 'emitter' can be 
 
 Emitter Channels are a special class of Channel which, when used in conjunction with a Trigger Bip, generate their own content (events).  Emitters may not be placed onto a Bip's `hub`, they can only be used for Bips of `type : "trigger"`.
 
-
 ### Decorators
 
  * **_href** (URI) Fully Qualified Resource URI
  * **_repr**  (String) Derived representation
  * **_renderers** (Object) Available Renderers
+ * **_available**  (Boolean) Setup Complete, Channel is available.  Will be false if further setup is required, refer to the target Pod's documentation to see what conditions a Channel needs to satisfy to become 'available'.
 
 ### Attributes
 **id** (uuid) Channel ID
