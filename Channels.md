@@ -1,8 +1,8 @@
-A Channel is an instance of a Pod's method, a are reusable entity which performs a discrete unit of work and emits a predictable result. The collection of channels you create becomes something like a swatch from which you can orchestrate complex API workflows. When dropped onto a bip's graph, a channels export then becomes the next adjacent channels transformed import.
+A Channel is an instance of a Pod's method, a reusable entity which performs a discrete unit of work and emits a predictable result. The collection of channels you create becomes something like a swatch from which you can orchestrate complex API workflows. When dropped onto a bip's graph, a channels export then becomes the next adjacent channels transformed import.
 
 ## Actions
 
-Channels which point to a Pods Action and are not marked as an 'emitter' can be used anywhere on a bip's graph.  Action channels are passive pointers, they are only invoked whenever message are routed to them.
+Channels which point to a Pods Action and are not marked as an 'emitter' can be used anywhere on a bip's graph.  Action channels are passive pointers, they are only invoked whenever messages are routed to them.
 
 ## Emitters
 
