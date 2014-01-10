@@ -1,10 +1,10 @@
 <img align="right" src="https://bip.io/static/img/docs/complex_hub_example.png" style="float:right"/>
-Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a [graph](http://en.wikipedia.org/wiki/Directed_graph) based <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipeline</a> called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services. A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki, we go a little deeper. 
+Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a [graph](http://en.wikipedia.org/wiki/Directed_graph) based <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipeline</a> called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services. A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki we go a little deeper. 
 
 
 ## 3 Flavors
 
-There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip, the `type` and `config` parameters will indicate the type.
+There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip the `type` and `config` parameters will indicate the type.
 
 **smtp** is an inbound SMTP endpoint (email address/alias) which acts as any other email address but is an inbound receiver only.  smtp bips accept email and then distribute that message including any attachments across their delivery graph (hub).
 
@@ -22,7 +22,7 @@ Files can be posted to http bips, attached to smtp bips, or appear via triggers.
 
 ## Attributes
 
-**name** (string, optional) is the unique name which becomes part of the Email, Webook or Trigger endpoint you create. For smtp bips, `name` should be an [RFC821](http://tools.ietf.org/html/rfc821) parsable email address.  Where a name has not been supplied, the system will create a unique short name automatically in its place.
+**name** (string, optional) is the unique name which becomes part of the Email, Webook or Trigger endpoint you create. For smtp bips, `name` should be an [RFC821](http://tools.ietf.org/html/rfc821) parsable email address.  When a name has not been supplied the system will create a unique short name automatically in its place.
 
 **domain_id** (UUID, optional) Because bips are named enpoints, they can be attached (softly) to specific domains and namespaced to an app or subdomian.  `domain_id` is the id pointer to the domains resource, the bip should listen on.  If `domain_id` is not supplied on bip creation, the default `account_option`.`bip_domain_id` will be applied.
 
