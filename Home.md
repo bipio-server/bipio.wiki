@@ -108,9 +108,9 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 [RPC's](http://en.wikipedia.org/wiki/Remote_procedure_call) provide certain behaviors and helpers for performing work, negotiating authentication or generating content.
 
 * [`/rpc/describe/:model/:submodel`](https://github.com/bipio-server/bipio/wiki/Describing-Models)
-* [`/rpc/render/channel/:channel_id/:renderer`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#channel-renderers)
-* [`/rpc/oauth/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#oauth)
-* [`/rpc/issuer_token/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods-and-Channels#issuer-tokens)
+* [`/rpc/render/channel/:channel_id/:renderer`](https://github.com/bipio-server/bipio/wiki/Channels#channel-renderers)
+* [`/rpc/oauth/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods#oauth)
+* [`/rpc/issuer_token/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods#issuer-tokens)
 * [`/rpc/get_referer_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Referer-Hint)
 * [`/rpc/create_from_referer`](https://github.com/bipio-server/bipio/wiki/RPC-Create-From-Referer)
 * [`/rpc/get_transform_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Transform-Hint)
