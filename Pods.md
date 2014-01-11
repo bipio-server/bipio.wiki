@@ -28,8 +28,11 @@ Schema sample :
       "type": "none", // none|issuer_token|oauth
       "status": "accepted", // Auth Status.  acceppted|required
       "_href" : "", // auth setup url,
-      "scopes" : [] // oAuth : Requested scopes
-      "authKeys" : [] // oAuth : Config keys
+      "scopes" : [], // oauth : Requested scopes
+      "authKeys" : [], // oauth : Config keys
+      "authMap" : { // issuer_token : username/password label map
+        "password" : "API Token"
+      }
     },
     "actions": { // action list
       "smtp_forward": { // actio name
@@ -106,12 +109,21 @@ Channels are created by pointing their `action` attribute to `{pod name}.{action
 
 ![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
 
-
 ## Authentication
+
+  To use a Pod with a 3rd party provider, and in particular with the case of OAuth, you will need to register your application with the provider so that users can authenticate their accounts for use in your system.  ClientID's/Secrets and Callbacks for apps are defined in the config file under the appropriate config section for a pod.
 
 ### OAuth
 
+To start the server side oAuth process for an account needing to use a Pod, the client must call :
+
+`/rpc/oauth/{pod name}/auth`
+
+Its best to start this process from within a browser.
+
 ### Issuer Tokens
+
+'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.
 
 ## Creating Pods
 
