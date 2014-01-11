@@ -88,13 +88,3 @@ POST /rest/channel
  * **description_long** (string) Long renderer description
  * **contentType** (string) Response Content Type
  * **_href** (string) Renderer URI (direct call)
-
-
-
-
-#### OAuth
-
-
-#### Issuer Tokens
-
-
