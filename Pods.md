@@ -15,26 +15,29 @@ Restart the server at your convenience.
 
 ## Schemas
 
-Pods are collection of similar actions (channels), and each action has its own schema.  Schemas tell you a little about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.  Schema's use parts of JSON Schema.
+Pods are collection of similar actions (channels), and each action has its own schema.  Schemas tell you a little about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
 
 Schema sample :
 ```
 {
   "email": {
-    "name": "email",
-    "description": "Email",
-    "auth": {
-      "type": "none",
-      "status": "accepted"
+    "name": "email", // Pod Name
+    "description": "Email", // Short Description
+    "description_long" : "Email for Everybody" // Long Description
+    "auth": { // Authentication requirements
+      "type": "none", // none|issuer_token|oauth
+      "status": "accepted", // Auth Status.  acceppted|required
+      "_href" : "", // auth setup url,
+      "scopes" : [] // oAuth : Requested scopes
+      "authKeys" : [] // oAuth : Config keys
     },
-    "actions": {
-      "smtp_forward": {
-        "description": "Send an Email",
-        "description_long": "Use to forward email messages to a chosen recipient (requires recipient verification)",
-        "auth_required": false,
-        "trigger": false,
-        "singleton": false,
-        "config": {
+    "actions": { // action list
+      "smtp_forward": { // actio name
+        "description": "Send an Email", // Action Description
+        "description_long": "Use to forward email messages to a chosen recipient", // Action Long Description
+        "trigger": false, // Action is an emitter
+        "singleton": false, // Action should be singleton
+        "config": { // Channel Configuration Schema ([JSON Schema](http://json-schema.org))
           "properties": {
             "rcpt_to": {
               "type": "string",
@@ -48,14 +51,14 @@ Schema sample :
             }
           }
         },
-        "renderers": {
-          "verify": {
-            "description": "Recipient Verify",
-            "description_long": "Verifies this email channel recipient with a secret key sent to their inbox",
-            "contentType": "text/html"
+        "renderers": { // renderer list
+          "verify": { // renderer name
+            "description": "Recipient Verify", // description
+            "description_long": "Verifies this email channel recipient with a secret key sent to their inbox", // long description
+            "contentType": "text/html" // response content type
           }
         },
-        "exports": {
+        "exports": { // Channel Exports ([JSON Schema](http://json-schema.org))
           "properties": {
             "response_code": {
               "description": "SMTP Response Code"
@@ -65,7 +68,7 @@ Schema sample :
             }
           }
         },
-        "imports": {
+        "imports": { // Channel Imports ([JSON Schema](http://json-schema.org))
           "properties": {
             "subject": {
               "description": "Message Subject"
