@@ -37,7 +37,7 @@ Schema sample :
         "description_long": "Use to forward email messages to a chosen recipient", // Action Long Description
         "trigger": false, // Action is an emitter
         "singleton": false, // Action should be singleton
-        "config": { // Channel Configuration Schema ([JSON Schema](http://json-schema.org))
+        "config": { // Channel Configuration Schema (JSON Schema)
           "properties": {
             "rcpt_to": {
               "type": "string",
@@ -58,7 +58,7 @@ Schema sample :
             "contentType": "text/html" // response content type
           }
         },
-        "exports": { // Channel Exports ([JSON Schema](http://json-schema.org))
+        "exports": { // Channel Exports (JSON Schema)
           "properties": {
             "response_code": {
               "description": "SMTP Response Code"
@@ -68,7 +68,7 @@ Schema sample :
             }
           }
         },
-        "imports": { // Channel Imports ([JSON Schema](http://json-schema.org))
+        "imports": { // Channel Imports (JSON Schema)
           "properties": {
             "subject": {
               "description": "Message Subject"
@@ -89,6 +89,10 @@ Schema sample :
   }
 }
 ```
+
+For attributes marked as JSON Schema (config/exports/imports), refer to ([http://json-schema.org](http://json-schema.org))
+
+### Singletons
 
 For some Channels, it makes no sense to have two instances of the same kind present at any time.  These channels are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating channels in an automated fashion
 
