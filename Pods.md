@@ -15,6 +15,78 @@ Restart the server at your convenience.
 
 ## Schemas
 
+Pods are collection of similar actions (channels), and each action has its own schema.  Schemas tell you a little about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.  Schema's use parts of JSON Schema.
+
+Schema sample :
+```
+{
+  "email": {
+    "name": "email",
+    "description": "Email",
+    "auth": {
+      "type": "none",
+      "status": "accepted"
+    },
+    "actions": {
+      "smtp_forward": {
+        "description": "Send an Email",
+        "description_long": "Use to forward email messages to a chosen recipient (requires recipient verification)",
+        "auth_required": false,
+        "trigger": false,
+        "singleton": false,
+        "config": {
+          "properties": {
+            "rcpt_to": {
+              "type": "string",
+              "description": "Email Address (eg: foo@bar.com)",
+              "optional": false,
+              "unique": true,
+              "validate": [ {
+                "pattern": "email",
+                "msg": "Invalid Email"
+              }]
+            }
+          }
+        },
+        "renderers": {
+          "verify": {
+            "description": "Recipient Verify",
+            "description_long": "Verifies this email channel recipient with a secret key sent to their inbox",
+            "contentType": "text/html"
+          }
+        },
+        "exports": {
+          "properties": {
+            "response_code": {
+              "description": "SMTP Response Code"
+            },
+            "response_message": {
+              "description": "SMTP Response Message"
+            }
+          }
+        },
+        "imports": {
+          "properties": {
+            "subject": {
+              "description": "Message Subject"
+            },
+            "body_html": {
+              "description": "HTML Message Body"
+            },
+            "body_text": {
+              "description": "Text Message Body"
+            },
+            "reply_to": {
+              "description": "Reply To"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 For some Channels, it makes no sense to have two instances of the same kind present at any time.  These channels are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating channels in an automated fashion
 
 ## Describing Pods
