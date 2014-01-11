@@ -4,8 +4,10 @@ Pods are federated containers which provide a range of function across a single 
 
 From server root :
 
-`npm install bip-pod-{pod name}`
-`./tools/pod-install -a {pod name}`
+```
+npm install bip-pod-{pod name}
+./tools/pod-install -a {pod name}
+```
 
 Pods are enabled in BipIO automatically during install by creating an entry in the `pods` section of your config file (`config/{environment}.json`.  Depending on the pod you're installing, it may require further configuration.
 
