@@ -2,8 +2,14 @@ Pods are federated containers which provide a range of function across a single 
 
 ## Installing Pods
 
+From server root :
 
-## Configs
+`npm install bip-pod-{pod name}`
+`./tools/pod-install -a {pod name}`
+
+Pods are enabled in BipIO automatically during install by creating an entry in the `pods` section of your config file (`config/{environment}.json`.  Depending on the pod you're installing, it may require further configuration.
+
+Restart the server at your convenience.
 
 ## Schemas
 
@@ -16,6 +22,7 @@ For some Channels, it makes no sense to have two instances of the same kind pres
 ### Issuer Tokens
 
 ## Creating Pods
+
 A [boilerplate sample](https://github.com/bipio-server/bip-pod) is contained in the bip-pod repository for reference.  This will be updated with more complex examples and can act as a working tutorial for building your own pods.
 
 
