@@ -17,6 +17,17 @@ Restart the server at your convenience.
 
 For some Channels, it makes no sense to have two instances of the same kind present at any time.  These channels are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating channels in an automated fashion
 
+## Describing Pods
+
+To determine which channels are available for a pod, use the rpc
+
+`GET /rpc/pod/describe/{pod name}`
+
+Channels are created by pointing their `action` attribute to `{pod name}.{action name}`.  For example, `email.smtp_forward` :
+
+![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
+
+
 ## Authentication
 
 ### OAuth
