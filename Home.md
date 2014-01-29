@@ -6,11 +6,11 @@ Don't worry, you'll soon be on your way to creating useful graphs!
 
 ## Contents
 
-* [API](https://github.com/bipio-server/bipio/wiki#api)
- * [Authentication](https://github.com/bipio-server/bipio/wiki#authentication)
- * [REST Endpoints](https://github.com/bipio-server/bipio/wiki#rest)
- * [RPC Endpoints](https://github.com/bipio-server/bipio/wiki#rpc)
-* [Config](https://github.com/bipio-server/bipio/wiki#config)
+* [API](https://github.com/bipio-server/bipio/wiki#wiki-api)
+ * [Authentication](https://github.com/bipio-server/bipio/wiki#wiki-authentication)
+ * [REST Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-rest)
+ * [RPC Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-rpc)
+* [Config](https://github.com/bipio-server/bipio/wiki#wiki-config)
 
 ## Useful why? 
 
