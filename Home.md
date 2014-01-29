@@ -28,7 +28,7 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 
 When you define a bip, you are defining the characteristics of a named graph.  SMTP and HTTP bip payloads are normalized for each respective protocol, and trigger content is normalized from the channel that is invoked.  SMTP/HTTP bips are 'on-demand' and they fire whenever a new message is received.  Triggers are fired whenever the periodic scheduler requests it.
 
-When a message is received or generated from a trigger, it enters the target bip's graph via the 'source' vertex/channel, where any exports are normalized and sent across adjacent edges to the next-nearest vertex via RabbitMQ for consumption as a new import.  The source message may be transformed in certain ways depending on your transform rules, and will continue to feed forward from 'source' until all vertices have been visited.
+When a message is received or generated from a trigger, it enters the target bip's graph via the 'source' vertex/channel.  Any exports are then normalized and sent across adjacent edges to the next-nearest vertex via RabbitMQ for consumption as a new import.  The source message may be transformed in certain ways depending on your transform rules, and will continue to feed forward from 'source' until all vertices have been visited.
 
 As a message is pushed through a graph, it builds a stack of imports from prior visited channels which can be further transformed and imported.  See the [bips section](https://github.com/bipio-server/bipio/wiki/Bips) for more info.
 
@@ -75,7 +75,7 @@ The two most common are
 
 #### Collections
 
-Where `id` has been omitted, GET will return a list of objects.  Lists accept `page`, `page_size`, `order_by` GET parameters.
+If `id` has been omitted, GET will return a list of objects.  Lists accept `page`, `page_size`, `order_by` GET parameters.
 
 ```
 GET /rest/domain?page=1&page_size=10&order_by=recent
