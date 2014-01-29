@@ -115,18 +115,32 @@ Channels are created by pointing their `action` attribute to `{pod name}.{action
 
 ### OAuth
 
-To start the server side oAuth process for an account needing to use a Pod, the client must call :
+To start the server side oAuth process for a Pod at the Account level for an OAuth enabled pod, the client must call :
 
 `/rpc/oauth/{pod name}/auth`
 
-Its best to start this process from within a browser.
+Its best to start this process from within a browser.  This will negotiate the token for the API authenticated user.
 
 ### Issuer Tokens
 
-'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.
+'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.  It is up to the Pod to implement and the authentication URI will be raised in the Pod schema description (`/rpc/describe/pod/{pod name}`).  The `authMap` in this structure will label the required fields.  For example, if `authMap` is :
+
+```
+"authMap" : {
+  "password" : "API Token"
+}
+```
+
+Then `password` is what should be added to `_href` to set auth for the user.
+
+eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
 ## Creating Pods
 
 A [boilerplate sample](https://github.com/bipio-server/bip-pod) is contained in the bip-pod repository for reference.  This will be updated with more complex examples and can act as a working tutorial for building your own pods.
+
+For Pods requiring OAuth, BipIO generally uses [Passport](http://passportjs.org) by Jared Hanson.  If you're considering creating a new Pod with OAuth requirements, check in with the current [Passport Providers](http://passportjs.org/guide/providers) list and consider contributing if your chosen provider provider does not yet exist.
+
+
 
 
