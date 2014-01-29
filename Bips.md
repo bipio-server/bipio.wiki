@@ -1,7 +1,6 @@
 <img align="right" src="https://bip.io/static/img/docs/complex_hub_example.png" style="float:right"/>
 Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a [graph](http://en.wikipedia.org/wiki/Directed_graph) based <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipeline</a> called a (message) hub. They act as a thin layer between the outside world and channels enabled on an account, and orchestrate the interactions between different component services. A quick at-a-glance API resource spec for 'bips' can be found on the [bipio website](https://bip.io/docs/resource/rest/bip).  In this wiki we go a little deeper. 
 
-
 ## 3 Flavors
 
 There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip the `type` and `config` parameters will indicate the type.
@@ -10,15 +9,9 @@ There's a few different types of bip which you can use to perform work which hav
 
 **http** is a web hook which can accept GET/POST requests and push whatever messages it receives across the hub.  PUT/DELETE is not supported.
 
-Files can be posted to http bips, attached to smtp bips, or appear via triggers.
-
 **trigger** just sits there passively and has no public facing endpoint.  Triggers are bound to a certain class of Channel/component called an emitter, and they fire periodically to poll for changes or new messages from whichever channel they're bound to.
 
-## Decorators
-
- * **_href** (URI) Fully Qualified Resource URI
- * **_repr**  (String) Derived representation
- * **\_imp\_actual** (Integer) Number of impressions
+Files can be posted to http bips, attached to smtp bips, appear via triggers. 
 
 ## Attributes
 
@@ -42,7 +35,7 @@ Files can be posted to http bips, attached to smtp bips, or appear via triggers.
 
 `action` is applied to either `pause` or `delete` the bip when either of `time` or `imp` conditions are met.
 
-`end_life` is only enforced if either `time` or `imp` are present.  If they're skipped on POST and you have an `account_option` with a default `end_life` structure, that setting will apply.  Similarly, where `action` has not been supplied the `account_option`.`bip_expiry_behavior` setting will apply.
+`end_life` is only enforced if either `time` or `imp` are present.  If they're skipped on POST and you have an `account_option` with a default `end_life` structure, that setting will apply.  Similarly, if `action` has not been supplied the `account_option`.`bip_expiry_behavior` setting will apply.
 
 To skip all expiry, set `end_life` and `time` to `0`.
 
@@ -94,6 +87,13 @@ Transforms are simple text templates that you can interpolate parent exports int
 You can concatenate exports together to create an import, and include your own text :
 
 `"body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"`
+
+## Decorators
+
+ * **_href** (URI) Fully Qualified Resource URI
+ * **_repr**  (String) Derived representation
+ * **\_imp\_actual** (Integer) Number of impressions
+
 
 ### Some examples
 
