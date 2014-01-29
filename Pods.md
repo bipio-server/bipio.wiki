@@ -11,8 +11,6 @@ npm install bip-pod-{pod name}
 
 Pods are enabled in BipIO automatically during install by creating an entry in the `pods` section of your config file (`config/{environment}.json`.  Depending on the pod you're installing, it may require further configuration, such as oAuth application keys etc.
 
-OAuth Pods will generally use [Node-Passport](http://passportjs.org) by Jared Hanson, so keep this in mind when creating Pods of your own and check in with the [Passport Providers List](http://passportjs.org/guide/providers) for an appropriate OAuth module.
-
 Restart the server at your convenience.
 
 ## Schemas
@@ -122,6 +120,11 @@ To start the server side oAuth process for an account needing to use a Pod, the 
 `/rpc/oauth/{pod name}/auth`
 
 Its best to start this process from within a browser.
+
+#### Author Tip
+
+OAuth Pods will generally use [Node-Passport](http://passportjs.org) by Jared Hanson, so keep this in mind when creating Pods of your own and check in with the [Passport Providers List](http://passportjs.org/guide/providers) for an appropriate OAuth module.
+
 
 ### Issuer Tokens
 
