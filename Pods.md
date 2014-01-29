@@ -121,11 +121,6 @@ To start the server side oAuth process for an account needing to use a Pod, the 
 
 Its best to start this process from within a browser.
 
-#### Author Tip
-
-OAuth Pods will generally use [Node-Passport](http://passportjs.org) by Jared Hanson, so keep this in mind when creating Pods of your own and check in with the [Passport Providers List](http://passportjs.org/guide/providers) for an appropriate OAuth module.
-
-
 ### Issuer Tokens
 
 'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.
