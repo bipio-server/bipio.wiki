@@ -18,6 +18,6 @@ Available renderers can be retrieved by either describing the entire pod via `/r
 
 ### Do Rendering Bips still have hubs?
 
-Yes they can, but they're not mandatory.  A HTTP Bip with a renderer behaves just like any normal http endpoint, whatever the client posts to rendered HTTP Bip will still be processed by the configured hub if one is present.  The renderer will just respond to them in a different way (perhaps by serving a file, or giving a hit count etc).
+Yes they can, but they're not mandatory.  A HTTP Bip with a renderer behaves just like any normal http endpoint, whatever the client posts to a rendered HTTP Bip will still be processed by the configured hub if one is present.  The renderer will just respond to them in a different way (perhaps by serving a file, or giving a hit count etc).
 
 
