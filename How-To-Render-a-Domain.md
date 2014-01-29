@@ -7,4 +7,4 @@ Domain Renderers work just like HTTP Renderers, as in they serve content to conn
 }
 ```
 
-Unlike HTTP Renderers, Domain Renderers are persistent and will not ask for authentication!
+Unlike HTTP Renderers, Domain Renderers are persistent and will currently not ask for authentication!
