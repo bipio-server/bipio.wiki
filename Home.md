@@ -22,7 +22,7 @@ There are many reasons to use an ephemeral graph system, but here's a few highli
 
 - graph structures, coupled with a general [pipe and filter](http://en.wikipedia.org/wiki/Pipeline_(software) pattern are perfect for modeling simple or complex workflows because, as described, individual components can be hoisted out and replaced, or extended easily.  
 
-- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz, and it may or may not exist. Similarly nothing about the endpoint needs to have a name with any semantic value because even the underlying delivery strategy for a single endpoint may be constantly changing.
+- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz, and it may or may not exist. Similarly nothing about the endpoint needs to have a name with any semantic value as the underlying delivery strategy for a single endpoint may be constantly changing.
 
 ### So how does it work?
 
@@ -119,8 +119,6 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 * [`/rpc/unshare`](https://github.com/bipio-server/bipio/wiki/RPC-Un-Share-Bip)
 * [`/rpc/bip/set_default`](https://github.com/bipio-server/bipio/wiki/Account-options#rpc--set-default)
 * [`/rpc/domain/confirm`](https://github.com/bipio-server/bipio/wiki/Domains#rpc--domain-confirm)
-
-
 
 ## Config
 
