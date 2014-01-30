@@ -1,4 +1,4 @@
-Rendering a HTTP Bip to a connecting client means that you are responding to them with internal, formatted rendering data, with a certaint Content Type and encoding.  It's a way of surfacing otherwise protected channel content without relinquishing sensitive information about your account or application.  Rendering channel data also means you can server that data while inheriting the core features of a bip... authentication, client binding, domain name-spacing and lifetime.
+Rendering a HTTP Bip to a connecting client means that you are responding to them with a Payload, Content-Type and Encoding.  It's a way of surfacing otherwise protected channel content without relinquishing sensitive information about your account or application.  Rendering channel data also means you can server that data while inheriting the core features of a bip... authentication, client binding, domain name-spacing and lifetime.
 
 Without a renderer, HTTP Bips will simply respond with a JSON packet that says '200 OK'.
 
@@ -14,7 +14,7 @@ You can set the preferred renderer for your HTTP bips by setting the `renderer` 
 }
 ```
 
-Available renderers can be retrieved by either describing the entire pod via `/rpc/describe/pod/{pod name}` or retrieving the target channel with `/rest/channel/{channel id}`.  The `renderer` name in the http bip config, will be the renderer key.
+Not all channels have renderers, available renderers can be retrieved by either describing the pod with `/rpc/describe/pod/{pod name}` or retrieving the target channel with `/rest/channel/{channel id}`.  The `renderer` name in the http bip config, will be the renderer key.
 
 ### Do Rendering Bips still have hubs?
 
