@@ -3,7 +3,7 @@ Bips are ephemeral endpoints which consume or emit messages to be transformed or
 
 ## 3 Flavors
 
-There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip the `type` and `config` parameters will indicate the type.
+There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip the `type` and `config` parameters will indicate the bips behavior.
 
 **smtp** is an inbound SMTP endpoint (email address/alias) which acts as any other email address but is an inbound receiver only.  smtp bips accept email and then distribute that message including any attachments across their delivery graph (hub).
 
