@@ -1,12 +1,12 @@
 A Channel is an instance of a Pod's method, a reusable entity which performs a discrete unit of work and emits a predictable result. The collection of channels you create becomes something like a swatch from which you can orchestrate complex API workflows. When dropped onto a bip's graph, a channels export then becomes the next adjacent channels transformed import.
 
-## Actions
+### Actions
 
 Channels which point to a Pods Action and are not marked as an 'emitter' can be used anywhere on a bip's graph.  Action channels are passive pointers, they are only invoked whenever messages are routed to them.
 
-## Emitters
+### Emitters
 
-Emitter Channels are a special class of Channel which, when used in conjunction with a Trigger Bip, generate their own content (events).  Emitters may not be placed onto a Bip's `hub`, they can only be used for Bips of `type : "trigger"`.
+Emitter Channels are a special class of Channel which, when used in conjunction with a Trigger Bip, generate their own content (events).  Emitters may not be placed onto a Bip's `hub`, they can only be used for Bips of `type : "trigger"`.  To determine which actions can be created as triggers, check the Pod's schema.
 
 ### Decorators
 
@@ -22,7 +22,7 @@ Emitter Channels are a special class of Channel which, when used in conjunction 
 
 **note** (text) Additional Channel description
 
-**action name** (string) A named identifier for the action or emitter. This is the symbolic pointer to a Pods method and take the normalized form `{pod name}.{action name}` (lowercase).  Actions can be discovered by either checking the [bipio website](https://bip.io/docs/pods) or programattically by [Describing the Pod](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod).  Pod name and action name will be the hierarchical keys in the returned json.  For example, `email.smtp_forward` can be found in the Pod schema as :
+**action** (string) A named identifier for the action or emitter. This is the symbolic pointer to a Pods method and take the normalized form `{pod name}.{action name}` (lowercase).  Actions can be discovered by either checking the [bipio website](https://bip.io/docs/pods) or programattically by [Describing the Pod](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod).  Pod name and action name will be the hierarchical keys in the returned json.  For example, `email.smtp_forward` can be found in the Pod schema as :
 
 ![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
 
@@ -71,7 +71,7 @@ POST /rest/channel
 
 #### Channel Renderers
 
- Channel level renderers can answer requests about their internal state or potentially serve stored data to authenticated clients.  There is no standard around renderers other than they answer some type of local or remote request over HTTP.  Available renderers for the channel will be detailed in the `_renderers` decorator.
+ Channel level renderers can answer requests about their internal state or potentially serve stored data to authenticated clients.  There is no standard around renderers other than they answer some type of request over HTTP.  Available renderers for the channel will be detailed in the `_renderers` decorator.
 
 ```
 "_renderers": {
