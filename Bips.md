@@ -3,7 +3,7 @@ Bips are ephemeral endpoints which consume or emit messages to be transformed or
 
 ## 3 Flavors
 
-There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip the `type` and `config` parameters will indicate the bips behavior.
+There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip the `type` and `config` parameters will indicate the bips overarching behavior.
 
 **smtp** is an inbound SMTP endpoint (email address/alias) which acts as any other email address but is an inbound receiver only.  smtp bips accept email and then distribute that message including any attachments across their delivery graph (hub).
 
@@ -29,7 +29,7 @@ Files can be posted to http bips, attached to smtp bips, appear via triggers or 
       action : 'pause'
     }
 
-`time` is any datejs parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC. 
+`time` is any [datejs](http://www.datejs.com/) parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC. 
 
 `imp` is an integer which defines the upper limit of impressions for this bip.  
 
@@ -54,7 +54,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **config** (object) Type Specific Config.
 
-- **For http**
+- **For `http`**
   * **exports** Array of named attributes to transform. These named attributes are hints for transformation against GET parameters supplied when invoking the Bip, or JSON decoded body data. Export hints for embedded objects (eg: { some_object : { abc : "123" } }) are not currently supported. The system provides two default exports 'for free' which are interpreted as query parameters for the purpose of generating transforms, `title` and `body`
   * **auth** (string) Auth means the HTTP Basic Auth credentials that are required by a client of this HTTP bip. String of type :
     * `none` Disables authentication
@@ -67,7 +67,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
     * `renderer` Pod Renderer name
     * `query` Additional URI GET query string without prefixing '?'.  Any additional parameters passed into the bip will append to this query.
 
-- **For trigger**
+- **For `trigger`**
 
   * **channel_id** Triggering Channel Id, must be a Channel marked as an emitter with `_emitter : true`.
 
