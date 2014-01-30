@@ -14,7 +14,7 @@ You can set the preferred renderer for your HTTP bips by setting the `renderer` 
 }
 ```
 
-Not all channels have renderers, available renderers can be retrieved by either describing the pod with `/rpc/describe/pod/{pod name}` or retrieving the target channel with `/rest/channel/{channel id}`.  The `renderer` name in the http bip config, will be the renderer key.
+Not all channels have renderers, available renderers can be retrieved by either describing the pod with `/rpc/describe/pod/{pod name}` or retrieving the target channel with `/rest/channel/{channel id}`.  The `renderer` name in the http bip config will be the renderer key.
 
 ### Do Rendering Bips still have hubs?
 
