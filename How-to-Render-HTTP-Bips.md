@@ -1,4 +1,4 @@
-Rendering a HTTP Bip means that you are responding to a connecting HTTP client with a Payload, Content-Type and Encoding.  It's a way of surfacing otherwise protected channel content without relinquishing sensitive information about your account or application.  Rendering channel data also means you can server that data while inheriting the core features of a bip... authentication, client binding, domain name-spacing and lifetime.
+Rendering a HTTP Bip means that you are responding to a connecting HTTP client with a Payload, Content-Type and Encoding.  It's a way of surfacing otherwise protected channel content without relinquishing sensitive information about your account or application.  Rendering channel data also means you can server that data while inheriting the core characteristics of a bip - authentication, client binding, domain namespacing, lifetime and hub resolution.
 
 Without a renderer, HTTP Bips will simply respond with a JSON packet that says '200 OK'.
 
