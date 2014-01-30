@@ -1,4 +1,6 @@
-Pods are federated containers which provide a range of function across a single domain [of concern](http://en.wikipedia.org/wiki/Concern_Manipulation_Environment#Multi-Dimensional_Separation_of_Concerns.2C_Hyper.2FJ_and_the_Concern_Manipulation_Environment).  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.  'related' means things like authentication management : OAuth, or 3rd party API Tokens, namespaced data sources or file access separated from all other system concerns, contained and self-managed.  The methods (actions/emitters) a Pod provides are instantiated via the API to create Channels.
+Pods are federated containers which provide a range of function across a single domain [of concern](http://en.wikipedia.org/wiki/Concern_Manipulation_Environment#Multi-Dimensional_Separation_of_Concerns.2C_Hyper.2FJ_and_the_Concern_Manipulation_Environment).  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.  'related' means things like authentication management : OAuth, or 3rd party API Tokens, namespaced data sources or file access separated from all other system concerns, contained and self-managed.  
+
+The methods (actions) a Pod provides are instantiated via the API to create Channels.
 
 ## Installing Pods
 
@@ -15,7 +17,7 @@ Restart the server at your convenience.
 
 ## Schemas
 
-Pods are collection of similar actions (channels), and each action has its own schema.  Schemas tell you a little about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
+Pods are a collection of grouped actions and each action has its own schema.  Schemas tell you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
 
 Schema sample :
 ```
@@ -97,7 +99,7 @@ For attributes marked as JSON Schema (config/exports/imports), refer to ([http:/
 
 ### Singletons
 
-For some Channels, it makes no sense to have two instances of the same kind present at any time.  These channels are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating channels in an automated fashion
+For some actions, it makes no sense to have two instances of the same kind present at any time.  These actions are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating Channels in an automated fashion.  As a rule, singletons don't require user config to operate and when a Pod with singletons is enable by a user (via oAuth for instance) - these Channels will be automatically created.
 
 ## Describing Pods
 
@@ -123,7 +125,7 @@ Its best to start this process from within a browser.  This will negotiate the t
 
 ### Issuer Tokens
 
-'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.  It is up to the Pod to implement and the authentication URI will be raised in the Pod schema description (`/rpc/describe/pod/{pod name}`).  The `authMap` in this structure will label the required fields.  For example, if `authMap` is :
+'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.  It is up to the Pod to implement and the authentication URI will be raised in the Pod schema description (`/rpc/describe/pod/{pod name}`).  The `authMap` in this structure will label the required fields in the same nomenclature as the Pods provider site.  For example, if `authMap` is :
 
 ```
 "authMap" : {
@@ -131,7 +133,7 @@ Its best to start this process from within a browser.  This will negotiate the t
 }
 ```
 
-Then `password` is what should be added to `_href` to set auth for the user.
+... for 'Zoho', then `password` is what should be added to `_href` to set auth for the user.
 
 eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
@@ -139,7 +141,7 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
 A [boilerplate sample](https://github.com/bipio-server/bip-pod) is contained in the bip-pod repository for reference.  This will be updated with more complex examples and can act as a working tutorial for building your own pods.
 
-For Pods requiring OAuth, BipIO generally uses [Passport](http://passportjs.org) by Jared Hanson.  If you're considering creating a new Pod with OAuth requirements, check in with the current [Passport Providers](http://passportjs.org/guide/providers) list and consider contributing if your chosen provider provider does not yet exist.
+For Pods requiring OAuth, BipIO generally uses [Passport](http://passportjs.org) by Jared Hanson.  If you're considering creating a new Pod with OAuth requirements, check in with the current [Passport Providers](http://passportjs.org/guide/providers) list and consider contributing if your chosen provider does not yet exist.
 
 
 
