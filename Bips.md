@@ -15,7 +15,7 @@ Files can be posted to http bips, attached to smtp bips, appear via triggers or 
 
 ## Attributes
 
-**name** (string, optional) is the unique name which becomes part of the Email, Webook or Trigger endpoint you create. For smtp bips, `name` should be an [RFC821](http://tools.ietf.org/html/rfc821) parsable email address.  When a name has not been supplied the system will create a unique short name automatically in its place.
+**name** (string, optional) is the unique name which becomes part of the Email, Webook or Trigger endpoint you create. For smtp bips, `name` should be an [RFC821](http://tools.ietf.org/html/rfc821) parsable (mailbox portion) email address.  When a name has not been supplied the system will create a unique short name automatically in its place.
 
 **domain_id** (UUID, optional) Because bips are named enpoints, they can be attached (softly) to specific domains and namespaced to an app or subdomian.  `domain_id` is the id pointer to the domains resource, the bip should listen on.  If `domain_id` is not supplied on bip creation, the default `account_option`.`bip_domain_id` will be applied.
 
