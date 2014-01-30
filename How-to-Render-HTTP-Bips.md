@@ -18,6 +18,6 @@ Not all channels have renderers, available renderers can be retrieved by either 
 
 ### Do Rendering Bips still have hubs?
 
-Yes they can, but they're not mandatory.  A HTTP Bip with a renderer behaves just like any normal http endpoint, whatever the client posts to a rendered HTTP Bip will still be processed by the configured hub if one is present.  The renderer will just respond to them in a different way (perhaps by serving a file, or giving a hit count etc).
+Yes they can, but they're not mandatory.  A HTTP Bip with a renderer behaves just like any normal http endpoint, whatever the client posts to a rendered HTTP Bip will still be processed by the configured hub if one is present.  The renderer will just respond to them in a different way (perhaps by serving a file, or giving a hit count etc).  Renderers do not generate their own exports onto a hub, renderers are invoked parallel to hub processing.
 
 
