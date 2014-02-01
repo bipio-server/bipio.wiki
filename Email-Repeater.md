@@ -1,3 +1,5 @@
+An Email Repeater is the most simple graph you can define to get started.  It's a 1:1 email receiver which takes the most important SMTP atttributes (such as the message) and forwards it through via an email channel.
+
 Create a SMTP Forwarder Channel :
 ```
 POST /rest/channel
