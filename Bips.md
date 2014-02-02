@@ -50,7 +50,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
 **type** (string, optional, http|smtp|trigger) Indicates the type of bip this should be.  
 * `http` is a HTTP endpoint, which resolve to http://{username}.{host}/bip/http/{bip name}
 * `smtp` is an inbound email alias, {bip name}@{username}.{host}
-* `trigger` will invoke its emitter channel as specified in the bips `config`, periodically
+* `trigger` will invoke its emitter channel as specified in `config`, periodically
 
 **config** (object) Type Specific Config.
 
