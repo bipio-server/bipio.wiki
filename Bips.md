@@ -41,7 +41,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **paused** (boolean, optional) Paused bips are still present in the system but do not actively respond to requests, or in the case of Triggers, do not poll for content or emit events.
 
-**binder** (string array, optional) Array of IPV4,IPV6 or sender email addresses or [ 'first' ].  Use 'first' to bind with the first connecting client. Soft ACL which performs an IP/Email sender check before processing.
+**binder** (string array, optional) Array of IPV4,IPV6 or sender email addresses or [ 'first' ].  Use 'first' to bind with the first connecting client. `binder` is a soft ACL which performs an IP/Email sender check before processing.
 
 **app_id** (string, optional) Application Tag.
 
