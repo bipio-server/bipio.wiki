@@ -153,7 +153,7 @@ The first time you setup bipio via `make install`, it will ask you some question
   * **connect** (string) [Connect String URI](http://docs.mongodb.org/manual/reference/connection-string/)
 * **data_dir** (string) file based data repo, relative to installation path
 * **cdn** (string) file based cdn data (pointed to via cdn_public), relative to installation path
-* **k** (object) AES Keychain
+* **k** (object) AES Keychain, for encrypting private user space data by version.
   * **#** (string) version # = key, eg: `"5": "d767500f84eecec0d8944db8bb4a549f"`
 * **pods** (object) Pod Config.  Sparse Config populated via `tools/pod-install.js` see [Pods](https://github.com/bipio-server/bipio/wiki/Pods) for more info.
 * **rabbit** (object) RabbitMQ Server + Queue Configs
