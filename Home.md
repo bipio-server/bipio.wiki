@@ -75,7 +75,7 @@ The two most common are
 
 #### Collections
 
-If `id` has been omitted, GET will return a list of objects.  Lists accept `page`, `page_size`, `order_by` GET parameters.
+If `id` has been omitted, GET will return a list of objects.  Lists accept `page`, `page_size`, `order_by` GET parameters.  The response models are keyed into `data`.
 
 ```
 GET /rest/domain?page=1&page_size=10&order_by=recent
