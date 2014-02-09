@@ -7,6 +7,7 @@ Don't worry, you'll soon be on your way to creating useful graphs!
 ## Contents
 
 * [API](https://github.com/bipio-server/bipio/wiki#wiki-api)
+ * [Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-endpoints)
  * [Authentication](https://github.com/bipio-server/bipio/wiki#wiki-authentication)
  * [REST Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-rest)
  * [RPC Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-rpc)
