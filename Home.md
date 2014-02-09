@@ -12,6 +12,10 @@ Don't worry, you'll soon be on your way to creating useful graphs!
  * [REST Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-rest)
  * [RPC Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-rpc)
 * [Config](https://github.com/bipio-server/bipio/wiki#wiki-config)
+* Hosted Customers
+ * [About SMTP Endpoints](https://github.com/bipio-server/bipio/wiki#wiki-a-note-on-smtp-bip-endpoints)
+ * [Rate Limiting](https://github.com/bipio-server/bipio/wiki#wiki-rate-limiting)
+
 
 ## Useful why? 
 
