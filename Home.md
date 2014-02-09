@@ -185,7 +185,7 @@ Bipio is not an SMTP Relay, Smart Host or 'Email Service' but rather an API prov
 
 ## Rate Limiting
 
-Your account and API access will be subject to a rate limiting policy. Should you experience HTTP 502 responses and feel this is in error, please [reach us](mailto://support@cloudspark.com.au).
+Your account and API access will be subject to a rate limiting policy. Should you experience HTTP 502 responses and feel this is in error, please reach us at support@cloudspark.com.au
 
 
 
