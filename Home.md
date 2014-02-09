@@ -39,6 +39,19 @@ Received or fetched files are not present as explicit imports/exports but rather
 
 HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest` and `/rpc` respectively. [JSONP](http://en.wikipedia.org/wiki/JSONP) is supported with a `callback=your_function` GET parameter.
 
+### Endpoints
+
+For https://bip.io hosted users, bipio has 2 HTTP JSON REST endpoints that you'll likely be using.
+
+`https://api.bip.io` for modifying system REST and RPC resources
+`https://{username}.bip.io` for transacting with your own HTTP Bips and Channel Renderers
+
+If you're running a self-installed instance, endpoints will be namespaced into your config file's `domain_public` setting, for example :
+
+`http://localhost:5000` for modifying system REST and RPC resources
+`https://{username}.localhost:5000` for transacting with your own HTTP Bips and Channel Renderers
+
+
 ### Authentication
 
 The BipIO HTTP API uses [HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) where username is the account username, and password is a generated API token.  
