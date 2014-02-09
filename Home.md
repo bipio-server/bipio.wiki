@@ -38,7 +38,7 @@ As a message is pushed through a graph, it builds a stack of imports from prior 
 Received or fetched files are not present as explicit imports/exports but rather appear to a hub when made available.  Certain channels will operate with the assumption that these files are present (eg: dropbox.save_file)
 ## API
 
-HTTP Endpoints have been namespaced as RESTful resources, and RPC's with `/rest` and `/rpc` respectively. [JSONP](http://en.wikipedia.org/wiki/JSONP) is supported with a `callback=your_function` GET parameter.
+The API is namespaced as RESTful resources, and RPC's with `/rest` and `/rpc` respectively. [JSONP](http://en.wikipedia.org/wiki/JSONP) is supported with a `callback=your_function` GET parameter.
 
 ### Endpoints
 
@@ -51,7 +51,6 @@ If you're running a self-installed instance, endpoints will be namespaced into y
 
 `http://localhost:5000` for modifying system REST and RPC resources
 `https://{username}.localhost:5000` for transacting with your own HTTP Bips and Channel Renderers
-
 
 ### Authentication
 
@@ -178,6 +177,15 @@ The first time you setup bipio via `make install`, it will ask you some question
     * **password** (string) Password
   * **exchanges** (object) System Queue definitions
 
+## Hosted User Notes
+
+## A Note on SMTP Bip Endpoints
+
+Bipio is not an SMTP Relay, Smart Host or 'Email Service' but rather an API provider that supports an SMTP transport. We do not suggest binding your custom domain MX to Bipio unless it is a dedicated subdomain. Set your subdomain CNAME/MX as {username}.bip.io. For more info, see the [domains](https://github.com/bipio-server/bipio/wiki/Domains) section.
+
+## Rate Limiting
+
+Your account and API access will be subject to a rate limiting policy. Should you experience HTTP 502 responses and feel this is in error, please [reach us](mailto://support@cloudspark.com.au).
 
 
 
