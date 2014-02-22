@@ -43,7 +43,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **binder** (string array, optional) Array of IPV4,IPV6 or sender email addresses or [ 'first' ].  Use 'first' to bind with the first connecting client. `binder` is a soft ACL which performs an IP/Email sender check before processing.
 
-**app_id** (string, optional) Application Tag.
+**app_id** (string, optional) Application Tag, for when you're building an app which needs to track and manage the Bips it creates.
 
 **icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically grab that icon and inject it into config.
 
