@@ -74,7 +74,7 @@ You can expose an account UUID by shelling into mongodb and running the appropri
 
 ### REST
 
-  [REST Resources](http://en.wikipedia.org/wiki/Representational_state_transfer) honor GET/POST/PUT/DELETE.  
+  [REST Resources](http://en.wikipedia.org/wiki/Representational_state_transfer) honor GET/POST/PUT/DELETE/PATCH.  
 
 * [`/rest/account_option/:id?`](https://github.com/bipio-server/bipio/wiki/Account-Options) POST/DELETE is not supported for `account_option`.
 * [`/rest/bip/:id?`](https://github.com/bipio-server/bipio/wiki/Bips)
