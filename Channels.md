@@ -21,6 +21,9 @@ Emitter Channels are a special class of Channel which, when used in conjunction 
 
 **config** Account or instance specific configuration, such as default imports, static flags etc. Configs are different for every action.  The required configuration for your target channel can be surfaced by [Describing the Pod](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
 
+**app_id** (string, optional) Application Tag, for when you're building an app which needs to track and manage the Channels it creates.
+
+
 ### Decorators
 
  * **_href** (URI) Fully Qualified Resource URI
