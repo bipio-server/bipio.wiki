@@ -1,6 +1,6 @@
 Rendering a HTTP Bip means that you are responding to a connecting HTTP client with a Payload, Content-Type and Encoding.  It's a way of surfacing otherwise protected channel content without relinquishing sensitive information about your account or application.  Rendering channel data also means you can server that data while inheriting the core characteristics of a bip - authentication, client binding, domain namespacing, lifetime and hub resolution.
 
-Without a renderer, HTTP Bips will simply respond with a JSON packet that says '200 OK'.
+Without a renderer, HTTP Bips will simply respond with a JSON packet that says '200 OK' which means 'the graph is valid and is trying to resolve'.
 
 You can set the preferred renderer for your HTTP bips by setting the `renderer` config option for bips of `type : "http"`, with the target  `channel_id` and system defined `renderer` string :
 
