@@ -55,7 +55,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
 **config** (object) Type Specific Config.
 
 - **For `http`**
-  * **exports** Array of named attributes to transform. These named attributes are hints for transformation against GET parameters supplied when invoking the Bip, or JSON decoded body data. Export hints for embedded objects (eg: { some_object : { abc : "123" } }) are not currently supported. The system provides two default exports 'for free' which are interpreted as query parameters for the purpose of generating transforms, `title` and `body`
+  * **exports** is a JSON Schema of attributes for transform hinting. The system provides two default exports 'for free' which are interpreted as query parameters for the purpose of generating transforms, `title` (string) and `body` (string)
   * **auth** (string) Auth means the HTTP Basic Auth credentials that are required by a client of this HTTP bip. String of type :
     * `none` Disables authentication
     * `token` To use default account token (Basic Auth)
