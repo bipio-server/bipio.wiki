@@ -8,8 +8,7 @@
 
 **Tutorials**
 
-* How To
-  * [Create a Pod](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
+* [Create a Pod](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
 
 **Cookbook**
 
