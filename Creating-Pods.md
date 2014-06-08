@@ -1,6 +1,6 @@
 Pods are service containers which contain definitions, capabilities and implementations for a range of related actions.  The actions you define in Pods are instantiated to create 'Channels', which can be arranged on a Bip's graph (aka: hub).  Creating a Pod is actually pretty simple but there's a few concepts to keep in mind, so I'm going to take you step-by-step through how to create a basic sample pod you can mess with.
 
-** Getting Started
+# Getting Started
 
 The <a href="https://github.com/bipio-server/bip-pod">Pod repository</a> contains a boilerplate structure which you can use as the basis for creating new Pods.  From the BipIO server root, to use this scaffolding, call init-boilerplate :
 
@@ -23,7 +23,7 @@ package.json       npm package definition
 simple.js          A simple action
 ```
 
-** index.js explained
+# index.js explained
 
 index.js is the entry point for a pod and describes the overarching service behaviors (schema) for a pod, and can provide generic service methods for child actions.  Lets take a look : 
 
