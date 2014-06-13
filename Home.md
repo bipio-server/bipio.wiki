@@ -124,18 +124,18 @@ GET /rest/domain?page=1&page_size=10&order_by=recent
 
 [RPC's](http://en.wikipedia.org/wiki/Remote_procedure_call) provide certain behaviors and helpers for performing work, negotiating authentication or generating content.
 
-* [`/rpc/describe/:model/:submodel`](https://github.com/bipio-server/bipio/wiki/Describing-Models)
-* [`/rpc/render/channel/:channel_id/:renderer`](https://github.com/bipio-server/bipio/wiki/Channels#channel-renderers)
-* [`/rpc/oauth/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods#oauth)
-* [`/rpc/issuer_token/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods#issuer-tokens)
-* [`/rpc/get_referer_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Referer-Hint)
-* [`/rpc/create_from_referer`](https://github.com/bipio-server/bipio/wiki/RPC-Create-From-Referer)
-* [`/rpc/get_transform_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Transform-Hint)
-* [`/rpc/share`](https://github.com/bipio-server/bipio/wiki/RPC-Share-Bip)
-* [`/rpc/share/list`](https://github.com/bipio-server/bipio/wiki/RPC-List-Shared-Bips)
-* [`/rpc/unshare`](https://github.com/bipio-server/bipio/wiki/RPC-Un-Share-Bip)
-* [`/rpc/bip/set_default`](https://github.com/bipio-server/bipio/wiki/Account-options#rpc--set-default)
-* [`/rpc/domain/confirm`](https://github.com/bipio-server/bipio/wiki/Domains#rpc--domain-confirm)
+* Describe a Model [`/rpc/describe/:model/:submodel`](https://github.com/bipio-server/bipio/wiki/Describing-Models)
+* Call a Channel Renderer [`/rpc/render/channel/:channel_id/:renderer`](https://github.com/bipio-server/bipio/wiki/Channels#channel-renderers)
+* Negotiate OAuth [`/rpc/oauth/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods#oauth)
+* Set Credential Tokens [`/rpc/issuer_token/:pod_name/:auth_method`](https://github.com/bipio-server/bipio/wiki/Pods#issuer-tokens)
+* Get Referer [`/rpc/get_referer_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Referer-Hint)
+* Create Bip from Referer [`/rpc/create_from_referer`](https://github.com/bipio-server/bipio/wiki/RPC-Create-From-Referer)
+* Get Transform Hint [`/rpc/get_transform_hint`](https://github.com/bipio-server/bipio/wiki/RPC-Get-Transform-Hint)
+* Share a Bip [`/rpc/share`](https://github.com/bipio-server/bipio/wiki/RPC-Share-Bip)
+* List Shares [`/rpc/share/list`](https://github.com/bipio-server/bipio/wiki/RPC-List-Shared-Bips)
+* Unshare [`/rpc/unshare`](https://github.com/bipio-server/bipio/wiki/RPC-Un-Share-Bip)
+* Set Account Attribute [`/rpc/bip/set_default`](https://github.com/bipio-server/bipio/wiki/Account-options#rpc--set-default)
+* Confirm Domain Delegation [`/rpc/domain/confirm`](https://github.com/bipio-server/bipio/wiki/Domains#rpc--domain-confirm)
 
 ## Config
 
