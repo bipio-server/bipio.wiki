@@ -42,5 +42,136 @@ Boilerplate.add(require('./simple.js'));
 module.exports = Boilerplate;
 ```
 
+## Adding an Action
+
+Actions are named function prototypes which are attached to Pod objects when the server bootstraps.  Every unique action should be in its own file.  For example, in the prior `index.js`, the 'simple' action is added like so : 
+
+```
+Boilerplate.add(require('./simple.js'));
+```
+
+The 'add' method is provided by the Pod prototype, and is responsible for binding the action to the pod and providing it system resources.
+
+## Action Structure
+
+Lets take a look a a simple action 
+
+```
+function Simple(podConfig) {
+  this.name = 'simple'; // action name (channel action suffix - "action: boilerplate.simple")
+  this.description = 'short description', // short description
+  this.description_long = 'the long description', // long description
+  this.trigger = false; // this action can trigger
+  this.singleton = false; // 1 instance per account (can auto install)
+  this.auto = false; // automatically install this action
+  this.podConfig = podConfig; // general system level config for this pod (transports etc)
+}
+
+Simple.prototype = {};
+
+/**
+ * Returns the Schema for this action
+ * @see http://json-schema.org/
+ */
+Simple.prototype.getSchema = function() {
+  return {
+    "config": {
+      "properties" : {
+        "instring_override" : {
+          "type" :  "string",
+          "description" : "String goes in"
+        }
+      }
+    },
+    "imports": {
+      "properties" : {
+        "instring" : {
+          "type" :  "string",
+          "description" : "String goes in"
+        }
+      }
+    },
+    "exports": {
+      "properties" : {
+        "outstring" : {
+          "type" : "string",
+          "description" : "String goes out"
+        }
+      }
+    },
+    'renderers' : {
+      'hello' : {
+        description : 'Hello World',
+        description_long : 'Hello World',
+        contentType : DEFS.CONTENTTYPE_XML
+      }     
+    }
+  }
+}
+
+/**
+ * Channel Renderers, eg: - /rpc/render/channel/{channel id}/hello
+ * 
+ * @param Channel channel model being destroyed
+ * @param AccountInfo accountInfo Account properties object
+ * @param callback function next(error, modelName, channel)
+ */
+Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) {
+  if (method === 'hello') {
+    res.contentType(this.getSchema().renderers[method].contentType);
+    res.send('world');
+  } else {
+    res.send(404);
+  }
+}
+
+/**
+ * Channel Setup
+ * 
+ * @param Channel channel model being destroyed
+ * @param AccountInfo accountInfo Account properties object
+ * @param callback function next(error, modelName, channel)
+ */
+Simple.prototype.setup = function(channel, accountInfo, next) {
+  next(false, 'channel', channel);
+}
+
+/**
+ * Channel Teardown
+ * 
+ * @param Channel channel model being destroyed
+ * @param AccountInfo accountInfo Account properties object
+ * @param callback function next(error, modelName, channel)
+ */
+Simple.prototype.teardown = function(channel, accountInfo, next) {
+  next(false, 'channel', channel);
+}
+
+/**
+ * Action Invoker - the primary function of a channel
+ * 
+ * @param Object imports transformed key/value input pairs
+ * @param Channel channel invoking channel model
+ * @param Object sysImports
+ * @param Array contentParts array of File Objects, key/value objects
+ * with attributes txId (transaction ID), size (bytes size), localpath (local tmp file path)
+ * name (file name), type (content-type), encoding ('binary') 
+ * 
+ * @param Function next callback(error, exports, contentParts, transferredBytes)
+ * 
+ */
+Simple.prototype.invoke = function(imports, channel, sysImports, contentParts, next) {
+  next(
+    false,
+    {
+      "outstring" : channel.config.instring_override || imports.instring
+    }
+    );
+}
+
+// -----------------------------------------------------------------------------
+module.exports = Simple;
+```
+
 
 
