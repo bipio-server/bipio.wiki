@@ -1,4 +1,4 @@
-Pods are service containers which contain definitions, capabilities and implementations for a range of related actions.  The actions you define in Pods are instantiated to create 'Channels', which can be arranged on a Bip's graph (aka: hub).  Creating a Pod is actually pretty simple but there's a few concepts to keep in mind, so I'm going to take you step-by-step through how to create a basic sample pod you can mess with.
+Pods are service containers with definitions, capabilities and implementations for a range of related actions.  The actions you define in Pods are _instantiated_ to create 'Channels', which can be arranged on a Bip's graph (aka: hub).  Creating a Pod is actually pretty simple but there's a few concepts to keep in mind, so I'm going to take you step-by-step through how to create a basic sample pod you can mess with.
 
 ## Getting Started
 
@@ -54,7 +54,7 @@ The 'add' method is provided by the Pod prototype, and is responsible for bindin
 
 ## Action Structure
 
-Lets take a look a a simple action 
+Lets take a look at the `simple` action (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js)
 
 ```
 function Simple(podConfig) {
@@ -172,6 +172,5 @@ Simple.prototype.invoke = function(imports, channel, sysImports, contentParts, n
 // -----------------------------------------------------------------------------
 module.exports = Simple;
 ```
-
 
 
