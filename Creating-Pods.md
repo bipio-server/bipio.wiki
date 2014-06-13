@@ -1,4 +1,4 @@
-Pods are service containers with definitions, capabilities and implementations for a range of related actions.  The actions you define in Pods are _instantiated_ to create 'Channels', which can be arranged on a Bip's graph (aka: hub).  Creating a Pod is actually pretty simple but there's a few concepts to keep in mind, so I'm going to take you step-by-step through how to create a basic sample pod you can mess with.
+Pods are service containers with definitions, capabilities and implementations for a range of related actions.  The actions you define in Pods are _instantiated_ to create 'Channels' which can be arranged on a Bip's graph (aka: hub).  Creating a Pod is actually pretty simple but there's a few concepts to keep in mind, so I'm going to take you step-by-step through how to create a basic sample pod you can mess with.
 
 ## Getting Started
 
@@ -86,6 +86,8 @@ Typically, the action attributes which get set in the constructor will be
 
 ### Schema
 
+Schema is a JSON-Schema document which can optionally define 4 attributes for system use
+
 ```
 /**
  * Returns the Schema for this action
@@ -97,7 +99,7 @@ Simple.prototype.getSchema = function() {
       "properties" : {
         "instring_override" : {
           "type" :  "string",
-          "description" : "String goes in"
+          "description" : "Default String goes in"
         }
       }
     },
@@ -105,7 +107,7 @@ Simple.prototype.getSchema = function() {
       "properties" : {
         "instring" : {
           "type" :  "string",
-          "description" : "String goes in"
+          "description" : "Imported String goes in"
         }
       }
     },
@@ -127,6 +129,11 @@ Simple.prototype.getSchema = function() {
   }
 }
 ```
+
+* **config** Configurable properties, per Channel instance.  For example, a default message, or unique setting
+* **imports** Expected or available imports, required for channel invocation
+* **exports** Expected result structure after an error-less channel invocation
+* **renderers** Channel level renderers (RPC method names)
 
 ### RPC's
 
