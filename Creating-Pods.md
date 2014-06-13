@@ -56,7 +56,9 @@ The 'add' method is provided by the Pod prototype, and is responsible for bindin
 
 Lets take a look at the `simple` action (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js)
 
-Firstly, define the action constructor and its unique characteristics.  The action constructor takes one argument which is `podConfig`.  `podConfig` is the global config for the parent Pod as it appears in the server config file.  
+### Constructor
+
+Firstly, define the action constructor and its unique characteristics.  The action constructor takes one argument which is `podConfig`.  `podConfig` is the global config for the parent Pod as it appears in the server config file.  At an architectural level, the action constructor is only ever called once for each worker in the cluster, so you might be able to use `podConfig` to perform some initial system setup if needed.
 
 ```
 // The Action Prototype
@@ -82,10 +84,9 @@ Typically, the action attributes which get set in the constructor will be
 * **singleton** Is a Singleton.  Channels with this action have no unique configuration requirements
 * **auto** Auto Installs. Tells the server that when the pod is enabled or installed on a system, a channel using this action should be installed for every account
 
+### Schema
 
 ```
-
-
 /**
  * Returns the Schema for this action
  * @see http://json-schema.org/
@@ -125,7 +126,11 @@ Simple.prototype.getSchema = function() {
     }
   }
 }
+```
 
+### RPC's
+
+```
 /**
  * Channel Renderers, eg: - /rpc/render/channel/{channel id}/hello
  * 
@@ -141,7 +146,11 @@ Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) 
     res.send(404);
   }
 }
+```
 
+### Setup
+
+```
 /**
  * Channel Setup
  * 
@@ -152,7 +161,11 @@ Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) 
 Simple.prototype.setup = function(channel, accountInfo, next) {
   next(false, 'channel', channel);
 }
+```
 
+### Teardown
+
+```
 /**
  * Channel Teardown
  * 
@@ -163,7 +176,11 @@ Simple.prototype.setup = function(channel, accountInfo, next) {
 Simple.prototype.teardown = function(channel, accountInfo, next) {
   next(false, 'channel', channel);
 }
+```
 
+### Channel Invoker
+
+```
 /**
  * Action Invoker - the primary function of a channel
  * 
