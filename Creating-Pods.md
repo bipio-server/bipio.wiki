@@ -56,7 +56,10 @@ The 'add' method is provided by the Pod prototype, and is responsible for bindin
 
 Lets take a look at the `simple` action (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js)
 
+Firstly, define the action constructor and its unique characteristics.  The action constructor takes one argument which is `podConfig`.  `podConfig` is the global config for the parent Pod as it appears in the server config file.  
+
 ```
+// The Action Prototype
 function Simple(podConfig) {
   this.name = 'simple'; // action name (channel action suffix - "action: boilerplate.simple")
   this.description = 'short description', // short description
@@ -68,6 +71,20 @@ function Simple(podConfig) {
 }
 
 Simple.prototype = {};
+```
+
+Typically, the action attributes which get set in the constructor will be
+
+* **name** Action Name, lowercase string.  Becomes a Channel's `action` suffix.
+* **description** Description is a short description about the action.  Try to keep this under 64 characters long
+* **description_long** Verbose Description, if you need to explain with a bit more depth
+* **trigger** Is a Trigger.  Channels configured with actions marked `trigger` will be automatically invoked by the system scheduler
+* **singleton** Is a Singleton.  Channels with this action have no unique configuration requirements
+* **auto** Auto Installs. Tells the server that when the pod is enabled or installed on a system, a channel using this action should be installed for every account
+
+
+```
+
 
 /**
  * Returns the Schema for this action
@@ -172,5 +189,4 @@ Simple.prototype.invoke = function(imports, channel, sysImports, contentParts, n
 // -----------------------------------------------------------------------------
 module.exports = Simple;
 ```
-
 
