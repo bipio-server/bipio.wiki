@@ -332,7 +332,7 @@ To then create a channel using the pod and any of its actions, its just :
 POST /rest/channel
 
 {
-  "action" : "tutorial.sample",
+  "action" : "tutorial.simple",
   "name" : "My Tutorial Channel"
 }
 ```
