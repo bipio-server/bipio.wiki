@@ -139,10 +139,9 @@ Simple.prototype.getSchema = function() {
 
 Sometimes its useful to have a Channel answer some kind of RPC request independently of being active on a Bip, for example to answer some kind of request about its internal state, or provide some additional information to an API client which can be used during configuration.
 
-If there are `renderers` defined in the action schema, an actions `rpc` method provides the implementations.  
-Without a `renderers` schema attribute, this method is otherwise unnecessary.
+If there are `renderers` defined in the action schema, an actions `rpc` method provides the implementations. Without a `renderers` schema attribute, this method is otherwise unnecessary.
 
-The sample renderer `hello` takes a raw expressjs request object and responds with `world`, like so :
+The sample renderer `hello` takes a raw expressjs request object and responds with `{ "hello" : "world" }`, like so :
 
 ```
 /**
@@ -151,11 +150,19 @@ The sample renderer `hello` takes a raw expressjs request object and responds wi
  * @param Channel channel model being destroyed
  * @param AccountInfo accountInfo Account properties object
  * @param callback function next(error, modelName, channel)
+ *
+ * @param string method requested method name
+ * @param object sysImports pod config, auth and user info
+ * @param object options request parameters
+ * @param Channel channel channel object instance
+ * @param pipe req raw request
+ * @param pipe res raw response
+ * 
  */
 Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) {
   if (method === 'hello') {
     res.contentType(this.getSchema().renderers[method].contentType);
-    res.send({ message : 'world' });
+    res.send({ 'hello' : 'world' });
   } else {
     res.send(404);
   }
