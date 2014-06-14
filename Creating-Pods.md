@@ -254,3 +254,89 @@ Simple.prototype.invoke = function(imports, channel, sysImports, contentParts, n
 module.exports = Simple;
 ```
 
+## Enabling Pods
+
+Provided your pod exists in the server `node_modules` directory and has a name starting with `bip-pod` - enabling the Pod for use is simple, just call :
+
+  ./tools/pod-install.js -a {pod name}
+
+This process takes the `config` template section in the pods `index.js` file and attaches it to the `pods` structure in your server config.  Pods which have declared they require oAuth for example may some need additional setup by specifying ClientID's, secrets, custom scopes etc. which can be edited in the server config.
+
+Otherwise, restart the server at your convenience.
+
+You can then confirm the Pod has installed correctly calling the RPC `[/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)`
+
+```
+{
+  "tutorial": {
+    "name": "tutorial",
+    "description": "tutorial",
+    "description_long": "A basic template for creating pods of your own",
+    "icon": "http://dev-local.bip.io/static/img/cdn/pods/tutorial.png",
+    "auth": {
+      "type": "none",
+      "status": "accepted"
+    },
+    "renderers": {},
+    "actions": {
+      "simple": {
+        "description": "short description",
+        "description_long": "the long description",
+        "trigger": false,
+        "singleton": false,
+        "auto": false,
+        "config": {
+          "properties": {
+            "instring_override": {
+              "type": "string",
+              "description": "String goes in"
+            }
+          }
+        },
+        "renderers": {
+          "hello": {
+            "description": "Hello World",
+            "description_long": "Hello World",
+            "contentType": "text/xml"
+          }
+        },
+        "defaults": {},
+        "exports": {
+          "properties": {
+            "outstring": {
+              "type": "string",
+              "description": "String goes out"
+            }
+          }
+        },
+        "imports": {
+          "properties": {
+            "instring": {
+              "type": "string",
+              "description": "String goes in"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+To then create a channel using the pod and any of its actions, its just :
+
+
+```
+POST /rest/channel
+
+{
+  "action" : "tutorial.sample",
+  "name" : "My Tutorial Channel"
+}
+```
+
+
+
+
+
+
