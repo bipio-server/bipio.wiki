@@ -55,6 +55,8 @@ Boilerplate.add(require('./simple.js'));
 module.exports = Boilerplate;
 ```
 
+### Options
+
 The 'Pod' constructor takes an options object, possible values are 
 
 * **name** string (required) pod name, lowercase
