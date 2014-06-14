@@ -18,7 +18,7 @@
   * [Render HTTP Bips](https://github.com/bipio-server/bipio/wiki/How-to-Render-HTTP-Bips)
   * [Render a Domain](https://github.com/bipio-server/bipio/wiki/How-To-Render-a-Domain)
 
-* Assemblies
+* Example Graphs
   * [Email Repeater](https://github.com/bipio-server/bipio/wiki/Email-Repeater)
   * [One Time Email Receive](https://github.com/bipio-server/bipio/wiki/One-Time-Email-Receive)
   * [Email Repeater With Template](https://github.com/bipio-server/bipio/wiki/Email-Repeater-With-Template)
