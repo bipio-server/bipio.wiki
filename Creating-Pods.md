@@ -54,7 +54,7 @@ The 'add' method is provided by the Pod prototype, and is responsible for bindin
 
 ## Action Structure
 
-Lets take a look at the `simple` action (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js)
+Lets take a look at the `simple` action (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js))
 
 ### Constructor
 
@@ -86,7 +86,7 @@ Typically, the action attributes which get set in the constructor will be
 
 ### Schema
 
-Schema is a JSON-Schema document which can optionally define 4 attributes for system use
+Schema is a JSON-Schema document which can define 4 optional attributes for system use or discovered by an API client via the RPC [/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
 
 ```
 /**
