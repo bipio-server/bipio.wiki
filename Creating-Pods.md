@@ -137,6 +137,13 @@ Simple.prototype.getSchema = function() {
 
 ### RPC's
 
+Sometimes its useful to have a Channel answer some kind of RPC request independently of being active on a Bip, for example to answer some kind of request about its internal state, or provide some additional information to an API client which can be used during configuration.
+
+If there are `renderers` defined in the action schema, an actions `rpc` method provides the implementations.  
+Without a `renderers` schema attribute, this method is otherwise unnecessary.
+
+The sample renderer `hello` takes a raw expressjs request object and responds with `world`, like so :
+
 ```
 /**
  * Channel Renderers, eg: - /rpc/render/channel/{channel id}/hello
@@ -148,12 +155,13 @@ Simple.prototype.getSchema = function() {
 Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) {
   if (method === 'hello') {
     res.contentType(this.getSchema().renderers[method].contentType);
-    res.send('world');
+    res.send({ message : 'world' });
   } else {
     res.send(404);
   }
 }
 ```
+
 
 ### Setup
 
