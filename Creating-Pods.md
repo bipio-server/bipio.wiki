@@ -265,7 +265,8 @@ This process takes the `config` template section in the pods `index.js` file and
 
 Otherwise, restart the server at your convenience.
 
-You can then confirm the Pod has installed correctly calling the RPC `[/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)`
+You can then confirm the Pod has installed correctly calling the RPC 
+[/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
 
 ```
 {
