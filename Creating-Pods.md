@@ -225,6 +225,8 @@ Simple.prototype.teardown = function(channel, accountInfo, next) {
 
 ### Channel Invoker
 
+`invoke` is the method which is called when a Bip's graph pipeline is processed.  It simply takes an imported data-structure, performs some kind of work, and exports the results in a way which can be used by adjacent channels.
+
 ```
 /**
  * Action Invoker - the primary function of a channel
