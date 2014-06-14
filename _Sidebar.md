@@ -12,11 +12,11 @@
 
 * [Create a Pod](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
 
-**Cookbook**
-
 * How To
   * [Render HTTP Bips](https://github.com/bipio-server/bipio/wiki/How-to-Render-HTTP-Bips)
   * [Render a Domain](https://github.com/bipio-server/bipio/wiki/How-To-Render-a-Domain)
+
+**Cookbook**
 
 * Example Graphs
   * [Email Repeater](https://github.com/bipio-server/bipio/wiki/Email-Repeater)
