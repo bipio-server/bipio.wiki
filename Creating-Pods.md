@@ -259,7 +259,7 @@ module.exports = Simple;
 
 Provided your pod exists in the server `node_modules` directory and has a name starting with `bip-pod` - enabling the Pod for use is simple, just call :
 
-  ./tools/pod-install.js -a {pod name}
+    ./tools/pod-install.js -a {pod name}
 
 This process takes the `config` template section in the pods `index.js` file and attaches it to the `pods` structure in your server config.  Pods which have declared they require oAuth for example may some need additional setup by specifying ClientID's, secrets, custom scopes etc. which can be edited in the server config.
 
