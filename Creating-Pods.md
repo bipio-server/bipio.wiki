@@ -182,7 +182,14 @@ Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) 
 ```
 
 For more info about the request and response object, see the ExpressJS documentation for [Request](http://expressjs.com/4x/api.html#req.params) and [Response](http://expressjs.com/4x/api.html#res.status)
+
+There is no need to authenticate users for RPC's from the `rpc` method - this is already done for you by the BipIO server when handing the request with the users API credentials (username:API token).
+
 ### Setup
+
+The `setup` method is optional and called whenever a new channel is created which points to this action.  
+
+Setup should contain any channel specific initialization
 
 ```
 /**
@@ -190,12 +197,15 @@ For more info about the request and response object, see the ExpressJS documenta
  * 
  * @param Channel channel model being destroyed
  * @param AccountInfo accountInfo Account properties object
- * @param callback function next(error, modelName, channel)
+ * @param function next callback next(error, modelName, channel)
  */
 Simple.prototype.setup = function(channel, accountInfo, next) {
   next(false, 'channel', channel);
 }
 ```
+
+The [https://github.com/bipio-server/bip-pod-syndication/blob/master/subscribe.js](`syndication.subscribe`) action, which ships as a dependency with the server itself, has a great example of when `setup` might be useful
+
 
 ### Teardown
 
@@ -205,7 +215,7 @@ Simple.prototype.setup = function(channel, accountInfo, next) {
  * 
  * @param Channel channel model being destroyed
  * @param AccountInfo accountInfo Account properties object
- * @param callback function next(error, modelName, channel)
+ * @param function next callback next(error, modelName, channel)
  */
 Simple.prototype.teardown = function(channel, accountInfo, next) {
   next(false, 'channel', channel);
