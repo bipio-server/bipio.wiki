@@ -11,7 +11,7 @@ Pods are service containers with definitions, capabilities and implementations f
  * [Setup](https://github.com/bipio-server/bipio/wiki/Creating-Pods#setup)
  * [Teardown](https://github.com/bipio-server/bipio/wiki/Creating-Pods#teardown)
  * [Channel Invoker](https://github.com/bipio-server/bipio/wiki/Creating-Pods#channel-invoker)
-
+* [Enabling Pods](https://github.com/bipio-server/bipio/wiki/Creating-Pods#enabling-pods)
 ## Getting Started
 
 The <a href="https://github.com/bipio-server/bip-pod">Pod repository</a> contains a boilerplate structure which you can use as the basis for creating new Pods.  From the BipIO server root, to use this scaffolding, call init-boilerplate :
@@ -334,7 +334,6 @@ POST /rest/channel
   "name" : "My Tutorial Channel"
 }
 ```
-
 
 
 
