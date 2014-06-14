@@ -1,3 +1,5 @@
+[Wiki Home](https://github.com/bipio-server/bipio/wiki)
+
 **Core**
 
 * [Bips](https://github.com/bipio-server/bipio/wiki/Bips)
