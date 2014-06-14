@@ -206,8 +206,9 @@ Simple.prototype.setup = function(channel, accountInfo, next) {
 
 The [`syndication.subscribe`](https://github.com/bipio-server/bip-pod-syndication/blob/master/subscribe.js) action, which ships as a dependency with the server itself, has a great example of when `setup` might be useful
 
-
 ### Teardown
+
+When a Channel for this action is removed, `teardown` is called to perform any cleanup.  Typically, `teardown` will undo everything which `setup` does.
 
 ```
 /**
