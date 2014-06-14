@@ -204,7 +204,7 @@ Simple.prototype.setup = function(channel, accountInfo, next) {
 }
 ```
 
-The [https://github.com/bipio-server/bip-pod-syndication/blob/master/subscribe.js](`syndication.subscribe`) action, which ships as a dependency with the server itself, has a great example of when `setup` might be useful
+The [`syndication.subscribe`](https://github.com/bipio-server/bip-pod-syndication/blob/master/subscribe.js) action, which ships as a dependency with the server itself, has a great example of when `setup` might be useful
 
 
 ### Teardown
