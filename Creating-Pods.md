@@ -37,7 +37,7 @@ simple.js          A simple action
 
 ## index.js explained
 
-index.js is the entry point for a pod and describes the overarching service behaviors (schema) for a pod, and can provide generic service methods for child actions.  Lets take a look : 
+index.js is the entry point for a pod and describes its overarching service behaviors (schema), and can provide generic service methods for child actions.  Lets take a look : 
 
 ```
 var Pod = require('bip-pod'),
@@ -181,7 +181,7 @@ Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) 
 }
 ```
 
-
+For more info about the request and response object, see the ExpressJS documentation for [Request](http://expressjs.com/4x/api.html#req.params) and [Response](http://expressjs.com/4x/api.html#res.status)
 ### Setup
 
 ```
