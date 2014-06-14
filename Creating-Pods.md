@@ -4,6 +4,7 @@ Pods are service containers with definitions, capabilities and implementations f
 
 * [Getting Started](https://github.com/bipio-server/bipio/wiki/Creating-Pods#getting-started)
 * [index.js](https://github.com/bipio-server/bipio/wiki/Creating-Pods#indexjs-explained)
+ * [Config Options](https://github.com/bipio-server/bipio/wiki/Creating-Pods#options)
 * [Adding Actions](https://github.com/bipio-server/bipio/wiki/Creating-Pods#adding-an-action)
  * [Constructor](https://github.com/bipio-server/bipio/wiki/Creating-Pods#constructor)
  * [Schema](https://github.com/bipio-server/bipio/wiki/Creating-Pods#schema)
