@@ -12,9 +12,8 @@
 
 * [Create a Pod](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
 
-* How To
-  * [Render HTTP Bips](https://github.com/bipio-server/bipio/wiki/How-to-Render-HTTP-Bips)
-  * [Render a Domain](https://github.com/bipio-server/bipio/wiki/How-To-Render-a-Domain)
+* [Render HTTP Bips](https://github.com/bipio-server/bipio/wiki/How-to-Render-HTTP-Bips)
+* [Render a Domain](https://github.com/bipio-server/bipio/wiki/How-To-Render-a-Domain)
 
 **Cookbook**
 
