@@ -70,7 +70,7 @@ The 'Pod' constructor takes an options object, possible values are
 * **passportStrategy** Function, required when `authType : 'oauth'` and is the [node-passport](http://passportjs.org/) strategy binding for this service.  For example : `passportStrategy : require('passport-github').Strategy`
 * **config** object, persistent config template used by the server.  This object is copied into the server config in the `pods` section, keyed by the Pod name.
  * `config.oauth` object is the set of node-passport strategy options
-* **dataSources** array, list of included schemas, eg: `dataSources : [ require('./models/track_list') ]`
+* **dataSources** array, list of included schemas, eg: `dataSources : [ require('./models/tracker') ]`
 
 ## Adding an Action
 
