@@ -33,7 +33,7 @@ README.md          Simple service description, installation instructions
 boilerplate.png    32x32 service icon
 gpl-3.0.txt        GPLv3 license
 index.js           Pod entry point
-package.json       npm package definition
+package.json       npm package definition and dependencies
 simple.js          A simple action
 ```
 
