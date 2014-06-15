@@ -69,10 +69,8 @@ The 'Pod' constructor takes an options object, possible values are
 * **authMap** object, authMap is required when `authType : 'issuer_token' and describes a map (in english) between the internal username/password representation, and how it is described by the 3rd party service.
 * **passportStrategy** Function, required when `authType : 'oauth'` and is the [node-passport](http://passportjs.org/) strategy binding for this service.  For example : `passportStrategy : require('passport-github').Strategy`
 * **config** object, persistent config template used by the server.  This object is copied into the server config in the `pods` section, keyed by the Pod name.
-* **dataSources** array, list of included schemas
-
-
-
+ * `config.oauth` object is the set of node-passport strategy options
+* **dataSources** array, list of included schemas, eg: `dataSources : [ require('./models/track_list') ]`
 
 ## Adding an Action
 
