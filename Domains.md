@@ -1,3 +1,5 @@
+`/rest/domain`
+
 The Domain resource lets you attach A/CNAME/MX resource records for external domains to your account for use as a bip domain_id. Domains can also serve channel content by pointing to a channel renderer.  A default 'vanity' system domain is installed when a new account is  boarded, of the form {username}.{localdomain}.  Domains marked as `type : "vanity"` are immutable. ie: they can not  be renamed or deleted.
 
 ### Decorators
