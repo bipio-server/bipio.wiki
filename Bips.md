@@ -1,3 +1,5 @@
+`/rest/bip`
+
 <img align="right" src="https://bip.io/static/img/docs/complex_hub_example.png" style="float:right"/>
 Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a [graph](http://en.wikipedia.org/wiki/Directed_graph) based <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipeline</a> called a hub. They act as a thin layer between the outside world and private channels enabled on an account, and orchestrate the interactions between different component services. 
 
