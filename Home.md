@@ -1,6 +1,6 @@
 # Getting Started <a href="https://bip.io"><img align="right" width="48" src="https://2.gravatar.com/avatar/b4063abdf67036bdff26845fe2adcf69?d=https%3A%2F%2Fidenticons.github.com%2F7bad9441c4612b497d9d071c244f21cc.png&r=x&s=140" style="float:right"/></a>
 
-Bipio is a lightweight [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) [JSON](http://www.json.org/) [API](http://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs) ontop of [ExpressJS](http://expressjs.com).  It's an API orchestration platform, REST/RPC and ephemeral endpoint server.  Please see the Installation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) to get a basic server running.  If you'd like to take a look at some of the things BipIO can do, just browse the cookbook in the sidebar.
+Bipio is a lightweight [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) [JSON](http://www.json.org/) [API](http://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs) ontop of [ExpressJS](http://expressjs.com).  It's an API orchestration platform, REST/RPC and ephemeral endpoint server.  Please see the Installation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) to get a basic server running.  If you'd like to take a look at some of the things BipIO can do, browse the cookbook in the sidebar or [sign up to bipio](https://bip.io) explore what's been shared by the community.
 
 Don't worry, you'll soon be on your way to creating useful graphs!
 
@@ -19,15 +19,15 @@ Don't worry, you'll soon be on your way to creating useful graphs!
 
 ## Useful why? 
 
-There are many reasons to use an ephemeral graph system, but here's a few highlights
+There are many reasons to use an ephemeral graph system, here's some highlights
 
-- message delivery implementation, such as transform and fanout can be refactored trivially without changing anything on the client, as vertices can be swapped in-place dynamically.
+- message delivery implementations are trivial to refactor as vertices can be swapped in-place dynamically. Changes to client code is highly unlikely.
 
 - vertices in the graphs have no other system concerns but the 'one thing they do well', given knowledge of immediately adjacent edges they have everything they need to scale horizontally and vertically.
 
-- graph structures, coupled with a general [pipe and filter](http://en.wikipedia.org/wiki/Pipeline_(software) pattern are perfect for modeling simple or complex workflows because, as described, individual components can be hoisted out and replaced, or extended easily.  
+- graph structures are a natural fit for a <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipe and filter</a> pattern, as they can visually describe messsage pathways and model potentially complex workflows.
 
-- once a bip expires or is otherwised removed, replays are impossible.  On expiry, bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz, and it may or may not exist. Similarly nothing about the endpoint needs to have a name with any semantic value as the underlying delivery strategy for a single endpoint may be constantly changing.
+- once a Bip expires or is otherwised removed, replays are impossible.  On expiry, Bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz, and it may or may not exist. Similarly nothing about the endpoint needs to have a name with any semantic value.  The underlying delivery strategy for a single endpoint may be constantly changing.
 
 ### So how does it work?
 
@@ -46,19 +46,19 @@ The API is namespaced as RESTful resources, and RPC's with `/rest` and `/rpc` re
 
 ### Endpoints
 
-For https://bip.io hosted users, bipio has 2 HTTP JSON REST endpoints that you'll likely be using.
-
-`https://api.bip.io` for modifying system REST and RPC resources
-`https://{username}.bip.io` for transacting with your own HTTP Bips and Channel Renderers
-
 If you're running a self-installed instance, endpoints will be namespaced into your config file's `domain_public` setting, for example :
 
 `http://localhost:5000` for modifying system REST and RPC resources
 `https://{username}.localhost:5000` for transacting with your own HTTP Bips and Channel Renderers
 
+For https://bip.io hosted users, bipio has 2 endpoints that you'll likely be using.
+
+`https://api.bip.io` for modifying system REST and RPC resources
+`https://{username}.bip.io` for transacting with your own HTTP Bips and Channel Renderers
+
 ### Authentication
 
-The API uses [HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) where username is the account username, and password is a generated API token.  
+The API uses [HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication).  Username will be your account username, and password is a generated API token.  
 
 `curl http://admin:4a4b27ec88763a3c371916d2e23a2000@bipio.local:5000/rest/bip/637658bb-eb15-4d59-9e0e-abb39021e40e`
 
