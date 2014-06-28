@@ -1,3 +1,5 @@
+`/rest/account_option`
+
 Account Options are general purpose settings which can be explicit or implicitly used across your account when modifying resources. This resource is a singleton instance and may neither be POSTed to or DELETEd
 
 ### Decorators
