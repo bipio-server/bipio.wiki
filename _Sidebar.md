@@ -32,3 +32,6 @@
   * [SoundCloud oEmbed (embedly) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-Feed)
   * [Instagram Media Sync to Dropbox](https://github.com/bipio-server/bipio/wiki/Instagram-Media-Sync-to-Dropbox)
 
+**Extras**
+
+  * [nginx proxy config](https://github.com/bipio-server/bipio/wiki/Nginx-Config)
