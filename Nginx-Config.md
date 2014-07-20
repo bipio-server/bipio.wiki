@@ -1,6 +1,15 @@
 ```
+
+# optional nginx worker cpu affinity (8 cores)
+worker_processes 8;
+worker_priority -1;
+worker_rlimit_nofile 2000;
+worker_cpu_affinity 00000001 00000010 00000100 00001000 00010000 00100000 01000000 10000000;
+
+# ratelimit zone
 limit_req_zone  $binary_remote_addr  zone=one:10m   rate=10r/s;
 
+# server config
 server {
   listen 80;
   server_name localhost *.localhost;
