@@ -175,7 +175,7 @@ The first time you setup bipio via `make install`, it will ask you some question
 * **auth** (object) user authentication strategy definition
   * **type** (string) one of 'native' (local mongodb server) or 'ldap' (LDAP server auth).  Default 'native'.
   * **config** (object) strategy config (ldap only at present)
-    * **server (object) [ldapjs](https://github.com/mcavage/node-ldapjs) constructor options
+    * **server** (object) [ldapjs](https://github.com/mcavage/node-ldapjs) constructor options
     * **uidTag** (string) search prefix (default 'cn')
     * **base** (array) path tokens
 * **pods** (object) Pod Config.  Sparse Config populated via `tools/pod-install.js` see [Pods](https://github.com/bipio-server/bipio/wiki/Pods) for more info.
