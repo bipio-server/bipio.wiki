@@ -172,6 +172,12 @@ The first time you setup bipio via `make install`, it will ask you some question
 * **cdn** (string) file based cdn data (pointed to via cdn_public), relative to installation path
 * **k** (object) AES Keychain, for encrypting private user space data by version.
   * **#** (string) version # = key, eg: `"5": "d767500f84eecec0d8944db8bb4a549f"`
+* **auth** (object) user authentication strategy definition
+  * **type** (string) one of 'native' (local mongodb server) or 'ldap' (LDAP server auth).  Default 'native'.
+  * **config** (object) strategy config (ldap only at present)
+    * **server (object) [ldapjs](https://github.com/mcavage/node-ldapjs) constructor options
+    * **uidTag** (string) search prefix (default 'cn')
+    * **base** (array) path tokens
 * **pods** (object) Pod Config.  Sparse Config populated via `tools/pod-install.js` see [Pods](https://github.com/bipio-server/bipio/wiki/Pods) for more info.
 * **rabbit** (object) RabbitMQ Server + Queue Configs
   * **host** (string) RabbitMQ Host (FQDN)
