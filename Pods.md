@@ -139,9 +139,7 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
 ## Creating Pods
 
-A [boilerplate sample](https://github.com/bipio-server/bip-pod) is contained in the bip-pod repository for reference.  This will be updated with more complex examples and can act as a working tutorial for building your own pods.
-
-For Pods requiring OAuth, BipIO generally uses [Passport](http://passportjs.org) by Jared Hanson.  If you're considering creating a new Pod with OAuth requirements, check in with the current [Passport Providers](http://passportjs.org/guide/providers) list and consider contributing if your chosen provider does not yet exist.
+[Tutorial](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
 
 
 
