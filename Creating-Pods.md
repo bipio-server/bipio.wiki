@@ -1,5 +1,8 @@
 Pods are service containers with definitions, capabilities and implementations for a range of related actions.  The actions you define in Pods are _instantiated_ to create 'Channels' which can be arranged on a Bip's graph (aka: hub).  Creating a Pod is actually pretty simple but there's a few concepts to keep in mind, so I'm going to take you step-by-step through how to create a basic sample pod you can mess with.
 
+For Pods requiring OAuth, BipIO generally uses [Passport](http://passportjs.org) by Jared Hanson.  If you're considering creating a new Pod with OAuth requirements, check in with the current [Passport Providers](http://passportjs.org/guide/providers) list and consider contributing if your chosen provider does not yet exist.
+
+
 ### Contents
 
 * [Getting Started](https://github.com/bipio-server/bipio/wiki/Creating-Pods#getting-started)
