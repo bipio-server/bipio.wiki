@@ -77,6 +77,8 @@ POST /rest/channel
 
  Channel level renderers can answer requests about their internal state or potentially serve stored data to authenticated clients.  There is no standard around renderers other than they answer some type of request over HTTP.  Available renderers for the channel will be detailed in the `_renderers` decorator.
 
+Every configured Channel will automatically have an `invoke` renderer which lets you directly call a channel without it having to be part of a 'bip'.  To determine the parameters an `invoke` renderer requires, refer to its pod import schema.
+
 ```
 "_renderers": {
   "verify": {
@@ -84,6 +86,12 @@ POST /rest/channel
     "description_long": "Verifies this email channel recipient with a secret key sent to their inbox",
     "contentType": "text/html",
     "_href": "http://docs.admin.local/rpc/render/channel/d8c35967-d9f4-427b-9aaf-bd542d5e2931/verify"
+  },
+  "invoke": {
+    "description": "Invoke",
+    "description_long": "Invokes the Channel with ad-hoc imports",
+    "contentType": "application/json",
+    "_href": "http://docs.admin.local/rpc/render/channel/d8c35967-d9f4-427b-9aaf-bd542d5e2931/invoke"
   }
 }
 ```
@@ -92,3 +100,9 @@ POST /rest/channel
  * **description_long** (string) Long renderer description
  * **contentType** (string) Response Content Type
  * **_href** (string) Renderer URI (direct call)
+
+
+
+
+
+
