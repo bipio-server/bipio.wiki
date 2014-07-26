@@ -193,6 +193,8 @@ The first time you setup bipio via `make install`, it will ask you some question
 
 Bipio is not an SMTP Relay, Smart Host or 'Email Service' but rather an API provider that supports an SMTP transport. We do not suggest binding your custom domain MX to Bipio unless it is a dedicated subdomain. Set your subdomain CNAME/MX as {username}.bip.io. For more info, see the [domains](https://github.com/bipio-server/bipio/wiki/Domains) section.
 
+SMTP Bips rely on Haraka and some custom plugins which you can find in the [contrib repository ](https://github.com/bipio-server/bipio-contrib/tree/master/haraka)
+
 ### Rate Limiting
 
 Your account and API access will be subject to a rate limiting policy. Should you experience HTTP 502 responses and feel this is in error, please reach us at support@cloudspark.com.au
