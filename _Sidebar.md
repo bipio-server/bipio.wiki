@@ -8,6 +8,7 @@
 * [Domains](https://github.com/bipio-server/bipio/wiki/Domains)
 * [Pods](https://github.com/bipio-server/bipio/wiki/Pods)
   * [All Pods](https://github.com/bipio-server/bipio/wiki/Pod-List)
+  * [API Reference](https://github.com/bipio-server/bipio/wiki/Pods-API)
 
 **Tutorials**
 
