@@ -123,6 +123,13 @@ To start the server side oAuth process for a Pod at the Account level for an OAu
 
 Its best to start this process from within a browser.  This will negotiate the token for the API authenticated user.
 
+#### App Registration
+
+Pods requiring OAuth will need to be registered as an 'App' with their target web service.  3rd party OAuth callbacks as requested in the service prodovider should use the rpc :
+
+`/rpc/oauth/{pod name}/cb`
+
+
 ### Issuer Tokens
 
 'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.  It is up to the Pod to implement and the authentication URI will be raised in the Pod schema description (`/rpc/describe/pod/{pod name}`).  The `authMap` in this structure will label the required fields in the same nomenclature as the Pods provider site.  For example, if `authMap` is :
@@ -140,7 +147,6 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 ## Creating Pods
 
 [Tutorial](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
-
 
 
 
