@@ -123,12 +123,15 @@ To start the server side oAuth process for a Pod at the Account level for an OAu
 
 Its best to start this process from within a browser.  This will negotiate the token for the API authenticated user.
 
-#### App Registration
+**App Registration**
 
-Pods requiring OAuth will need to be registered as an 'App' with their target web service.  3rd party OAuth callbacks as requested in the service prodovider should use the rpc :
+Pods requiring OAuth will need to be registered as an 'App' with their target web service. As part of this process, you may be asked to provide a callback URL, which should be :
 
 `/rpc/oauth/{pod name}/cb`
 
+eg :
+
+`http://localhost:5000/rpc/oauth/facebook/cb`
 
 ### Issuer Tokens
 
