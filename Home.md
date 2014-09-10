@@ -178,6 +178,8 @@ The first time you setup bipio via `make install`, it will ask you some question
     * **server** (object) [ldapjs](https://github.com/mcavage/node-ldapjs) constructor options
     * **filter** (object) [ldapjs](https://github.com/mcavage/node-ldapjs) search filter
     * **base** (string) dn base path
+    * **auto_sync** (object, optional) enable local user create from ldap auth
+      * **mail_field** (string) name of entity email field
 * **pods** (object) Pod Config.  Sparse Config populated via `tools/pod-install.js` see [Pods](https://github.com/bipio-server/bipio/wiki/Pods) for more info.
 * **rabbit** (object) RabbitMQ Server + Queue Configs
   * **host** (string) RabbitMQ Host (FQDN)
