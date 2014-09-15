@@ -91,6 +91,7 @@ You can concatenate exports together to create an import, and include your own t
  * **_href** (URI) Fully Qualified Resource URI
  * **_repr**  (String) Derived representation
  * **\_imp\_actual** (Integer) Number of impressions
+ * **_links** (array) Resource links. see `rel: "_repr"` for JSON-Schema and required resource attributes
 
 
 ### Some examples
