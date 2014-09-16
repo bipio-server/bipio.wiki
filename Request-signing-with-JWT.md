@@ -19,7 +19,8 @@ var signature = jwt.sign(
     body : {
       "key" : "value"
     }
-  }
+  },
+  "secretsauce"
 );
 
 req.header['X-JWT-Signature'] = signature;
