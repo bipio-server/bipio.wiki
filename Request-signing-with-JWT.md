@@ -17,7 +17,7 @@ var signature = jwt.sign(
   {
     path : "/res/bip",
     body : {
-      "key" : "value"
+      "attribute" : "value"
     }
   },
   "secretsauce"
