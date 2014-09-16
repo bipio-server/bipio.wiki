@@ -1,6 +1,6 @@
 [JSON Web Token](http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html) (JWT) is a standard for signing requests with a pre-shared key.  It does not 'encrypt' data, but rather validates that a connecting client who has signed their request, has done so with this pre-shared key.
 
-BipIO supports JWT signatures out of the box, and it generates a key during install which is written to your config file with the key `jwtKey`.  If you want to validate requests with JWT, share this secret with your connecting clients, and then sign your requests like so : 
+BipIO supports JWT signatures out of the box, and it generates a key during install which is written to your config file as `jwtKey`.  If you want to validate requests with JWT, share this secret with your connecting clients, and then sign your requests like so : 
 
 Signature payload : 
 
