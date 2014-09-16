@@ -25,5 +25,6 @@ var signature = jwt.sign(
 req.header['X-JWT-Signature'] = signature;
 ```
 
+If an `X-JWT-Signature` appears to the server, it will attempt to validate the connecting clients request, either erroring or passing through.
 
 
