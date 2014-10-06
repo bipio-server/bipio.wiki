@@ -353,7 +353,10 @@ POST /rest/channel
 
 {
   "action" : "tutorial.simple",
-  "name" : "My Tutorial Channel"
+  "name" : "My Tutorial Channel",
+  "config" : {
+    "instring_override" : "A Sane Default Here"
+  }
 }
 ```
 
