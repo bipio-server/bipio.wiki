@@ -1,4 +1,10 @@
+BipIO supports a range of different schemes for authenticating and synchronizing users against the system.  This page documents the various auth types which can be configured in the server config (`default.json`).
+
+For users to successfully authenticate, the user must have a matching username in the local MongoDB accounts collection.  Users may be automatically synced into the accounts collection from the various (non-native) strategies by setting the `mail_field` in the `auto_sync` option.  `mail_field` indicates which ldap attribute to use as the users synced email address.  Set `"mail_field" : "none"` to automatically create a dummy entry.
+
 ## native
+
+Native is the default authentication scheme, meaning users are authenticated from the local MongoDB 'account_auths' collection for accessing their endpoints and the API.
 
 Server Config : 
 ```
@@ -9,35 +15,39 @@ Server Config :
 
 ## ldap
 
+[LDAP](http://en.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol) utilises the [ldapjs client](http://ldapjs.org/client.html), where server, base and search are the various ldapjs client options.
+
 ```
 "auth": {
-        "type": "ldap",
-        "config": {
-            "server": {
-                "url": "ldap://ldap.example.org"
-            },
-            "base": "dc=example,dc=org",
-            "search": {
-                "filter": "(uid={{username}})",
-                "scope": "sub"
-            },
-            "auto_sync": {
-                "mail_field": "mail"
-            }
-        }
-    }
+  "type": "ldap",
+  "config": {
+      "server": {
+          "url": "ldap://ldap.example.org"
+      },
+      "base": "dc=example,dc=org",
+      "search": {
+          "filter": "(uid={{username}})",
+          "scope": "sub"
+      },
+      "auto_sync": {
+          "mail_field": "mail"
+      }
+  }
+}
 ```
 
 ## http_basic
 
+HTTP Basic can authenticate user supplied credentials from a 3rd party [HTTP Basic Auth](http://en.wikipedia.org/wiki/Basic_access_authentication) provider.
+
 ```
 "auth": {
-        "type": "http_basic",
-        "config": {
-            "url": "http://auth.example.org/login",
-            "auto_sync": {
-                "mail_field": "none"
-            }
-        }
-    }
+  "type": "http_basic",
+  "config": {
+      "url": "http://auth.example.org/login",
+      "auto_sync": {
+          "mail_field": "none"
+      }
+  }
+}
 ```
