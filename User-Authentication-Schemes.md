@@ -1,6 +1,6 @@
 BipIO supports a range of different schemes for authenticating and synchronizing users against the system.  This page documents the various auth types which can be configured in the server config (`default.json`).
 
-For users to successfully authenticate, the user must have a matching username in the local MongoDB accounts collection.  Users may be automatically synced into the accounts collection from the various (non-native) strategies by setting the `mail_field` in the `auto_sync` option.  `mail_field` indicates which ldap attribute to use as the users synced email address.  Set `"mail_field" : "none"` to automatically create a dummy entry.
+For users to successfully authenticate, the user must have a matching username in the local MongoDB accounts collection.  Users may be automatically synced into the accounts collection from the various (non-native) strategies by setting the `mail_field` in the `auto_sync` option.  `mail_field` indicates which response attribute to use as the users synced email address.  Set `"mail_field" : "none"` to automatically create a dummy entry.
 
 ## native
 
@@ -51,3 +51,5 @@ HTTP Basic can authenticate user supplied credentials from a 3rd party [HTTP Bas
   }
 }
 ```
+
+**note** The `mail_field` option currently expects to extract an attribute (or [JSON Path](http://goessner.net/articles/JsonPath)) from a JSON response.
