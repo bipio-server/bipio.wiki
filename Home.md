@@ -180,7 +180,7 @@ The first time you setup bipio via `make install`, it will ask you some question
     * **base** (string) dn base path
     * **auto_sync** (object, optional) enable local user create from ldap auth
       * **mail_field** (string) name of entity email field
-* **jwtKey** JWT Key for signed requests
+* **jwtKey** JWT Key for signed requests [Learn More](https://github.com/bipio-server/bipio/wiki/Request-signing-with-JWT)
 * **pods** (object) Pod Config.  Sparse Config populated via `tools/pod-install.js` see [Pods](https://github.com/bipio-server/bipio/wiki/Pods) for more info.
 * **rabbit** (object) RabbitMQ Server + Queue Configs
   * **host** (string) RabbitMQ Host (FQDN)
