@@ -88,4 +88,4 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-pusher/master/pusher.png"/> [pusher](https://github.com/bipio-server/bip-pod-pusher)
 
-##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-chain/master/chain.png"/> [pusher](https://github.com/bipio-server/bip-pod-chain)
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-chain/master/chain.png"/> [chain](https://github.com/bipio-server/bip-pod-chain)
