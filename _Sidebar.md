@@ -3,6 +3,7 @@
 **Core**
 
 * [Bips](https://github.com/bipio-server/bipio/wiki/Bips)
+  * [Transforms And Templates](https://github.com/bipio-server/bipio/wiki/Transforms-And-Templates)
 * [Channels](https://github.com/bipio-server/bipio/wiki/Channels)
 * [Account Options](https://github.com/bipio-server/bipio/wiki/Account-Options)
 * [Domains](https://github.com/bipio-server/bipio/wiki/Domains)
