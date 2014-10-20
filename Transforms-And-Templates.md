@@ -9,8 +9,10 @@ eg: say we have a channel with two imports, "foo" and "bar", we can inject custo
 }
 ```
 
-Alternately, the templates can be interpolated with variables from upstream channels or metadata if they take the form `[%(source|channel id)#export_attribute%]`, for example `[%source#subject%]`
+Alternately, the templates can be interpolated with variables from upstream channels or metadata if they take the form 
 
-This means you can concatenate exports together to create an import, and include your own text :
+`[%(source|channel id)#export_attribute%]`
+
+For example `[%source#subject%]`.  This means you can concatenate exports together to create an import, and include your own text :
 
 "body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"
