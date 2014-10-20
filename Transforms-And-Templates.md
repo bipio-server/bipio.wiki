@@ -15,4 +15,8 @@ Alternately, the templates can be interpolated with variables from upstream chan
 
 For example `[%source#subject%]`.  This means you can concatenate exports together to create an import, and include your own text :
 
-"body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"
+```
+{
+  "body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"
+}
+```
