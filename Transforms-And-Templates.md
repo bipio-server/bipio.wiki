@@ -1,4 +1,4 @@
-Transforms are used by Bips to map and combine attributes between adjacent channels.  They are a basic object structure where the object keys are the target channels named imports, and the value is the transformed data, evaluated as a text template.
+Transforms are used by Bips to map and combine attributes between adjacent channels.  They are a basic object structure where the object keys are the target channels named imports, and the value is the data to inject, evaluated as a text template.
 
 eg: say we have a channel with two imports, "foo" and "bar", we can inject custom values like so : 
 
@@ -9,11 +9,11 @@ eg: say we have a channel with two imports, "foo" and "bar", we can inject custo
 }
 ```
 
-Alternately, the templates can be interpolated with variables from upstream channels or metadata if they take the form 
+Templates can also be interpolated with variables from upstream channels or metadata if they take the form 
 
 `[%(source|channel id)#export_attribute%]`
 
-"export attribute" in the example means the name of an attribute exported by an upstream channel.
+"export attribute" in the example means the name of an attribute exported by an upstream channel.  The `source` 
 
 For example `[%source#subject%]`.  This means you can concatenate exports together to create an import, and include your own text :
 
