@@ -13,6 +13,8 @@ Alternately, the templates can be interpolated with variables from upstream chan
 
 `[%(source|channel id)#export_attribute%]`
 
+"export attribute" in the example means the name of an attribute exported by an upstream channel.
+
 For example `[%source#subject%]`.  This means you can concatenate exports together to create an import, and include your own text :
 
 ```
