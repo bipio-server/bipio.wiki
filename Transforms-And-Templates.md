@@ -23,5 +23,5 @@ Templates can also be interpolated with variables from upstream channels or meta
 ```
 ## Bip metadata exports (_bip|_client)
 
-Additional metadata exports are available depending on the type of Bip that is evaluating. These exports are set in `_bip` and `_client` exports which can be discovered by calling the `/rpc/describe/bip` RPC.
+Additional metadata exports are available depending on the type of Bip that is evaluating. These exports are set in `_bip` and `_client` exports which can be discovered by calling the [`/rpc/describe/bip`](https://github.com/bipio-server/bipio/wiki/Describing-Models) RPC.
 
