@@ -78,13 +78,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
   * **{source|channel id}** (object)
     * **edges** (array) Array of target channel id's
     * **transforms** (object, optional) export > import transformation rules, keyed to target channel id.
-      * **{channel id}** (object) key/value list of channel id's imports : parent export.
-
-Transforms are simple text templates that you can interpolate parent exports into.  Exports take the form `[%(source|channel id)#export name%]`, for example : `[%source#subject%]`
-
-You can concatenate exports together to create an import, and include your own text :
-
-`"body_text" : "I got an email from [%_client#repr%] with the subject [%source#subject%]!!"`
+      * **{channel id}** ([transform object](https://github.com/bipio-server/bipio/wiki/Transforms-And-Templates)) key/value list of channel id's imports : parent export.
 
 ## Decorators
 
