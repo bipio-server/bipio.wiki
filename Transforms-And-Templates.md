@@ -1,11 +1,11 @@
 Transforms are used by Bips to map and combine attributes between adjacent channels.  They are a JSON object where the object keys are the named imports of a target channel, and the value is the data to inject, evaluated as a text template.
 
-eg: say we have a channel with two imports, "foo" and "bar", we can inject custom values like so : 
+eg: say we have an [email channel](https://bip.io/docs/pods/email) and we want to set two of its imports, `subject` and `body_text`. We can inject custom values like so : 
 
 ```
 {
-  "foo" : "!some foo value",
-  "bar" : "some bar value!"
+  "subject" : "You Got Mail!",
+  "body_text" : "An important message"
 }
 ```
 
