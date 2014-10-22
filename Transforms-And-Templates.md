@@ -37,7 +37,7 @@ For example, say we have a channel with a `json_document` import which expects a
         "name" : "This is the document name",
         "body" : {
           "title" : "Document Title",
-          "body" : "Doc Body"
+          "message" : "Document Body"
         }
       }
     ]
@@ -52,6 +52,17 @@ It can transformed as :
   "json_document" : "[%374d9a1d-cc84-456d-9dad-e1e3065e8c4d#payload[1].body%]"
 }
 ```
+
+Or to take the previous email forwarder example : 
+
+```
+{
+  "subject" : "[%374d9a1d-cc84-456d-9dad-e1e3065e8c4d#payload[1].body.title%]",
+  "body_text" : "[%374d9a1d-cc84-456d-9dad-e1e3065e8c4d#payload[1].body.message%]"
+}
+```
+
+Easy, right?
 
 ## Bip metadata exports (_bip|_client)
 
