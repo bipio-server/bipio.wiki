@@ -42,7 +42,7 @@ For example, say we have a channel with a `json_document` import which expects a
 }
 ```
 
-It can mapped as : 
+It can transformed as : 
 
 ```
 {
