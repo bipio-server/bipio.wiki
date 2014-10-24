@@ -4,7 +4,7 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-chain/master/chain.png"/> [chain](https://github.com/bipio-server/bip-pod-chain)
 
-##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-coindesk/master/chain.png"/> [CoinDesk](https://github.com/bipio-server/bip-pod-coindesk)
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-coindesk/master/coindesk.png"/> [CoinDesk](https://github.com/bipio-server/bip-pod-coindesk)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-crypto/master/crypto.png"/> [crypto](https://github.com/bipio-server/bip-pod-crypto)
 
