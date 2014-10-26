@@ -6,6 +6,8 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-coindesk/master/coindesk.png"/> [CoinDesk](https://github.com/bipio-server/bip-pod-coindesk)
 
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-craigslist/master/craigslist.png"/> [craigslist](https://github.com/bipio-server/bip-pod-craigslist)
+
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-crypto/master/crypto.png"/> [crypto](https://github.com/bipio-server/bip-pod-crypto)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-dropbox/master/dropbox.png"/> [dropbox](https://github.com/bipio-server/bip-pod-dropbox)
