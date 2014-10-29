@@ -6,6 +6,7 @@ The parent pod of any action will provide an object structure called $resource. 
   * **message** (required) message string
   * **channel** (required) source channel
   * **level**  string, log level.  'error', 'warning', 'info' or null (default: info)
+* **dupFilter**
 * **getDataSourceName** function(dsName)
   * **dsName** string (required) data source name
 * **getDataDir**
