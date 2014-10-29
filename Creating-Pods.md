@@ -74,6 +74,7 @@ The 'Pod' constructor takes an options object, possible values are
 * **config** object, persistent config template used by the server.  This object is copied into the server config in the `pods` section, keyed by the Pod name.  'callBackURL' is not required, it's injected by the system automatically
  * `config.oauth` object is the set of node-passport strategy options
 * **dataSources** array, list of included schemas, eg: `dataSources : [ require('./models/tracker') ]`
+* **trackDuplicates** boolean (default false) notifies system that this pod has duplicate data tracking requirements via the `dupFilter` resource
 
 ## Adding an Action
 
