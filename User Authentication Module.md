@@ -1,4 +1,4 @@
-BipIO supports a range of different schemes for authenticating and synchronizing users against the system.  This page documents the various auth types which can be configured in the server config (`default.json`).
+BipIO supports a range of different modules for authenticating and synchronizing users against the system.  This page documents the various auth types which can be configured in the server config (`default.json`).
 
 For users to successfully authenticate, the user must have a matching username in the local MongoDB accounts collection.  Users may be automatically synced into the accounts collection from the various (non-native) strategies by setting the `mail_field` in the `auto_sync` option.  `mail_field` indicates which response attribute to use as the users synced email address.  Set `"mail_field" : "none"` to automatically create a dummy entry.
 
@@ -9,7 +9,7 @@ Native is the default authentication scheme, meaning users are authenticated fro
 Server Config : 
 ```
 "auth" : {
-  "type" : "native"
+  "strategy" : "native"
 }
 ```
 
@@ -19,7 +19,7 @@ Server Config :
 
 ```
 "auth": {
-  "type": "ldap",
+  "strategy": "ldap",
   "config": {
       "server": {
           "url": "ldap://ldap.example.org"
@@ -42,7 +42,7 @@ HTTP Basic can authenticate user supplied credentials from a 3rd party [HTTP Bas
 
 ```
 "auth": {
-  "type": "http_basic",
+  "strategy": "http_basic",
   "config": {
       "url": "http://auth.example.org/login",
       "auto_sync": {
