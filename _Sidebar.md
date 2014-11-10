@@ -34,8 +34,10 @@
   * [SoundCloud oEmbed (embedly) Feed](https://github.com/bipio-server/bipio/wiki/SoundCloud-oEmbed-Feed)
   * [Instagram Media Sync to Dropbox](https://github.com/bipio-server/bipio/wiki/Instagram-Media-Sync-to-Dropbox)
 
+**Modules**
+  * [Authentication](https://github.com/bipio-server/bipio/wiki/User-Authentication-Module)
+
 **Extras**
 
   * [nginx proxy config](https://github.com/bipio-server/bipio/wiki/Nginx-Config)
   * [JWT Signing](https://github.com/bipio-server/bipio/wiki/Request-signing-with-JWT)
-  * [Authentication Schemes](https://github.com/bipio-server/bipio/wiki/User-Authentication-Schemes)
