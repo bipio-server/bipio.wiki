@@ -38,6 +38,8 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-mailchimp/master/mailchimp.png"/> [mailchimp](https://github.com/bipio-server/bip-pod-mailchimp)
 
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-mailgun/master/mailgun.png"/> [mailgun](https://github.com/bipio-server/bip-pod-mailgun)
+
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-math/master/math.png"/> [math](https://github.com/bipio-server/bip-pod-math)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-mixcloud/master/mixcloud.png"/> [mixcloud](https://github.com/bipio-server/bip-pod-mixcloud)
