@@ -16,6 +16,8 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-embedly/master/embedly.png"/> [embedly](https://github.com/bipio-server/bip-pod-embedly)
 
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-evernote/master/evernote.png"/> [evernote](https://github.com/bipio-server/bip-pod-evernote)
+
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-facebook/master/facebook.png"/> [facebook](https://github.com/bipio-server/bip-pod-facebook)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-flickr/master/flickr.png"/> [flickr](https://github.com/bipio-server/bip-pod-flickr)
