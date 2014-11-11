@@ -14,6 +14,10 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-dropbox/master/dropbox.png"/> [dropbox](https://github.com/bipio-server/bip-pod-dropbox)
 
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-dns/master/dns.png"/> [dns](https://github.com/bipio-server/bip-pod-dns)
+
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-email/master/email.png"/> [email](https://github.com/bipio-server/bip-pod-email)
+
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-embedly/master/embedly.png"/> [embedly](https://github.com/bipio-server/bip-pod-embedly)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-evernote/master/evernote.png"/> [evernote](https://github.com/bipio-server/bip-pod-evernote)
@@ -22,6 +26,8 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-flickr/master/flickr.png"/> [flickr](https://github.com/bipio-server/bip-pod-flickr)
 
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-flow/master/flow.png"/> [flow](https://github.com/bipio-server/bip-pod-flow)
+
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-github/master/github.png"/> [github](https://github.com/bipio-server/bip-pod-github)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-google/master/google.png"/> [google](https://github.com/bipio-server/bip-pod-google)
@@ -29,6 +35,10 @@
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-google-drive/master/google-drive.png"/> [google drive](https://github.com/bipio-server/bip-pod-google-drive)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-hipchat/master/hipchat.png"/> [hipchat](https://github.com/bipio-server/bip-pod-hipchat)
+
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-html/master/html.png"/> [html](https://github.com/bipio-server/bip-pod-html)
+
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-http/master/http.png"/> [http](https://github.com/bipio-server/bip-pod-http)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-imgur/master/imgur.png"/> [imgur](https://github.com/bipio-server/bip-pod-imgur)
 
@@ -64,9 +74,15 @@
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-statuscake/master/statuscake.png"/> [statuscake](https://github.com/bipio-server/bip-pod-statuscake)
 
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-syndication/master/syndication.png"/> [syndication](https://github.com/bipio-server/bip-pod-syndication)
+
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-templater/master/templater.png"/> [templater](https://github.com/bipio-server/bip-pod-templater)
+
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-trello/master/trello.png"/> [trello](https://github.com/bipio-server/bip-pod-trello)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-tumblr/master/tumblr.png"/> [tumblr](https://github.com/bipio-server/bip-pod-tumblr)
+
+##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-time/master/time.png"/> [time](https://github.com/bipio-server/bip-pod-time)
 
 ##  <img src="https://raw.githubusercontent.com/bipio-server/bip-pod-twilio/master/twilio.png"/> [twilio](https://github.com/bipio-server/bip-pod-twilio)
 
