@@ -39,5 +39,6 @@
 
 **Extras**
 
+  * [BipIO Docker](https://github.com/bipio-server/bipio/wiki/BipIO-Docker)
   * [nginx proxy config](https://github.com/bipio-server/bipio/wiki/Nginx-Config)
   * [JWT Signing](https://github.com/bipio-server/bipio/wiki/Request-signing-with-JWT)
