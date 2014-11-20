@@ -1,6 +1,6 @@
 <div style="background-color: #fcf8e3;
 border: 1px solid #fbeed5;color: #c09853;">
-## Pos Schema is currently under review
+Pod Schema is currently under review
 <div>
 
 
