@@ -1,5 +1,5 @@
 
-### IMPORTANT : Pod Schema is currently under review - see [BPM Schema Specification (draft)](bipio-server.github.io/boilermaker/docs/bpm.html)
+#### IMPORTANT : Pod Schema is currently under review - see [BPM Schema Specification (draft)](bipio-server.github.io/boilermaker/docs/bpm.html)
 
 
 
