@@ -1,7 +1,7 @@
-<div style="background-color: #fcf8e3;
+<html><div style="background-color: #fcf8e3;
 border: 1px solid #fbeed5;color: #c09853;">
 Pod Schema is currently under review
-<div>
+<div></html>
 
 
 Pods are service containers with definitions, capabilities and implementations for a range of related actions.  The actions you define in Pods are _instantiated_ to create 'Channels' which can be arranged on a Bip's graph (aka: hub).  Creating a Pod is actually pretty simple but there's a few concepts to keep in mind, so I'm going to take you step-by-step through how to create a basic sample pod you can mess with.
