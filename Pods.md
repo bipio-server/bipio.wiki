@@ -9,7 +9,9 @@ By stringing pods together, you can easily create complex automated workflows th
 
 * [Installing Pods](https://github.com/bipio-server/bipio/wiki/Pods#installing-pods)
 * [Using Pods](https://github.com/bipio-server/bipio/wiki/Pods#using-pods)
+  * [Authentication](https://github.com/bipio-server/bipio/wiki/Pods#authentication)
 * [Creating Pods](https://github.com/bipio-server/bipio/wiki/Pods#creating-pods)
+  * [Index](https://github.com/bipio-server/bipio/wiki/Pods#indexjs-explained)
   * [Config Options](https://github.com/bipio-server/bipio/wiki/Pods#options)
   * [Adding Actions](https://github.com/bipio-server/bipio/wiki/Pods#adding-an-action)
   * [Constructor](https://github.com/bipio-server/bipio/wiki/Pods#constructor)
@@ -35,7 +37,7 @@ Pods are installed in BipIO automatically by taking the `config` template sectio
 
 Restart the server at your convenience.
 
-You can then confirm the Pod has installed correctly by calling the RPC 
+You can then confirm the Pod has installed correctly by calling : 
 `GET /rpc/pod/describe/{pod name}`
 
 
@@ -43,10 +45,9 @@ You can then confirm the Pod has installed correctly by calling the RPC
 
 Pods are a collection of grouped actions and each action has its own 'schema'.  Schemas tell you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
 
-To determine which actions are available for a pod, use the rpc
+To determine which actions are available for a pod, use the RPC  
 
 `GET /rpc/pod/describe/{pod name}`
-
 
 
 
@@ -87,12 +88,7 @@ eg :
 eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
 
-Channels are created by pointing their `action` attribute to `{pod name}.{action name}`.  For example, `email.smtp_forward` :
 
-![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
-
-
-For attributes marked as JSON Schema (config/exports/imports), refer to ([http://json-schema.org](http://json-schema.org))
 
 ### Singletons
 
@@ -377,7 +373,6 @@ POST /rest/channel
   }
 }
 ```
-
 
 
 
