@@ -7,7 +7,6 @@ By stringing pods together, you can easily create complex automated workflows th
 
 ### Contents
 
-* [Getting Started](https://github.com/bipio-server/bipio/wiki/Pods#getting-started)
 * [Installing Pods](https://github.com/bipio-server/bipio/wiki/Pods#installing-pods)
 * [Using Pods](https://github.com/bipio-server/bipio/wiki/Pods#using-pods)
 * [Describing Pods](https://github.com/bipio-server/bipio/wiki/Pods#describing-pods)
@@ -20,7 +19,7 @@ By stringing pods together, you can easily create complex automated workflows th
   * [Setup](https://github.com/bipio-server/bipio/wiki/Pods#setup)
   * [Teardown](https://github.com/bipio-server/bipio/wiki/Pods#teardown)
  * [Channel Invoker](https://github.com/bipio-server/bipio/wiki/Pods#channel-invoker)
-* [Enabling Pods](https://github.com/bipio-server/bipio/wiki/Pods#enabling-pods)
+
 
 
 
@@ -33,9 +32,13 @@ npm install bip-pod-{pod name}
 ./tools/pod-install -a {pod name}
 ```
 
-Pods are enabled in BipIO automatically during install by creating an entry in the `pods` section of your `config/{environment}.json` file.  Depending on the pod you're installing, it may require further configuration, such as oAuth application keys etc.
+Pods are installed in BipIO automatically by taking the `config` template section in the pod's `index.js` file and creating an entry in the `pods` section of your `config/{environment}.json` file.  Depending on the pod you're installing, it may require further configuration, such as oAuth application keys etc.
 
 Restart the server at your convenience.
+
+You can then confirm the Pod has installed correctly calling the RPC 
+[/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
+
 
 ## Using Pods
 
@@ -171,8 +174,6 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
 ## Creating Pods
 
-The methods (actions) a Pod provides can all be instantiated via an API.
-
 The <a href="https://github.com/bipio-server/bip-pod">Pod repository</a> contains a boilerplate structure which you can use as the basis for creating new Pods.  From the BipIO server root, to use this scaffolding, call init-boilerplate :
 
     cd /path/to/bipio
@@ -190,6 +191,7 @@ README.md          Simple service description, installation instructions
 boilerplate.png    32x32 service icon
 gpl-3.0.txt        GPLv3 license
 index.js           Pod entry point
+manifest.json      definition for how to assemble a pod programmatically
 package.json       npm package definition and dependencies
 simple.js          A simple action
 ```
@@ -430,18 +432,7 @@ Simple.prototype.invoke = function(imports, channel, sysImports, contentParts, n
 module.exports = Simple;
 ```
 
-## Enabling Pods
 
-Provided your pod exists in the server `node_modules` directory and has a name starting with `bip-pod` - enabling the Pod for use is simple, just call :
-
-    ./tools/pod-install.js -a {pod name}
-
-This process takes the `config` template section in the pods `index.js` file and attaches it to the `pods` structure in your server config.  Pods which have declared they require oAuth for example may some need additional setup by specifying ClientID's, secrets, custom scopes etc. which can be edited in the server config.
-
-Otherwise, restart the server at your convenience.
-
-You can then confirm the Pod has installed correctly calling the RPC 
-[/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
 
 ```
 {
