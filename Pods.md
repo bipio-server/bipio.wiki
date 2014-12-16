@@ -1,4 +1,8 @@
-**Pods** are federated containers which you string together to do really interesting things.  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.   By stringing pods together, you can easily create complex workflows that allow you to accomplish what would otherwise take many individual manual steps or wouldn't otherwise be possible.   Have a look at what others are doing [here!](http://www.bip.io)
+**Pods** are federated containers which you string together to do really interesting things.  
+
+A single pod is responsible for carrying out all of the functionality of that service, as well as authentication management (OAuth or 3rd party API Tokens),  data sources, file access and anything else that you can do by using that service.  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.   
+
+By stringing pods together, you can easily create complex workflows that allow you to accomplish what would otherwise take many individual manual steps or wouldn't otherwise be possible.   Have a look at what others are doing [here!](http://www.bip.io)
 
 
 ### Contents
@@ -17,7 +21,7 @@
 
 
 
-A single pod is responsible for carrying out all of the functionality of that service, as well as authentication management (OAuth or 3rd party API Tokens),  data sources, file access and anything else that you can do by using that service.  
+
 
 The methods (actions) a Pod provides are instantiated via the API to create Channels.
 
@@ -169,5 +173,4 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 ## Creating Pods
 
 [Tutorial](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
-
 
