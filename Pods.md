@@ -1,6 +1,6 @@
 **Pods** are federated containers which you string together to do really interesting things.  
 
-A single pod is responsible for carrying out all of the functionality of a given service, as well as authentication (OAuth or 3rd party API Tokens),  handling data sources, managing files and anything else that you can do by accessing that service.  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.   
+A single pod is responsible for carrying out all of the functionality of a given service. For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.  Pods handle authentication (OAuth or 3rd party API Tokens),  manipulating data sources, managing files and anything else that you can do by accessing that service.    
 
 By stringing pods together, you can easily create complex automated workflows that allow you to accomplish what would otherwise take many individual manual steps or wouldn't otherwise be possible.   Have a look at what others are automating [here!](http://www.bip.io)
 
@@ -9,7 +9,6 @@ By stringing pods together, you can easily create complex automated workflows th
 
 * [Installing Pods](https://github.com/bipio-server/bipio/wiki/Pods#installing-pods)
 * [Using Pods](https://github.com/bipio-server/bipio/wiki/Pods#using-pods)
-* [Describing Pods](https://github.com/bipio-server/bipio/wiki/Pods#describing-pods)
 * [Creating Pods](https://github.com/bipio-server/bipio/wiki/Pods#creating-pods)
   * [Config Options](https://github.com/bipio-server/bipio/wiki/Pods#options)
   * [Adding Actions](https://github.com/bipio-server/bipio/wiki/Pods#adding-an-action)
@@ -25,7 +24,7 @@ By stringing pods together, you can easily create complex automated workflows th
 
 ## Installing Pods
 
-From server root :
+From the server root directory :
 
 ```
 npm install bip-pod-{pod name}
@@ -36,105 +35,20 @@ Pods are installed in BipIO automatically by taking the `config` template sectio
 
 Restart the server at your convenience.
 
-You can then confirm the Pod has installed correctly calling the RPC 
-[/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
+You can then confirm the Pod has installed correctly by calling the RPC 
+`GET /rpc/pod/describe/{pod name}`
 
 
 ## Using Pods
 
 Pods are a collection of grouped actions and each action has its own 'schema'.  Schemas tell you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
 
-Schema sample :
-```
-{
-  "email": {
-    "name": "email", // Pod Name
-    "description": "Email", // Short Description
-    "description_long" : "Email for Everybody" // Long Description
-    "auth": { // Authentication requirements
-      "type": "none", // none|issuer_token|oauth
-      "status": "accepted", // Auth Status.  acceppted|required
-      "_href" : "", // auth setup url,
-      "scopes" : [], // oauth : Requested scopes
-      "authKeys" : [], // oauth : Config keys
-      "authMap" : { // issuer_token : username/password label map
-        "password" : "API Token"
-      }
-    },
-    "actions": { // action list
-      "smtp_forward": { // action name
-        "description": "Send an Email", // Action Description
-        "description_long": "Use to forward email messages to a chosen recipient", // Action Long Description
-        "trigger": false, // Action is an emitter
-        "singleton": false, // Action should be singleton
-        "config": { // Channel Configuration Schema (JSON Schema)
-          "properties": {
-            "rcpt_to": {
-              "type": "string",
-              "description": "Email Address (eg: foo@bar.com)",
-              "optional": false,
-              "unique": true,
-              "validate": [ {
-                "pattern": "email",
-                "msg": "Invalid Email"
-              }]
-            }
-          }
-        },
-        "renderers": { // renderer list
-          "verify": { // renderer name
-            "description": "Recipient Verify", // description
-            "description_long": "Verifies this email channel recipient with a secret key sent to their inbox", // long description
-            "contentType": "text/html" // response content type
-          }
-        },
-        "exports": { // Channel Exports (JSON Schema)
-          "properties": {
-            "response_code": {
-              "description": "SMTP Response Code"
-            },
-            "response_message": {
-              "description": "SMTP Response Message"
-            }
-          }
-        },
-        "imports": { // Channel Imports (JSON Schema)
-          "properties": {
-            "subject": {
-              "description": "Message Subject"
-            },
-            "body_html": {
-              "description": "HTML Message Body"
-            },
-            "body_text": {
-              "description": "Text Message Body"
-            },
-            "reply_to": {
-              "description": "Reply To"
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-For attributes marked as JSON Schema (config/exports/imports), refer to ([http://json-schema.org](http://json-schema.org))
-
-### Singletons
-
-For some actions, it makes no sense to have two instances of the same kind present at any time.  These actions are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating Channels in an automated fashion.  As a rule, singletons don't require user config to operate and when a Pod with singletons is enable by a user (via oAuth for instance) - these Channels will be automatically created.
-
-## Describing Pods
-
-To determine which channels are available for a pod, use the rpc
+To determine which actions are available for a pod, use the rpc
 
 `GET /rpc/pod/describe/{pod name}`
 
-Channels are created by pointing their `action` attribute to `{pod name}.{action name}`.  For example, `email.smtp_forward` :
 
-![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
+
 
 ## Authentication
 
@@ -171,6 +85,23 @@ eg :
 ... for 'Zoho', then `password` is what should be added to `_href` to set auth for the user.
 
 eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
+
+
+Channels are created by pointing their `action` attribute to `{pod name}.{action name}`.  For example, `email.smtp_forward` :
+
+![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
+
+
+For attributes marked as JSON Schema (config/exports/imports), refer to ([http://json-schema.org](http://json-schema.org))
+
+### Singletons
+
+For some actions, it makes no sense to have two instances of the same kind present at any time.  These actions are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating Channels in an automated fashion.  As a rule, singletons don't require user config to operate and when a Pod with singletons is enable by a user (via oAuth for instance) - these Channels will be automatically created.
+
+
+
+
+
 
 ## Creating Pods
 
@@ -430,65 +361,6 @@ Simple.prototype.invoke = function(imports, channel, sysImports, contentParts, n
 
 // -----------------------------------------------------------------------------
 module.exports = Simple;
-```
-
-
-
-```
-{
-  "tutorial": {
-    "name": "tutorial",
-    "description": "tutorial",
-    "description_long": "A basic template for creating pods of your own",
-    "icon": "http://dev-local.bip.io/static/img/cdn/pods/tutorial.png",
-    "auth": {
-      "type": "none",
-      "status": "accepted"
-    },
-    "renderers": {},
-    "actions": {
-      "simple": {
-        "description": "short description",
-        "description_long": "the long description",
-        "trigger": false,
-        "singleton": false,
-        "auto": false,
-        "config": {
-          "properties": {
-            "instring_override": {
-              "type": "string",
-              "description": "String goes in"
-            }
-          }
-        },
-        "renderers": {
-          "hello": {
-            "description": "Hello World",
-            "description_long": "Hello World",
-            "contentType": "text/xml"
-          }
-        },
-        "defaults": {},
-        "exports": {
-          "properties": {
-            "outstring": {
-              "type": "string",
-              "description": "String goes out"
-            }
-          }
-        },
-        "imports": {
-          "properties": {
-            "instring": {
-              "type": "string",
-              "description": "String goes in"
-            }
-          }
-        }
-      }
-    }
-  }
-}
 ```
 
 To then create a channel using the pod and any of its actions, its just :
