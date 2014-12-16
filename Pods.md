@@ -1,4 +1,23 @@
-Pods are federated containers which provide a range of function across a single domain [of concern](http://en.wikipedia.org/wiki/Concern_Manipulation_Environment#Multi-Dimensional_Separation_of_Concerns.2C_Hyper.2FJ_and_the_Concern_Manipulation_Environment).  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.  'related' means things like authentication management (OAuth or 3rd party API Tokens),  data sources or file access separated from all other system concerns, contained and self-managed.  
+**Pods** are federated containers which you string together to do really interesting things.  For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.   By stringing pods together, you can easily create complex workflows that allow you to accomplish what would otherwise take many individual manual steps or wouldn't otherwise be possible.   Have a look at what others are doing [here!](http://www.bip.io)
+
+
+### Contents
+
+* [Getting Started](https://github.com/bipio-server/bipio/wiki/Creating-Pods#getting-started)
+* [index.js](https://github.com/bipio-server/bipio/wiki/Creating-Pods#indexjs-explained)
+ * [Config Options](https://github.com/bipio-server/bipio/wiki/Creating-Pods#options)
+* [Adding Actions](https://github.com/bipio-server/bipio/wiki/Creating-Pods#adding-an-action)
+ * [Constructor](https://github.com/bipio-server/bipio/wiki/Creating-Pods#constructor)
+ * [Schema](https://github.com/bipio-server/bipio/wiki/Creating-Pods#schema)
+ * [RPC's](https://github.com/bipio-server/bipio/wiki/Creating-Pods#rpcs)
+ * [Setup](https://github.com/bipio-server/bipio/wiki/Creating-Pods#setup)
+  * [Teardown](https://github.com/bipio-server/bipio/wiki/Creating-Pods#teardown)
+ * [Channel Invoker](https://github.com/bipio-server/bipio/wiki/Creating-Pods#channel-invoker)
+* [Enabling Pods](https://github.com/bipio-server/bipio/wiki/Creating-Pods#enabling-pods)
+
+
+
+A single pod is responsible for carrying out all of the functionality of that service, as well as authentication management (OAuth or 3rd party API Tokens),  data sources, file access and anything else that you can do by using that service.  
 
 The methods (actions) a Pod provides are instantiated via the API to create Channels.
 
@@ -15,9 +34,9 @@ Pods are enabled in BipIO automatically during install by creating an entry in t
 
 Restart the server at your convenience.
 
-## Schemas
+## Using Pods
 
-Pods are a collection of grouped actions and each action has its own schema.  Schemas tell you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
+Pods are a collection of grouped actions and each action has its own 'schema'.  Schemas tell you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
 
 Schema sample :
 ```
@@ -150,6 +169,5 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 ## Creating Pods
 
 [Tutorial](https://github.com/bipio-server/bipio/wiki/Creating-Pods)
-
 
 
