@@ -21,6 +21,10 @@ Emitter Channels are a special class of Channel which, when used in conjunction 
 
 ![How To Find an Action](https://bip.io/static/img/docs/find_action.png)
 
+
+For attributes marked as JSON Schema (config/exports/imports), refer to ([http://json-schema.org](http://json-schema.org))
+
+
 **config** Account or instance specific configuration, such as default imports, static flags etc. Configs are different for every action.  The required configuration for your target channel can be surfaced by [Describing the Pod](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
 
 **app_id** (string, optional) Application Tag, for when you're building an app which needs to track and manage the Channels it creates.
@@ -32,6 +36,11 @@ Emitter Channels are a special class of Channel which, when used in conjunction 
  * **_repr**  (String) Derived representation
  * **_renderers** (Object) Available Renderers
  * **_available**  (Boolean) Setup Complete, Channel is available.  Will be false if further setup is required, refer to the target Pod's documentation to see what conditions a Channel needs to satisfy to become 'available'.
+
+### Singletons
+
+For some actions, it makes no sense to have two instances of the same kind present at any time.  These actions are marked as `singleton`.  The system doesn't prohibit multiple instances of singleton's, but use this flag as a guide when creating Channels in an automated fashion.  As a rule, singletons don't require user config to operate and when a Pod with singletons is enable by a user (via oAuth for instance) - these Channels will be automatically created.
+
 ## Request/Response Example
 
 ### Request
