@@ -1,8 +1,8 @@
-**Pods** are federated containers which you string together to do really interesting things.  
+**Pods** are hooks for different services which you string together to do really interesting things.  
 
-A single pod is responsible for carrying out all of the functionality of a given service. For example, sending/receiving email would be part of the 'email' pod.  Everything Facebook related would be in the 'facebook' pod etc.  Pods handle authentication (OAuth or 3rd party API Tokens),  manipulating data sources, managing files and anything else that you can do by accessing that service.    
+A single pod is responsible for carrying out all of the functionality of a given service. For example, sending/receiving _email_ would be part of the '_email pod_'.  Everything _Facebook_ related would be in the '_facebook pod_'. All things _Twitter_ are in the '_twitter pod_', etc.  Pods handle authentication (OAuth or 3rd party API Tokens),  manage data flows, process files and can generally facilitate anything else you can do with that service.    
 
-By stringing pods together, you can easily create complex automated workflows that allow you to accomplish what would otherwise take many individual manual steps or wouldn't otherwise be possible.   Have a look at what others are automating [here!](http://www.bip.io)
+By stringing pods together, in essence daisy-chaining services, you can easily create complex automated workflows which allow you to accomplish what would otherwise take many individual manual steps or would otherwise be impossible.   Have a look at what others are automating [here!](http://www.bip.io)
 
 
 ### Contents
@@ -12,14 +12,16 @@ By stringing pods together, you can easily create complex automated workflows th
   * [Authentication](https://github.com/bipio-server/bipio/wiki/Pods#authentication)
 * [Creating Pods](https://github.com/bipio-server/bipio/wiki/Pods#creating-pods)
   * [Index](https://github.com/bipio-server/bipio/wiki/Pods#indexjs-explained)
-  * [Config Options](https://github.com/bipio-server/bipio/wiki/Pods#options)
+  * [Manifest](https://github.com/bipio-server/bipio/wiki/Pods#manifestjson)
   * [Adding Actions](https://github.com/bipio-server/bipio/wiki/Pods#adding-an-action)
-  * [Constructor](https://github.com/bipio-server/bipio/wiki/Pods#constructor)
-  * [Schema](https://github.com/bipio-server/bipio/wiki/Pods#schema)
-  * [RPC's](https://github.com/bipio-server/bipio/wiki/Pods#rpcs)
-  * [Setup](https://github.com/bipio-server/bipio/wiki/Pods#setup)
-  * [Teardown](https://github.com/bipio-server/bipio/wiki/Pods#teardown)
- * [Channel Invoker](https://github.com/bipio-server/bipio/wiki/Pods#channel-invoker)
+    * [Constructor](https://github.com/bipio-server/bipio/wiki/Pods#constructor)
+    * [Setup](https://github.com/bipio-server/bipio/wiki/Pods#setup)
+    * [Teardown](https://github.com/bipio-server/bipio/wiki/Pods#teardown)
+    * [RPC](https://github.com/bipio-server/bipio/wiki/Pods#rpcs)
+    * [Triggers](https://github.com/bipio-server/bipio/wiki/Pods#triggers)
+    * [Invoke](https://github.com/bipio-server/bipio/wiki/Pods#invoke)
+
+
 
 
 
@@ -38,7 +40,10 @@ Pods are installed in BipIO automatically by taking the `config` template sectio
 Restart the server at your convenience.
 
 You can then confirm the Pod has installed correctly by calling : 
-`GET /rpc/pod/describe/{pod name}`
+
+`GET /rpc/pod/describe/{pod name}`  
+  
+    
 
 
 ## Using Pods
@@ -51,11 +56,11 @@ To determine which actions are available for a pod, use the RPC
 
 
 
-## Authentication
+### Authentication
 
   To use a Pod with a 3rd party provider, and in particular with the case of OAuth, you will need to register your application with the provider so that users can authenticate their accounts for use in your system.  ClientID's/Secrets and Callbacks for apps are defined in the config file under the appropriate config section for a pod.
 
-### OAuth
+#### OAuth
 
 To start the server side oAuth process for a Pod at the Account level for an OAuth enabled pod, the client must call :
 
@@ -73,7 +78,7 @@ eg :
 
 `http://localhost:5000/rpc/oauth/facebook/cb`
 
-### Issuer Tokens
+#### Issuer Tokens
 
 'Issuer Tokens' are an abstraction which take a username and/or password for storage and re-use against a single account.  It is up to the Pod to implement and the authentication URI will be raised in the Pod schema description (`/rpc/describe/pod/{pod name}`).  The `authMap` in this structure will label the required fields in the same nomenclature as the Pods provider site.  For example, if `authMap` is :
 
@@ -91,12 +96,12 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
 ## Creating Pods
 
-The <a href="https://github.com/bipio-server/bip-pod">Pod repository</a> contains a boilerplate structure which you can use as the basis for creating new Pods.  From the BipIO server root, to use this scaffolding, call init-boilerplate :
+The <a href="https://github.com/bipio-server/bip-pod">Pod repository</a> contains a boilerplate structure which you can use as the basis for creating new Pods. To use this scaffolding,  from the BipIO server root enter init-boilerplate followed by the name of the pod.  In this example, we'll call our pod 'tutorial` :
 
     cd /path/to/bipio
     ./tools/init-boilerplate.sh tutorial
 
-Calling the boilerplate initializer will create a new directory in node modules, prepended with `bip-pod` :
+Calling the boilerplate initializer will create a new directory with the name of our pod in `node_modules`, prepended with `bip-pod-` :
 
     cd node_modules/bip-pod-tutorial
     ls
@@ -113,55 +118,98 @@ package.json       npm package definition and dependencies
 simple.js          A simple action
 ```
 
-## index.js explained
+Let's have a look at each file individually:
 
-index.js is the entry point for a pod and describes its overarching service behaviors (schema), and can provide generic service methods for child actions.  Lets take a look : 
+### index.js 
+
+`index.js` is the entry point for a pod and sets up some functionality that is common to all pods : 
 
 ```
 var Pod = require('bip-pod'),
-    Boilerplate = new Pod({
-        name : 'tutorial', // pod name (action prefix)
-        description : 'Tutorial', // short description
-        description_long : 'A basic template for creating pods of your own' // long description
-    });
+    Boilerplate = new Pod();
 
-// Include any actions
-Boilerplate.add(require('./simple.js'));
-
-// -----------------------------------------------------------------------------
 module.exports = Boilerplate;
 ```
 
-### Options
 
-The 'Pod' constructor takes an options object, possible values are 
 
-* **name** string (required) pod name, lowercase
-* **description** string (required) short description
-* **description_long** string (required) verbose description
-* **authType** string, client authentication method for 3rd party service. one of `issuer_token` or `oauth`.
-  * `issuer_token` is a set of sessionless credentials issued by the service provider, usually a username/password pair
-  * `oauth` requires an oAuth negotiation to retrieve an oauth access token.
-* **authMap** object, authMap is required when `authType : 'issuer_token'` and describes a map (in english) between the internal username/password representation, and how it is described by the 3rd party service.
-* **passportStrategy** Function, required when `authType : 'oauth'` and is the [node-passport](http://passportjs.org/) strategy binding for this service.  For example : `passportStrategy : require('passport-github').Strategy`
-* **config** object, persistent config template used by the server.  This object is copied into the server config in the `pods` section, keyed by the Pod name.  'callBackURL' is not required, it's injected by the system automatically
- * `config.oauth` object is the set of node-passport strategy options
+### manifest.json 
+The `manifest.json` file describes how to assemble and use a Pod programmatically, and has a number of parameters to set which describe what the pod does and how it should be used.
+
+
+
+##### General Information
+
+* **title** (string, required)  short, human readable version of `name`
+* **description** (string, required) a description of the pod
+* **url**  (string, optional) URL to service provider
+* **version** (string) Provider API version
+* **trackDuplicates** (boolean, optional default `false`) Pod requires a de-duplication resource
 * **dataSources** array, list of included schemas, eg: `dataSources : [ require('./models/tracker') ]`
-* **trackDuplicates** boolean (default false) notifies system that this pod has duplicate data tracking requirements via the `dupFilter` resource
+* **model** (object) Model Object, keyed by the name of the model
+* **keys** (array) Unique Key (all keys in array create a compound key
+* **config** (object) anything here is persisted to server config (`default.json`) when the pod is installed
+* **oauth** (object) if your pod uses oAuth, store the [node-passport](passportjs.org) strategy configs here.
 
-## Adding an Action
+##### Authentication
+* **auth** (object, optional) User Authentication Strategy
+* **strategy** (string) one of
+  * `none` (default) no authentication required
+  * `oauth` User must negotiate oAuth credentials
+  * `issuer_token` User must supply authentication tokens
+  
+* **passport** (object, optional) when `strategy : oauth`, sets node-passport strategy instantiation parameters
+  * **provider** (string, optional, default pod name) strategy name 
+  * **strategy** (string, optional, default 'Strategy') strategy function name
+* **properties**  (object, optional) JSON-Schema Properties Object when strategy is not none. Describes which authentication properties are minimally required by this pod for its rpc’s and actions to be invoked.
 
-Actions are named function prototypes which are attached to Pod objects when the server bootstraps.  Every unique action should be in its own file.  For example, in the prior `index.js`, the 'simple' action is added like so : 
+  When strategy is oauth, properties should indicate the required oauth attributes When strategy is issuer_token, properties should be any of username|password|key
 
-```
-Boilerplate.add(require('./simple.js'));
-```
+  For example, HipChat needs an access token, so properties contains password : 'API Access Token'.
+* **disposition** (array) ordered list of property names, all properties are required
 
-The 'add' method is provided by the Pod prototype, and is responsible for binding the action to the pod and providing it system resources.
+##### Remote Procedure Calls (RPCs)
+* **rpcs** (object, optional) RPC’s implemented by this Pod
+* ...    
 
-## Action Structure
+##### Actions
+* **actions** (object) Implemented Action Schemas
+* ...    
 
-Lets take a look at the `simple` action (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js))
+##### Configuration
+* **config** (object, optional) Channel Configuration Schema - channel defaults. 
+* ...    
+
+##### Imports
+* **imports** (object, optional) Data Imports Schema
+* ...    
+
+##### Exports
+* **exports** (object, optional) Data Exports Schema
+* ...    
+
+##### Remote Procedure Calls (RPCs) _for a given action_
+* **rpcs** (object, optional) RPC’s implemented by this _action_
+* ...
+
+
+
+
+
+`manifest.json` expects [JSON schema](http://json-schema.org/)    
+
+reference documentation also maintained [here](https://bipio-server.github.io/boilermaker/docs/manifest.html)
+
+
+## Adding an Action    
+
+
+Actions are responsible for carrying out a disrcete piece of functionality of a given service. Actions are named function prototypes which are automatically attached to Pods when the server bootstraps.  Every unique action should be in its own file.  
+
+Lets take a look at each part of the `simple` action from our example above (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js))
+
+
+
 
 ### Constructor
 
@@ -191,94 +239,6 @@ Typically, the action attributes which get set in the constructor will be
 * **singleton** Is a Singleton.  Channels with this action have no unique configuration requirements
 * **auto** Auto Installs. Tells the server that when the pod is enabled or installed on a system, a channel using this action should be installed for every account
 
-### Schema
-
-Schema is a JSON-Schema document which can define 4 optional attributes for system use or discovered by an API client via the RPC [/rpc/describe/pod/:pod_name](https://github.com/bipio-server/bipio/wiki/Describing-Models#pod)
-
-```
-/**
- * Returns the Schema for this action
- * @see http://json-schema.org/
- */
-Simple.prototype.getSchema = function() {
-  return {
-    "config": {
-      "properties" : {
-        "instring_override" : {
-          "type" :  "string",
-          "description" : "Default String goes in"
-        }
-      }
-    },
-    "imports": {
-      "properties" : {
-        "instring" : {
-          "type" :  "string",
-          "description" : "Imported String goes in"
-        }
-      }
-    },
-    "exports": {
-      "properties" : {
-        "outstring" : {
-          "type" : "string",
-          "description" : "String goes out"
-        }
-      }
-    },
-    'renderers' : {
-      'hello' : {
-        description : 'Hello World',
-        description_long : 'Hello World',
-        contentType : DEFS.CONTENTTYPE_XML
-      }     
-    }
-  }
-}
-```
-
-* **config** Configurable properties, per Channel instance.  For example, a default message, or unique setting
-* **imports** Expected or available imports, required for channel invocation
-* **exports** Expected result structure after an error-less channel invocation
-* **renderers** Channel level renderers (RPC method names)
-
-### RPC's
-
-Sometimes its useful to have a Channel answer some kind of RPC request independently of being active on a Bip, for example to answer some kind of request about its internal state, or provide some additional information to an API client which can be used during configuration.
-
-If there are `renderers` defined in the action schema, an actions `rpc` method provides the implementations. Without a `renderers` schema attribute, this method is otherwise unnecessary.
-
-The sample renderer `hello` takes a raw expressjs request object and responds with `{ "hello" : "world" }`, like so :
-
-```
-/**
- * Channel Renderers, eg: - /rpc/render/channel/{channel id}/hello
- * 
- * @param Channel channel model being destroyed
- * @param AccountInfo accountInfo Account properties object
- * @param callback function next(error, modelName, channel)
- *
- * @param string method requested method name
- * @param object sysImports pod config, auth and user info
- * @param object options request parameters
- * @param Channel channel channel object instance
- * @param pipe req raw request
- * @param pipe res raw response
- * 
- */
-Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) {
-  if (method === 'hello') {
-    res.contentType(this.getSchema().renderers[method].contentType);
-    res.send({ 'hello' : 'world' });
-  } else {
-    res.send(404);
-  }
-}
-```
-
-For more info about the request and response object, see the ExpressJS documentation for [Request](http://expressjs.com/4x/api.html#req.params) and [Response](http://expressjs.com/4x/api.html#res.status)
-
-There is no need to authenticate users for RPC's from the `rpc` method - this is already done for you by the BipIO server when handing the request with the users API credentials (username:API token).
 
 ### Setup
 
@@ -318,7 +278,65 @@ Simple.prototype.teardown = function(channel, accountInfo, next) {
 }
 ```
 
-### Channel Invoker
+
+To then create a channel using the pod and any of its actions, its just :
+
+
+```
+POST /rest/channel
+
+{
+  "action" : "tutorial.simple",
+  "name" : "My Tutorial Channel",
+  "config" : {
+    "instring_override" : "A Sane Default Here"
+  }
+}
+```
+
+
+### RPC
+
+Sometimes its useful to have a Channel answer some kind of RPC request independently of being active on a Bip, for example to answer some kind of request about its internal state, or provide some additional information to an API client which can be used during configuration.
+
+If there are `renderers` defined in the action schema, an actions `rpc` method provides the implementations. Without a `renderers` schema attribute, this method is otherwise unnecessary.
+
+The sample renderer `hello` takes a raw expressjs request object and responds with `{ "hello" : "world" }`, like so :
+
+```
+/**
+ * Channel Renderers, eg: - /rpc/render/channel/{channel id}/hello
+ * 
+ * @param Channel channel model being destroyed
+ * @param AccountInfo accountInfo Account properties object
+ * @param callback function next(error, modelName, channel)
+ *
+ * @param string method requested method name
+ * @param object sysImports pod config, auth and user info
+ * @param object options request parameters
+ * @param Channel channel channel object instance
+ * @param pipe req raw request
+ * @param pipe res raw response
+ * 
+ */
+Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) {
+  if (method === 'hello') {
+    res.contentType(this.getSchema().renderers[method].contentType);
+    res.send({ 'hello' : 'world' });
+  } else {
+    res.send(404);
+  }
+}
+```
+
+For more info about the request and response object, see the ExpressJS documentation for [Request](http://expressjs.com/4x/api.html#req.params) and [Response](http://expressjs.com/4x/api.html#res.status)
+
+There is no need to authenticate users for RPC's from the `rpc` method - this is already done for you by the BipIO server when handing the request with the users API credentials (username:API token).
+
+### Triggers
+pods can also be 'triggered' by some external event...   further documentation to follow.
+
+### Invoke
 
 `invoke` is the method which is called when a Bip's graph pipeline is processed.  It simply takes an imported data-structure, performs some kind of work, and exports the results in a way which can be used by adjacent channels.
 
@@ -345,24 +363,14 @@ Simple.prototype.invoke = function(imports, channel, sysImports, contentParts, n
     );
 }
 
-// -----------------------------------------------------------------------------
+// ---------------------------------------------------------------------
 module.exports = Simple;
 ```
 
-To then create a channel using the pod and any of its actions, its just :
 
 
-```
-POST /rest/channel
 
-{
-  "action" : "tutorial.simple",
-  "name" : "My Tutorial Channel",
-  "config" : {
-    "instring_override" : "A Sane Default Here"
-  }
-}
-```
+
 
 
 
