@@ -291,7 +291,7 @@ The sample RPC `hello` takes a raw expressjs request object and responds with `{
 
 ```
 /**
- * Channel RPC's, eg: - /rpc/render/channel/{channel id}/hello
+ * Channel RPC's, eg: - /rpc/channel/{channel id}/hello
  * 
  * @param Channel channel model being destroyed
  * @param AccountInfo accountInfo Account properties object
@@ -307,7 +307,7 @@ The sample RPC `hello` takes a raw expressjs request object and responds with `{
  */
 Simple.prototype.rpc = function(method, sysImports, options, channel, req, res) {
   if (method === 'hello') {
-    res.contentType(this.getSchema().renderers[method].contentType);
+    res.contentType(this.getRPCs(method).contentType);
     res.send({ 'hello' : 'world' });
   } else {
     res.send(404);
