@@ -55,7 +55,7 @@ To determine which actions are available for a pod, use the RPC
 
 `GET /rpc/pod/describe/{pod name}`
 
-Each action in a Pod has its own 'schema' which tells you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
+Each action in a Pod has its own 'schema' which tells you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its actions have.
 
 
 
@@ -209,7 +209,7 @@ the reference documentation for `manifest.json` is also maintained [here](https:
 ## Adding an Action    
 
 
-Actions are responsible for carrying out a disrcete piece of functionality for a given service. Actions are _named function prototypes_ which are automatically attached to Pods when the server bootstraps.  Every unique action should be in its own file.  
+Actions are responsible for carrying out a discrete piece of functionality for a given service. Actions are _named function prototypes_ which are automatically attached to Pods when the server bootstraps.  Every unique action should be in its own file.  
 
 Lets take a look at each part of the `simple` action in our example `simple.js` file (full source can be found [here](https://github.com/bipio-server/bip-pod/blob/master/boilerplate/simple.js))
 
@@ -222,13 +222,7 @@ Firstly, define the action constructor and its unique characteristics.  The acti
 
 ```
 // The Action Prototype
-function Simple(podConfig) {
-  this.name = 'simple'; // action name (channel action suffix - "action: boilerplate.simple")
-  this.description = 'short description', // short description
-  this.description_long = 'the long description', // long description
-  this.trigger = false; // this action can trigger
-  this.singleton = false; // 1 instance per account (can auto install)
-  this.auto = false; // automatically install this action
+function Simple(podConfig) {  
   this.podConfig = podConfig; // general system level config for this pod (transports etc)
 }
 
@@ -289,15 +283,15 @@ Simple.prototype.teardown = function(channel, accountInfo, next) {
 
 ### RPC
 
-Sometimes its useful to have a Channel answer some kind of RPC request independently of being active on a Bip, for example to answer some kind of request about its internal state, or provide some additional information to an API client which can be used during configuration.
+Sometimes its useful to have a Channel answer some kind of [RPC](http://en.wikipedia.org/wiki/Remote_procedure_call) request independently of being active on a Bip, for example to serve a view of its internal state, or provide some additional information to an API client which can be used during configuration.
 
-If there are `renderers` defined in the action schema, an actions `rpc` method provides the implementations. Without a `renderers` schema attribute, this method is otherwise unnecessary.
+If there are `rpcs` defined in the action schema, an actions `rpc` method provides the implementations. Without a `rpcs` schema attribute, this method is otherwise unnecessary.
 
-The sample renderer `hello` takes a raw expressjs request object and responds with `{ "hello" : "world" }`, like so :
+The sample RPC `hello` takes a raw expressjs request object and responds with `{ "hello" : "world" }`, like so :
 
 ```
 /**
- * Channel Renderers, eg: - /rpc/render/channel/{channel id}/hello
+ * Channel RPC's, eg: - /rpc/render/channel/{channel id}/hello
  * 
  * @param Channel channel model being destroyed
  * @param AccountInfo accountInfo Account properties object
