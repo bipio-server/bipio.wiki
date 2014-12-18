@@ -1,8 +1,8 @@
-**Pods** are hooks for different services which you string together to do really interesting things.  
+**Pods** are hooks for different web services which you string together to do really interesting things.  
 
-A single pod is responsible for carrying out all of the functionality of a given service. For example, sending/receiving _email_ would be part of the '_email pod_'.  Everything _Facebook_ related would be in the '_facebook pod_'. All things _Twitter_ are in the '_twitter pod_', etc.  Pods handle authentication (OAuth or 3rd party API Tokens),  manage data flows, process files and can generally facilitate anything else you can do with that service.    
+A single pod is responsible for carrying out all of the functionality of a given web service. For example, sending/receiving _email_ would be part of the '_email pod_'.  Everything _Facebook_ related would be in the '_facebook pod_'. All things _Twitter_ are in the '_twitter pod_', etc.  Pods handle authentication (OAuth or 3rd party API Tokens),  manage data flows, process files and generally facilitate anything else you can do with that web service.    
 
-By stringing pods together, in essence daisy-chaining services, you can easily create complex automated workflows which allow you to accomplish what would otherwise take many individual manual steps or would otherwise be impossible.   Have a look at what others are automating [here!](http://www.bip.io)
+By stringing pods together, in essence daisy-chaining web services, you can easily automate complex workflows.  This allows you to accomplish what used to take many manual steps, great engineering effort, or would simply be impossible.   Have a look at what others are automating [here!](http://www.bip.io)
 
 
 ### Contents
@@ -38,7 +38,7 @@ npm install bip-pod-{pod name}
 ./tools/pod-install -a {pod name}
 ```
 
-Pods are installed in BipIO automatically by taking the `config` template section in the pod's `manifest.json` file and creating an entry in the `pods` section of your `config/{environment}.json` file.  Depending on the pod you're installing, it may require further configuration, such as oAuth application keys etc.
+The above command installs a Pod in BipIO automatically by taking the `config` template section in the pod's `manifest.json` file and creating an entry in the `pods` section of your Bip.IO server's `config/{environment}.json` file.  Depending on the pod you're installing, it may require further configuration, such as oAuth application keys etc.
 
 Restart the server at your convenience.
 
@@ -55,7 +55,7 @@ To determine which actions are available for a pod, use the RPC
 
 `GET /rpc/pod/describe/{pod name}`
 
-Pods are a collection of grouped actions and each action has its own 'schema'.  Schemas tell you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
+Each action in a Pod has its own 'schema' which tells you about the capabilities of a pod and describe the attributes, imports, exports and configs any of its channels have.
 
 
 
@@ -101,12 +101,12 @@ eg: `http://dev-local.bip.io:5000/rpc/issuer_token/zoho/set?password=abc123`
 
 ## Creating Pods
 
-The <a href="https://github.com/bipio-server/bip-pod">Pod repository</a> contains a boilerplate structure which you can use as the basis for creating new Pods. To use this scaffolding,  from the BipIO server _root directory_  call init-boilerplate followed by the _name of the pod_.  In this example, we'll call our pod 'tutorial` :
+The <a href="https://github.com/bipio-server/bip-pod">Pod repository</a> contains a boilerplate structure which you can use as the basis for creating new Pods. To use this boilerplate,  from the BipIO server _root directory_  call init-boilerplate followed by the _name of the pod_.  In this example, we'll call our pod 'tutorial` :
 
     cd /path/to/bipio
     ./tools/init-boilerplate.sh tutorial
 
-Calling the boilerplate initializer will create a new directory with the name of our pod in `node_modules`, prepended with `bip-pod-` :
+Calling this boilerplate initializer will create a new directory with the name of our pod in `node_modules`, prepended with `bip-pod-` :
 
     cd node_modules/bip-pod-tutorial
     ls
@@ -123,7 +123,7 @@ package.json       npm package definition and dependencies
 simple.js          A simple action
 ```
 
-Let's have a look at each file individually:
+Let's have a look at what each file does:
 
 ### index.js 
 
@@ -131,9 +131,9 @@ Let's have a look at each file individually:
 
 ```
 var Pod = require('bip-pod'),
-    Boilerplate = new Pod();
+    Tutorial = new Pod();
 
-module.exports = Boilerplate;
+module.exports = Tutorial;
 ```
 
 
@@ -163,14 +163,14 @@ The `manifest.json` file describes how to assemble and use a Pod's service progr
   * `oauth` User must negotiate oAuth credentials
   * `issuer_token` User must supply authentication tokens
   
-* **passport** (object, optional) when `strategy : oauth`, sets node-passport strategy instantiation parameters
+* **passport** (object, optional) when `strategy : oauth`, sets [node-passport](http://passportjs.org/) strategy instantiation parameters
   * **provider** (string, optional, default pod name) strategy name 
   * **strategy** (string, optional, default 'Strategy') strategy function name
 * **properties**  (object, optional) JSON-Schema Properties Object when strategy is not none. Describes which authentication properties are minimally required by this pod for its rpc’s and actions to be invoked.
 
   When strategy is oauth, properties should indicate the required oauth attributes When strategy is issuer_token, properties should be any of username|password|key
 
-  For example, HipChat needs an access token, so properties contains password : 'API Access Token'.
+  For example, HipChat needs an access token, so properties contains `{ password : 'API Access Token' }`.
 * **disposition** (array) ordered list of property names, all properties are required
 
 ##### Remote Procedure Calls (RPCs)
@@ -380,6 +380,7 @@ POST /rest/channel
 more information about [channels](https://github.com/bipio-server/bipio/wiki/Channels) and how they are used is available [here](https://github.com/bipio-server/bipio/wiki/Channels).
 
 Happy Bip-ing ;-)
+
 
 
 
