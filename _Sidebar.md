@@ -42,3 +42,4 @@
   * [nginx proxy config](https://github.com/bipio-server/bipio/wiki/Nginx-Config)
   * [JWT Signing](https://github.com/bipio-server/bipio/wiki/Request-signing-with-JWT)
   * [System Crons](https://github.com/bipio-server/bipio/wiki/System-Crons)
+  * [Monit Config](https://github.com/bipio-server/bipio/wiki/Monit-Config)
