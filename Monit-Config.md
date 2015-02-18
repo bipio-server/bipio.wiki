@@ -1,4 +1,4 @@
-/etc/monit/config.d/bipio.conf
+Expecting to run in conjunction with upstart, `/etc/monit/config.d/bipio.conf` should contain : 
 
     #!monit
     set logfile /var/log/monit.log
