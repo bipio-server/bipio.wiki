@@ -3,6 +3,17 @@
 <img align="right" src="https://bip.io/static/img/docs/complex_hub_example.png" style="float:right"/>
 Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a [graph](http://en.wikipedia.org/wiki/Directed_graph) based <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipeline</a> called a hub. They act as a thin layer between the outside world and private channels enabled on an account, and orchestrate the interactions between different component services. 
 
+The structures also contain metadata defining the flavor, lifespan and overall characteristics of the endpoint or trigger.
+
+Some of their characteristics include :
+
+ - dynamic or automatically derived naming
+ - pausing or self-destructing after a certain time or impressions volume
+ - binding to connecting clients with soft ACLs over the course of their 'life'
+ - able to be reconfigured dynamically without changing a client implementation
+ - infinitely extensible, from any channel to any other channel.
+ - can serve (render) protected channel content while inheriting all of the above characteristics
+
 ## 3 Flavors
 
 There's a few different types of bip which you can use to perform work which have been selected to address some common use cases.  They are SMTP (Email), HTTP (Web Hooks) and Triggers (Event Emitters) and indicate which protocol a bip should listen on or which event to fire.  When configuring a bip the `type` and `config` parameters will indicate the bips overarching behavior.
