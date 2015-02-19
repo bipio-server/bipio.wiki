@@ -19,7 +19,7 @@
 
 **Cookbook**
 
-* Example Graphs
+* Example Bips
   * [Email Repeater](https://github.com/bipio-server/bipio/wiki/Email-Repeater)
   * [One Time Email Receive](https://github.com/bipio-server/bipio/wiki/One-Time-Email-Receive)
   * [Email Repeater With Template](https://github.com/bipio-server/bipio/wiki/Email-Repeater-With-Template)
