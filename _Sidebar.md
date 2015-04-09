@@ -34,7 +34,9 @@
   * [Instagram Media Sync to Dropbox](https://github.com/bipio-server/bipio/wiki/Instagram-Media-Sync-to-Dropbox)
 
 **Modules**
-  * [Authentication](https://github.com/bipio-server/bipio/wiki/User-Authentication-Module)
+  * [Haraka](https://github.com/bipio-server/bipio-contrib/tree/master/haraka)
+  * [Authentication](https://github.com/bipio-server/bipio-contrib/tree/master/modules/auth)
+  * [Statistics](https://github.com/bipio-server/bipio-contrib/tree/master/modules/stats)
 
 **Extras**
 
