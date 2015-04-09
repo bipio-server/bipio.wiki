@@ -147,6 +147,7 @@ The first time you setup bipio via `make install`, it will ask you some question
 
 * **domain_public** (string) public facing default domain (fqdn), including port # if applicable
 * **website_public** (string) proxying website (user space oauth confirm for example)
+* **oembed_host** (string) oembed rendering host
 * **cdn_public** (string) default public assets URI
 * **proto_public** (string) public protocol for resolving HTTP bip endpoints, http or https
 * **crons** (object) periodic scheduler [Cron Expressions](http://en.wikipedia.org/wiki/Cron#CRON_expression)
@@ -192,6 +193,9 @@ The first time you setup bipio via `make install`, it will ask you some question
     * **username** (string) Username
     * **password** (string) Password
   * **exchanges** (object) System Queue definitions
+* **transforms** (object) Transform Corpus Sync
+  * **fetch** (boolean) transform fetch enabled
+  * **syncFrom** (string, URL) transforms source host
 
 ## Hosted User Notes
 
