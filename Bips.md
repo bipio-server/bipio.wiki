@@ -1,5 +1,3 @@
-# Bips
-
 `/rest/bip`
 
 <img align="right" src="https://bip.io/static/img/docs/complex_hub_example.png" style="float:right"/>
