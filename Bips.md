@@ -42,7 +42,7 @@ Files can be posted to http bips, attached to smtp bips, appear via triggers or 
       action : 'pause'
     }
 
-`time` is any [datejs](http://www.datejs.com/) parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC. 
+`time` is any [datejs](http://www.datejs.com/) parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC.
 
 `imp` is an integer which defines the upper limit of impressions for this bip.  
 
