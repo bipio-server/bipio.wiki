@@ -44,7 +44,7 @@ Files can be posted to http bips, attached to smtp bips, appear via triggers or 
 
 `time` is any [datejs](http://www.datejs.com/) parsable time or UTC timestamp.  When expiries are saved in a parsable string format, they are automatically converted to UTC.
 
-`imp` is an integer which defines the upper limit of impressions for this bip.  
+`imp` is an integer which defines the upper limit of impressions for this bip.
 
 `action` is applied to either `pause` or `delete` the bip when either of `time` or `imp` conditions are met.
 
@@ -60,7 +60,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically grab that icon and inject it into config.
 
-**type** (string, optional, http|smtp|trigger) Indicates the type of bip this should be.  
+**type** (string, optional, http|smtp|trigger) Indicates the type of bip this should be.
 * `http` is a HTTP endpoint, which resolve to http://{username}.{host}/bip/http/{bip name}
 * `smtp` is an inbound email alias, {bip name}@{username}.{host}
 * `trigger` will invoke its emitter channel as specified in `config`, periodically
@@ -176,7 +176,7 @@ POST /rest/bip
 {
   "domain_id": "5129117f-ed18-9949-7bb1-0000046dacc2",
   "type": "smtp",
-  "config": [        
+  "config": [
   ],
   "hub": {
     "source": {
@@ -211,7 +211,7 @@ POST /rest/bip
   "name": "JA4CfS7",
   "domain_id": "5129117f-ed18-9949-7bb1-0000046dacc2",
   "type": "smtp",
-  "config": [        
+  "config": [
   ],
   "hub": {
     "source": {
@@ -237,7 +237,7 @@ POST /rest/bip
   },
   "paused": false,
   "_repr": "JA4CfS7@admin.bipio.local",
-  "binder": [        
+  "binder": [
   ],
   "app_id": "",
   "created": "1386306162162",

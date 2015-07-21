@@ -39,7 +39,7 @@ GET /rest/domain/
 The domain confirm rpc, `/rpc/domain/confirm/:domain_id`, Checks that an attached domain resolves to a CNAME or MX record pointing to the domain owners default 'vanity' account.  A sample zone file may look like :
 
 <pre>
-bip.customdomain.net.	300	IN	CNAME	admin.bip.local.  
+bip.customdomain.net.	300	IN	CNAME	admin.bip.local.
 bip.customdomain.net.	300	IN	CNAME	admin.bip.local.
 admin.bip.local.		86400	IN	CNAME	bip.local.
 bip.local.			86400	IN	MX	10 mail.bip.local.
