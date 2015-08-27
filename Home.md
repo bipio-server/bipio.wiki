@@ -1,8 +1,12 @@
 # Getting Started
 
-Bipio is a lightweight [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) [JSON](http://www.json.org/) [API](http://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs) ontop of [ExpressJS](http://expressjs.com).  It's an API orchestration platform, REST/RPC and ephemeral endpoint server.  Please see the Installation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) to get a basic server running.  If you'd like to take a look at some of the things BipIO can do, browse the cookbook in the sidebar or [sign up to bipio](https://bip.io) explore what's been shared by the community.
+bip.io is an open source [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) [JSON](http://www.json.org/) [API](http://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs).  
 
-Don't worry, you'll soon be on your way to creating useful graphs!
+It's an API orchestration and ephemeral endpoint server.  Please see the Installation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) to get a basic server running.  If you'd like to take a look at some of the things bip.io can do, browse the cookbook in the sidebar or [sign up to bipio](https://bip.io) explore what's been shared by the community.
+
+This open source server API matches what you'll find on the hosted community platform and visual editing tools at https://bip.io.
+
+Don't worry, you'll soon be on your way to creating useful bips!
 
 ## Contents
 
