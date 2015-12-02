@@ -38,7 +38,7 @@ Received or fetched files are not present as explicit imports/exports but rather
 
 The easiest way to create these graphs programmatically if they become complicated or unwieldy to model is to sign into [bip.io](https://bip.io) and mount your local install.  After creating your bip visually, grab which JSON parts you need from the Data View in the bip's edit screen for insertion into your own application logic :
 
-![Data View](https://bip.io/static/img/docs/data_view_sample.png)
+![Data View](https://bip.io/static/img/docs/data_view.png)
 
 ## Generic Attributes
 
