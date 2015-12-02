@@ -8,26 +8,6 @@ This open source server API matches what you'll find on the hosted community pla
 
 Don't worry, you'll soon be on your way to creating useful bips!
 
-## Contents
-
-* [API](#api)
- * [Endpoints](#endpoints)
- * [Authentication](#authentication)
- * [REST Endpoints](#rest)
- * [RPC Endpoints](#rpc)
-
-## Useful why?
-
-There are many reasons to use an ephemeral graph system, here's some highlights
-
-- message delivery implementations are trivial to refactor as vertices can be swapped in-place dynamically. Changes to client code is highly unlikely.
-
-- vertices in the graphs have no other system concerns but the 'one thing they do well', given knowledge of immediately adjacent edges they have everything they need to scale horizontally and vertically.
-
-- graph structures are a natural fit for a <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipe and filter</a> pattern, as they can visually describe messsage pathways and model potentially complex workflows.
-
-- once a Bip expires or is otherwised removed, replays are impossible.  On expiry, Bips disappear forever, this means temporal endpoints cannot be discovered or interrogated. for example : `/bip/http/abc123` may do abc, or 123, or xyz, and it may or may not exist. Similarly nothing about the endpoint needs to have a name with any semantic value.  The underlying delivery strategy for a single endpoint may be constantly changing.
-
 ### So how does it work?
 
 When you define a bip, you are defining the characteristics of a [directed graph](https://en.wikipedia.org/wiki/Directed_graph).  
@@ -41,6 +21,16 @@ Prior to consumption by an action, imports can be modified in different ways.  T
 #### A note on files
 
 Received or fetched files are not present as explicit imports/exports but rather appear on a graph as they become available.  Certain actions will operate with the assumption that these files are present eg: Dropbox > Save File will only run when a file is present.
+
+## Contents
+
+* [API](#api)
+ * [Endpoints](#endpoints)
+ * [Authentication](#authentication)
+ * [REST Endpoints](#rest)
+ * [RPC Endpoints](#rpc)
+
+
 
 ## API
 
