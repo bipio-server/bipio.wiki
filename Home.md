@@ -4,7 +4,7 @@ bip.io is an open source [RESTful](http://en.wikipedia.org/wiki/Representational
 
 It's an API orchestration and http endpoint server.  Please see the Installation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) to get a basic server running.  If you'd like to take a look at some of the things bip.io can do, [sign up to bip.io](https://bip.io) to explore what's been [shared by the community](https://bip.io/dash#community).
 
-This open source server API matches what you'll find on the hosted community platform.
+The core API of this open source server matches what you'll find on the hosted community platform.
 
 Don't worry, you'll soon be on your way to creating useful bips!
 
