@@ -34,7 +34,7 @@ Files can be posted to http bips, attached to smtp bips, appear via triggers or 
 
 Received or fetched files are not present as explicit imports/exports but rather appear on a graph as they become available.  Certain actions will operate with the assumption that these files are present eg: Dropbox > Save File will only run when a file is present.
 
-### FYI
+### Pro Tip!
 
 The easiest way to create these graphs programmatically if they become complicated or unwieldy to model is to sign into [bip.io](https://bip.io) and mount your local install.  After creating your bip visually, grab which JSON parts you need from the Data View in the bip's edit screen for insertion into your own application logic :
 
