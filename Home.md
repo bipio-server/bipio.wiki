@@ -15,11 +15,6 @@ Don't worry, you'll soon be on your way to creating useful bips!
  * [Authentication](#authentication)
  * [REST Endpoints](#rest)
  * [RPC Endpoints](#rpc)
-* [Config](#config)
-* Hosted Customers
- * [About SMTP Endpoints](#a-note-on-smtp-bip-endpoints)
- * [Rate Limiting](#rate-limiting)
-
 
 ## Useful why?
 
