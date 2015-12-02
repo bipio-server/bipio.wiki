@@ -34,11 +34,17 @@ Files can be posted to http bips, attached to smtp bips, appear via triggers or 
 
 Received or fetched files are not present as explicit imports/exports but rather appear on a graph as they become available.  Certain actions will operate with the assumption that these files are present eg: Dropbox > Save File will only run when a file is present.
 
-## Resource Attributes
+### FYI
+
+The easiest way to create these graphs programmatically if they become complicated or unwieldy to model is to sign into [bip.io](https://bip.io) and mount your local install.  After creating your bip visually, grab which JSON parts you need from the Data View in the bip's edit screen for insertion into your own application logic :
+
+![Data View](https://bip.io/static/img/docs/data_view_sample.png)
+
+## Generic Attributes
 
 **name** (string, optional) is the unique name which becomes part of the Email, Webook or Trigger endpoint you create. For smtp bips, `name` should be an [RFC821](http://tools.ietf.org/html/rfc821) parsable (mailbox portion) email address.  When a name has not been supplied the system will create a unique short name automatically in its place.
 
-**domain_id** (UUID, optional) Because bips are named enpoints, they can be attached (softly) to specific domains and namespaced to an app or subdomian.  `domain_id` is the id pointer to the domains resource the bip should listen on.  If `domain_id` is not supplied on bip creation, the default `account_option`.`bip_domain_id` will be applied.
+**domain_id** (UUID, optional) Because bips are named enpoints, they can be attached to specific domains and namespaced to an app or subdomian.  `domain_id` is the id pointer to the domains resource the bip should listen on.  If `domain_id` is not supplied on bip creation, the default `account_option`.`bip_domain_id` will be applied.
 
 **note** (text, optional) any extra notes you want to attach to this bip can be put here.
 
@@ -66,38 +72,42 @@ To skip all expiry, set `end_life` and `time` to `0`.
 
 **app_id** (string, optional) Application Tag, for when you're building an app which needs to track and manage the Bips it creates.
 
-**icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, `icon` Bipio will automatically grab that icon and inject it into config.
+**icon** (string, optional) Sometimes you can have so many bips that its hard to tell looking at them what they do or where they're from.  You can add an optional icon image to a bip for rendering to make them easier to identify.  If a bip has been created with a HTTP REFERER header, and that referer domain has a favicon.ico, bip.io will automatically grab that icon and inject it into config.
+
+**hub** (object, optional) The hub is the most complex part of a bip, it does all the work.  Hub is a JSON object which defines the structure of a directed graph, where each key in the object represents a node.  Keys can have the value of 'source' (the required starter node), or an action pointer.  Action pointers can be either a UUID which represents a Channel resource, or explicit pointers to an action, such as `dropbox.save_file`.  To avoid key collisions within the JSON object, keys can also be enuemerated by appending a '._(n)' to the end, for example, `dropbox.save_file._0`.
+  * **{source|pointer}** (object)
+    * **edges** (array) Array of target channel id's or action pointers
+    * **transforms** (object, optional) export > import transformation rules, keyed to target channel id or action pointer.
+      * **{channel id}** ([transform object](https://github.com/bipio-server/bipio/wiki/Transforms-And-Templates)) key/value list of channel id's imports : parent export.
 
 **type** (string, optional, http|smtp|trigger) Indicates the type of bip this should be.
 * `http` is a HTTP endpoint, which resolve to http://{username}.{host}/bip/http/{bip name}
 * `smtp` is an inbound email alias, {bip name}@{username}.{host}
 * `trigger` will invoke its emitter channel as specified in `config`, periodically
 
-**config** (object) Type Specific Config.
+### Type Configs
 
-- **For `http`**
+#### `http`
+
   * **exports** is a JSON Schema of attributes for transform hinting. The system provides two default exports 'for free' which are interpreted as query parameters for the purpose of generating transforms, `title` (string) and `body` (string)
-  * **auth** (string) Auth means the HTTP Basic Auth credentials that are required by a client of this HTTP bip. String of type :
-    * `none` Disables authentication
-    * `token` To use default account token (Basic Auth)
-    * `basic` To use custom username/password (Basic Auth)
-  * **username** (string) http basic username, where auth = `basic`
-  * **password** (string) http basic password, where auth = `basic`
-  * **renderer** (object) Allows Bips to serve Channel content directly while inheriting 'bip-like' characteristics (lifespan, custom credentials etc).  HTTP Bips with a `renderer` setting make `hub` configs non-mandatory. Object keyed by :
-    * `channel_id` Target Channel Id
-    * `renderer` Pod Renderer name
-    * `query` Additional URI GET query string without prefixing '?'.  Any additional parameters passed into the bip will append to this query.
 
-- **For `trigger`**
+  * **config** (object) Type Specific Config.
+    * **auth** (string) Auth means the HTTP Basic Auth credentials that are required by a client of this HTTP bip. String of type :
+      * `none` Disables authentication
+      * `token` To use default account token (Basic Auth)
+      * `basic` To use custom username/password (Basic Auth)
+    * **username** (string) http basic username, where auth = `basic`
+    * **password** (string) http basic password, where auth = `basic`
+    * **renderer** (object) Allows Bips to serve Channel content directly while inheriting 'bip-like' characteristics (lifespan, custom credentials etc).  HTTP Bips with a `renderer` setting make `hub` configs non-mandatory. Object keyed by :
+      * `channel_id` Target Channel Id
+      * `renderer` Pod Renderer name
+      * `query` Additional URI GET query string without prefixing '?'.  Any additional parameters passed into the bip will append to this query.
 
-  * **channel_id** Triggering Channel Id, must be a Channel marked as an emitter with `_emitter : true`.
+#### `trigger`
 
-**hub** (object, optional) The hub is the most complex part of a bip, it does all the work.  Hub is a graph structure where each vertex is a 'channel', and every edge defines a data transform mapping the `export` (output) from a parent channel to the `import` (input) of the target channel.  Hubs are always processed starting with the `source` vertex, which is the bip content source.  Every channel (including source) which exports data upstream uses this object structure, keyed by 'source' or export creating channel id :
+  **config** (object) Type Specific Config.
+  * **channel_id** Triggering Channel Id
 
-  * **{source|channel id}** (object)
-    * **edges** (array) Array of target channel id's
-    * **transforms** (object, optional) export > import transformation rules, keyed to target channel id.
-      * **{channel id}** ([transform object](https://github.com/bipio-server/bipio/wiki/Transforms-And-Templates)) key/value list of channel id's imports : parent export.
 
 ## Decorators
 
@@ -107,7 +117,7 @@ To skip all expiry, set `end_life` and `time` to `0`.
  * **_links** (array) Resource links. see `rel: "_repr"` for JSON-Schema and required resource attributes
 
 
-### Some examples
+### Examples
 
 A simple Email Repeater, lets say you have an `email.smtp_forward` action and you want to map an incoming Email (SMTP) bip's exports in a 1:1 import match to this action.  Visually it may look like so :
 
@@ -167,13 +177,6 @@ A more complex example, with a HTTP Bip exporting to an email and an optionally 
   }
 }
 ```
-
-### FYI
-
-The easiest way to create these graphs programmatically if they become complicated or unwieldy to model is to sign into [bipio](https://bip.io) and mount your local install.  After creating your bip visually, grab which JSON parts you need from the Data View in the bip's config for insertion into your own application logic :
-
-![Data View](https://bip.io/static/img/docs/data_view_sample.png)
-
 
 ## Request/Response Example
 
