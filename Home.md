@@ -2,7 +2,7 @@
 
 bip.io is an open source [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer) [JSON](http://www.json.org/) [API](http://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs).  
 
-It's an API orchestration and http endpoint server.  Please see the Installation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) to get a basic server running.  If you'd like to take a look at some of the things bip.io can do, browse the cookbook in the sidebar or [sign up to bip.io](https://bip.io) explore what's been shared by the community.
+It's an API orchestration and http endpoint server.  Please see the Installation section of [the readme](https://github.com/bipio-server/bipio/blob/master/README.md) to get a basic server running.  If you'd like to take a look at some of the things bip.io can do, browse the cookbook in the sidebar or [sign up to bip.io](https://bip.io) explore what's been [shared by the community](https://bip.io/dash#community).
 
 This open source server API matches what you'll find on the hosted community platform.
 
