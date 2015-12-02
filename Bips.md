@@ -5,9 +5,9 @@
 This is the Documentation for Snow 0.4, old 0.3 docs can be found [here](https://github.com/bipio-server/bipio/wiki/Bips-(Sansa-0.3)).
 
 <img align="right" width="400" src="https://bip.io/static/img/docs/bip_example.png" style="float:right"/>
-Bips are ephemeral endpoints which consume or emit messages to be transformed or relayed across many different services over a [graph](http://en.wikipedia.org/wiki/Directed_graph) based <a href="http://en.wikipedia.org/wiki/Pipeline_(software)">pipeline</a> called a hub. They act as a thin layer between the outside world and private channels enabled on an account, and orchestrate the interactions between different component services.
+Bips are named directed graphs which consume or emit messages that can be transformed, composed and relayed to many different services at once.
 
-The structures also contain metadata defining the flavor, lifespan and overall characteristics of the endpoint or trigger.
+Bips also contain metadata defining the flavor, lifespan and overall characteristics of the endpoint or trigger.
 
 Some of their characteristics include :
 
